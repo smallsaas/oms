@@ -11,7 +11,7 @@
     </sql>
 
     <select id="queryMasterModel" resultType="OrderModel">
-          SELECT ca_planning_order.*,
+        SELECT ca_planning_order.*,
        ca_adverting_plan.plan_number,
        ca_adverting_plan.name,
        ca_adverting_plan.budget,
@@ -33,8 +33,8 @@
        t_sys_user
        ON t_sys_user.id = ca_planning_order.advertiser_id
 
-       WHERE ca_order.id=#{id}
-       GROUP BY ca_order.id
+       WHERE ca_planning_order.id=#{id}
+       GROUP BY ca_planning_order.id
     </select>
 
 
@@ -42,11 +42,14 @@
         SELECT
         <include refid="Base_Column_List"/>
         ca_adverting_plan.name,
-        ca_adverting_plan.duration
-        FROM ca_order
+        ca_adverting_plan.plan_number,
+        ca_adverting_plan.duration,
+        t_sys_user.name AS assistant_name
+        FROM ca_planning_order
         LEFT JOIN
-        ca_adverting_plan
-        ON ca_adverting_plan.id = ca_order.plan_id
+        ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+        LEFT JOIN
+        t_sys_user ON t_sys_user.id = ca_order.assistant_id
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
@@ -55,44 +58,44 @@
             AND t_sys_user.org_id = ownedOrgIds.id
         </if>
         <if test="record.id != null and record.id>0 ">
-            AND ca_order.id LIKE CONCAT('%',#{record.id},'%')
+            AND ca_planning_order.id LIKE CONCAT('%',#{record.id},'%')
         </if>
 
         <if test="record.orgId != null and record.orgId>0 ">
-            AND ca_order.org_id IN
+            AND ca_planning_order.org_id IN
             <include refid="QueryOwnedOrgIds"/>
         </if>
 
         <if test="record.orgTag != null and record.orgTag!= ''">
-            AND ca_order.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
+            AND ca_planning_order.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
         </if>
 
         <if test="record.planId != null and record.planId>0 ">
-            AND ca_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
+            AND ca_planning_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
         </if>
 
         <if test="record.orderNumber != null and record.orderNumber!= ''">
-            AND ca_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
+            AND ca_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
         </if>
         <if test="record.fee != null and record.fee>0 ">
-            AND ca_order.fee LIKE CONCAT('%',#{record.fee},'%')
+            AND ca_planning_order.fee LIKE CONCAT('%',#{record.fee},'%')
         </if>
         <if test="record.status != null and record.status!= ''">
-            AND ca_order.status LIKE CONCAT('%',#{record.status},'%')
+            AND ca_planning_order.status LIKE CONCAT('%',#{record.status},'%')
         </if>
 
         <if test="record.advertiserId != null and record.advertiserId>0 ">
-            AND ca_order.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
+            AND ca_planning_order.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
         </if>
 
         <if test="record.assistantId != null and record.assistantId>0 ">
-            AND ca_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
+            AND ca_planning_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
         </if>
         <if test="startTime != null">
-            <![CDATA[AND ca_order.start_time >= DATE(#{startTime})]]>
+            <![CDATA[AND ca_planning_order.start_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_order.end_time <= DATE(#{endTime)]]>
+            <![CDATA[AND ca_planning_order.end_time <= DATE(#{endTime)]]>
         </if>
         <!--
     <if test="search != null and search != ''">
