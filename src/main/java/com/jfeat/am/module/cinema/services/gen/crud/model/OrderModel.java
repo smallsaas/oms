@@ -36,14 +36,58 @@ public class OrderModel extends PlanningOrder {
      */
     private Integer cinemaCount;
 
-    /**
-     * 预计总费用
-     */
-    private Float fee;
 
     /**
      * 场次
      */
     private Integer round;
 
+    public AdvertingPlan getAdvertingPlan() {
+        return advertingPlan;
+    }
+
+    public void setAdvertingPlan(AdvertingPlan advertingPlan) {
+        this.advertingPlan = advertingPlan;
+    }
+
+    public Advertiser getAdvertiser() {
+        return advertiser;
+    }
+
+    public void setAdvertiser(Advertiser advertiser) {
+        this.advertiser = advertiser;
+    }
+
+    public List<PlanningMaterial> getMaterials() {
+        return materials;
+    }
+
+    public void setMaterials(List<PlanningMaterial> materials) {
+        this.materials = materials;
+    }
+
+    public String getAssistantName() {
+        return assistantName;
+    }
+
+    public void setAssistantName(String assistantName) {
+        this.assistantName = assistantName;
+    }
+
+    public Integer getCinemaCount() {
+        return cinemaCount;
+    }
+
+    public void setCinemaCount(Integer cinemaCount) {
+        this.cinemaCount = cinemaCount;
+    }
+
+
+    public Integer getRound() {
+        return round;
+    }
+
+    public void setRound(Integer round) {
+        this.round = round;
+    }
 }
