@@ -74,6 +74,8 @@ public class PlanningOrder extends Model<PlanningOrder> {
      */
       private Long assistantId;
 
+    private Date createdTime;
+
     
     public Long getId() {
         return id;
@@ -174,6 +176,15 @@ public class PlanningOrder extends Model<PlanningOrder> {
         return this;
     }
 
+    public Date getCreatedTime() {
+        return createdTime;
+    }
+
+    public PlanningOrder setCreatedTime(Date createdTime) {
+        this.createdTime = createdTime;
+        return this;
+    }
+
     public static final String ID = "id";
 
       public static final String ORG_ID = "org_id";
@@ -194,6 +205,9 @@ public class PlanningOrder extends Model<PlanningOrder> {
 
       public static final String REALEASE_END_TIME = "release_end_time";
 
+     public static final String CREATED_TIME = "created_time";
+
+
       @Override
     protected Serializable pkVal() {
           return this.id;
@@ -213,6 +227,7 @@ public class PlanningOrder extends Model<PlanningOrder> {
                 ", status='" + status + '\'' +
                 ", advertiserId=" + advertiserId +
                 ", assistantId=" + assistantId +
+                ", createdTime=" + createdTime +
                 '}';
     }
 }
