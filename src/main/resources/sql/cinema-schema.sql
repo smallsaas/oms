@@ -2,7 +2,7 @@ SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `ca_film`;
 CREATE TABLE `ca_film` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `name` varchar(255) NOT NULL COMMENT '影片名称',
@@ -17,7 +17,7 @@ CREATE TABLE `ca_film` (
 
 DROP TABLE IF EXISTS `ca_film_schedule`;
 CREATE TABLE `ca_film_schedule` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `film_id` bigint(20) NOT NULL COMMENT '影片id',
@@ -34,7 +34,7 @@ CREATE TABLE `ca_film_schedule` (
 
 DROP TABLE IF EXISTS `ca_planning_material`;
 CREATE TABLE `ca_planning_material` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `name` varchar(255) DEFAULT NULL COMMENT '素材名称',
@@ -48,12 +48,14 @@ CREATE TABLE `ca_planning_material` (
 
 DROP TABLE IF EXISTS `ca_planning_order`;
 CREATE TABLE `ca_planning_order` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
-  `plan_id` bigint(20) NOT NULL COMMENT '骞广告计划id',
+  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `order_number` varchar(255) NOT NULL COMMENT '订单编号',
   `fee` decimal(10,2) DEFAULT NULL COMMENT '预计最大预算',
+  `release_start_time` datetime DEFAULT NULL COMMENT '投放开始日期',
+  `release_end_time` datetime DEFAULT NULL COMMENT '投放结束日期',
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（执行中、已作废、执行完毕）',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
@@ -62,7 +64,7 @@ CREATE TABLE `ca_planning_order` (
 
 DROP TABLE IF EXISTS `ca_order_task`;
 CREATE TABLE `ca_order_task` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `planning_order_id` bigint(20) NOT NULL COMMENT '总订单id',
@@ -74,7 +76,7 @@ CREATE TABLE `ca_order_task` (
 
 DROP TABLE IF EXISTS `ca_order_task_history`;
 CREATE TABLE `ca_order_task_history` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '执行人id',
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -94,7 +96,7 @@ CREATE TABLE `ca_order_task_history` (
 
 DROP TABLE IF EXISTS `ca_order_task_schedule`;
 CREATE TABLE `ca_order_task_schedule` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `film_name` varchar(100) DEFAULT NULL COMMENT '影片名',
   `status` varchar(50) DEFAULT NULL COMMENT '影片投放状态（未投放，已投放，已拒绝）',
@@ -109,7 +111,7 @@ CREATE TABLE `ca_order_task_schedule` (
 
 DROP TABLE IF EXISTS `ca_adverting_plan`;
 CREATE TABLE `ca_adverting_plan` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
@@ -120,7 +122,7 @@ CREATE TABLE `ca_adverting_plan` (
   `release_start_time` datetime DEFAULT NULL COMMENT '投放开始日期',
   `release_end_time` datetime DEFAULT NULL COMMENT '投放结束日期',
   `type` varchar(50) DEFAULT NULL COMMENT '广告类型',
-  `duration` varchar(50) DEFAULT NULL COMMENT '广告时长',
+  `duration` smallint(6) DEFAULT NULL COMMENT '广告时长',
   `district` varchar(255) DEFAULT NULL COMMENT '已选区域',
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -133,7 +135,7 @@ CREATE TABLE `ca_adverting_plan` (
 
 DROP TABLE IF EXISTS `ca_plan_cinema`;
 CREATE TABLE `ca_plan_cinema` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `cinema_id` bigint(20) NOT NULL COMMENT '影院id',
   PRIMARY KEY (`id`)
@@ -141,7 +143,7 @@ CREATE TABLE `ca_plan_cinema` (
 
 DROP TABLE IF EXISTS `ca_plan_film`;
 CREATE TABLE `ca_plan_film` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `film_id` bigint(20) NOT NULL COMMENT '影片id',
   PRIMARY KEY (`id`)
@@ -149,7 +151,7 @@ CREATE TABLE `ca_plan_film` (
 
 DROP TABLE IF EXISTS `ca_plan_material`;
 CREATE TABLE `ca_plan_material` (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
