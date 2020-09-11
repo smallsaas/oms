@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
+import java.util.Date;
 
 /**
  * <p>
@@ -39,27 +40,37 @@ public class PlanningOrder extends Model<PlanningOrder> {
       private Long planId;
 
       /**
-     * 璁㈠崟缂栧彿
+     * 订单编号
      */
       private String orderNumber;
 
       /**
-     * 棰勮鏈�澶ч绠�
+     * 预计最大费用
      */
       private BigDecimal fee;
 
+    /**
+     * 排期开始日期
+     */
+    private Date releaseStartTime;
+
+    /**
+     * 排期结束日期
+     */
+    private Date releaseEndTime;
+
       /**
-     * 璁㈠崟鐘舵�侊紙鎵ц涓�佸凡浣滃簾銆佹墽琛屽畬姣曪級
+     *订单状态
      */
       private String status;
 
       /**
-     * 骞垮憡涓籭d
+     * 广告主id
      */
       private Long advertiserId;
 
       /**
-     * 搴楀皬浜宨d
+     * 店小二id
      */
       private Long assistantId;
 
@@ -145,7 +156,25 @@ public class PlanningOrder extends Model<PlanningOrder> {
           return this;
       }
 
-      public static final String ID = "id";
+    public Date getReleaseStartTime() {
+        return releaseStartTime;
+    }
+
+    public PlanningOrder setReleaseStartTime(Date releaseStartTime) {
+        this.releaseStartTime = releaseStartTime;
+        return this;
+    }
+
+    public Date getReleaseEndTime() {
+        return releaseEndTime;
+    }
+
+    public PlanningOrder setReleaseEndTime(Date releaseEndTime) {
+        this.releaseEndTime = releaseEndTime;
+        return this;
+    }
+
+    public static final String ID = "id";
 
       public static final String ORG_ID = "org_id";
 
@@ -161,7 +190,9 @@ public class PlanningOrder extends Model<PlanningOrder> {
 
       public static final String ADVERTISER_ID = "advertiser_id";
 
-      public static final String ASSISTANT_ID = "assistant_id";
+      public static final String REALEASE_START_TIME = "release_start_time";
+
+      public static final String REALEASE_END_TIME = "release_end_time";
 
       @Override
     protected Serializable pkVal() {
@@ -170,16 +201,18 @@ public class PlanningOrder extends Model<PlanningOrder> {
 
     @Override
     public String toString() {
-        return "Order{" +
-              "id=" + id +
-                  ", orgId=" + orgId +
-                  ", orgTag=" + orgTag +
-                  ", planId=" + planId +
-                  ", orderNumber=" + orderNumber +
-                  ", fee=" + fee +
-                  ", status=" + status +
-                  ", advertiserId=" + advertiserId +
-                  ", assistantId=" + assistantId +
-              "}";
+        return "PlanningOrder{" +
+                "id=" + id +
+                ", orgId=" + orgId +
+                ", orgTag='" + orgTag + '\'' +
+                ", planId=" + planId +
+                ", orderNumber='" + orderNumber + '\'' +
+                ", fee=" + fee +
+                ", releaseStartTime=" + releaseStartTime +
+                ", releaseEndTime=" + releaseEndTime +
+                ", status='" + status + '\'' +
+                ", advertiserId=" + advertiserId +
+                ", assistantId=" + assistantId +
+                '}';
     }
 }
