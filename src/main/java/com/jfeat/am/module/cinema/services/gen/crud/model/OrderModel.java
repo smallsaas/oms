@@ -66,6 +66,21 @@ public class OrderModel extends PlanningOrder {
      */
     private String assistantName;
 
+    /**
+     * 覆盖院线
+     */
+    private Integer cinemaCount;
+
+    /**
+     * 预计总费用
+     */
+    private Float fee;
+
+    /**
+     * 场次
+     */
+    private Integer round;
+
     public String getPlanNumber() {
         return planNumber;
     }
