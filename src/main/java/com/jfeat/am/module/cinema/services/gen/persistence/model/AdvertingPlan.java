@@ -77,12 +77,12 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
       /**
      * 广告时长
      */
-      private String duration;
+      private Integer duration;
 
     /**
      * 申请时间
      */
-    private String applyTime;
+    private Date applyTime;
 
       /**
      * 已选区域
@@ -208,11 +208,11 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
           return this;
       }
     
-    public String getDuration() {
+    public Integer getDuration() {
         return duration;
     }
 
-      public AdvertingPlan setDuration(String duration) {
+      public AdvertingPlan setDuration(Integer duration) {
           this.duration = duration;
           return this;
       }
@@ -225,7 +225,16 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
           this.district = district;
           return this;
       }
-    
+
+    public Date getApplyTime() {
+        return applyTime;
+    }
+
+    public AdvertingPlan setApplyTime(Date applyTime) {
+        this.applyTime = applyTime;
+        return this;
+    }
+
     public Date getCreatedTime() {
         return createdTime;
     }
@@ -297,6 +306,8 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
 
       public static final String DISTRICT = "district";
 
+    public static final String APPLY_TIME = "apply_time";
+
       public static final String CREATED_TIME = "created_time";
 
       public static final String UPDATE_TIME = "update_time";
@@ -315,24 +326,25 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     @Override
     public String toString() {
         return "AdvertingPlan{" +
-              "id=" + id +
-                  ", orgId=" + orgId +
-                  ", orgTag=" + orgTag +
-                  ", advertiserId=" + advertiserId +
-                  ", assistantId=" + assistantId +
-                  ", planNumber=" + planNumber +
-                  ", name=" + name +
-                  ", budget=" + budget +
-                  ", releaseStartTime=" + releaseStartTime +
-                  ", releaseEndTime=" + releaseEndTime +
-                  ", type=" + type +
-                  ", duration=" + duration +
-                  ", district=" + district +
-                  ", createdTime=" + createdTime +
-                  ", updateTime=" + updateTime +
-                  ", note=" + note +
-                  ", status=" + status +
-                  ", reason=" + reason +
-              "}";
+                "id=" + id +
+                ", orgId=" + orgId +
+                ", orgTag='" + orgTag + '\'' +
+                ", advertiserId=" + advertiserId +
+                ", assistantId=" + assistantId +
+                ", planNumber='" + planNumber + '\'' +
+                ", name='" + name + '\'' +
+                ", budget=" + budget +
+                ", releaseStartTime=" + releaseStartTime +
+                ", releaseEndTime=" + releaseEndTime +
+                ", type='" + type + '\'' +
+                ", duration='" + duration + '\'' +
+                ", applyTime=" + applyTime +
+                ", district='" + district + '\'' +
+                ", createdTime=" + createdTime +
+                ", updateTime=" + updateTime +
+                ", note='" + note + '\'' +
+                ", status='" + status + '\'' +
+                ", reason='" + reason + '\'' +
+                '}';
     }
 }
