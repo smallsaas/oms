@@ -15,9 +15,19 @@ public class PlanningOrderRecord extends PlanningOrder {
     private String name;
 
     /**
+     * 广告计划编号
+     */
+    private String planNumber;
+
+    /**
      * 广告时长
      */
     private String duration;
+
+    /**
+     * 店小二名称
+     */
+    private String assistantName;
 
     public String getName() {
         return name;
@@ -33,5 +43,21 @@ public class PlanningOrderRecord extends PlanningOrder {
 
     public void setDuration(String duration) {
         this.duration = duration;
+    }
+
+    public String getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(String planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public String getAssistantName() {
+        return assistantName;
+    }
+
+    public void setAssistantName(String assistantName) {
+        this.assistantName = assistantName;
     }
 }
