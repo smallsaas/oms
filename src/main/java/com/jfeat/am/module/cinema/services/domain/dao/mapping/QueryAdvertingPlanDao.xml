@@ -5,14 +5,77 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ca_adverting_plan.id, ca_adverting_plan.org_id AS orgId, ca_adverting_plan.org_tag AS orgTag, ca_adverting_plan.advertiser_id AS advertiserId, ca_adverting_plan.assistant_id AS assistantId, ca_adverting_plan.plan_number AS planNumber, ca_adverting_plan.name, ca_adverting_plan.budget, ca_adverting_plan.release_start_time AS releaseStartTime, ca_adverting_plan.release_end_time AS releaseEndTime, ca_adverting_plan.type, ca_adverting_plan.duration, ca_adverting_plan.district, ca_adverting_plan.created_time AS createdTime, ca_adverting_plan.update_time AS updateTime, ca_adverting_plan.note, ca_adverting_plan.status, ca_adverting_plan.reason
     </sql>
 
+  <!--  <resultMap id="AdvertingPlanModelMap" type="com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel">
+        <id column="id" property="id" />
+        <result column="org_id" property="orgId" />
+        <result column="org_tag" property="orgTag" />
+        <result column="advertiser_id" property="advertiserId" />
+        <result column="assistant_id" property="assistantId" />
+        <result column="plan_number" property="planNumber" />
+        <result column="name" property="name" />
+        <result column="budget" property="budget" />
+        <result column="release_start_time" property="releaseStartTime" />
+        <result column="release_end_time" property="releaseEndTime" />
+        <result column="type" property="type" />
+        <result column="duration" property="duration" />
+        <result column="district" property="district" />
+        <result column="created_time" property="createdTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="apply_time" property="applyTime" />
+        <result column="note" property="note" />
+        <result column="status" property="status" />
+        <result column="reason" property="reason" />
+        <collection property="cinemas" javaType="com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema" column="id">
+            <id column="id" property="id" />
+            <result column="name" property="name" />
+            <result column="city" property="city" />
+            <result column="address" property="address" />
+        </collection>
+        <collection property="films" javaType="com.jfeat.am.module.cinema.services.gen.persistence.model.Film" column="id">
+            <id column="id" property="id" />
+            <result column="name" property="fiml_name" />
+            <result column="manufacture_areas" property="manufactureAreas" />
+            <result column="cover" property="cover" />
+            <result column="producer" property="producer" />
+            <result column="film_code" property="filmCode" />
+        </collection>
+    </resultMap>
+-->
     <sql id="QueryOwnedOrgIds">
          SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{ownerOrgId} order by t_sys_org.node_level ASC
     </sql>
 
     <select id="queryMasterModel" resultType="AdvertingPlanModel">
-       SELECT ca_adverting_plan.*
+       SELECT ca_adverting_plan.*,
+       ca_planning_order.order_number,
+       ca_advertiser.contactName,
+       ca_advertiser.contactPhone,
+       ca_advertiser.address,
+       t_sys_user.name AS assistantName
+
+     /*  ca_cinema.name AS cinema_name,
+       ca_cinema.city,
+       ca_cinema.address,
+       ca_film.name AS fiml_name,
+       ca_film.manufacture_areas,
+       ca_film.cover,
+       ca_film.producer,
+       ca_film.film_code*/
        FROM ca_adverting_plan
+       LEFT JOIN ca_planning_order
+       ON ca_planning_order.id = ca_adverting_plan.id
+       LEFT JOIN t_sys_user
+       ON t_sys_user.id = ca_adverting_plan.assistant_id
+
+     /*  LEFT JOIN
+       ca_plan_cinema ON ca_plan_cinema.plan_id = ca_adverting_plan.id
+       LEFT JOIN
+       ca_cinema ON ca_cinema.id = ca_plan_cinema.cinema_id
+       LEFT JOIN
+       ca_plan_film ON ca_plan_film.plan_id = ca_adverting_plan.id
+       LEFT JOIN
+       ca_film ON ca_film.id = ca_plan_film.film_id*/
        WHERE ca_adverting_plan.id=#{id}
        GROUP BY ca_adverting_plan.id
     </select>
