@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan">
+        <id column="id" property="id" />
+        <result column="org_id" property="orgId" />
+        <result column="org_tag" property="orgTag" />
+        <result column="advertiser_id" property="advertiserId" />
+        <result column="assistant_id" property="assistantId" />
+        <result column="plan_number" property="planNumber" />
+        <result column="name" property="name" />
+        <result column="budget" property="budget" />
+        <result column="release_start_time" property="releaseStartTime" />
+        <result column="release_end_time" property="releaseEndTime" />
+        <result column="type" property="type" />
+        <result column="duration" property="duration" />
+        <result column="district" property="district" />
+        <result column="created_time" property="createdTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="note" property="note" />
+        <result column="status" property="status" />
+        <result column="reason" property="reason" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, org_id, org_tag, advertiser_id, assistant_id, plan_number, name, budget, release_start_time, release_end_time, type, duration, district, created_time, update_time, note, status, reason
+    </sql>
+
+</mapper>

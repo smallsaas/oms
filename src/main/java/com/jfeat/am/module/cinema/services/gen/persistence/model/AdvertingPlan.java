@@ -1,0 +1,333 @@
+package com.jfeat.am.module.cinema.services.gen.persistence.model;
+
+import java.math.BigDecimal;
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.extension.activerecord.Model;
+import java.util.Date;
+import com.baomidou.mybatisplus.annotation.TableId;
+import java.io.Serializable;
+
+/**
+ * <p>
+ * 
+ * </p>
+ *
+ * @author Code generator
+ * @since 2020-09-10
+ */
+@TableName("ca_adverting_plan")
+public class AdvertingPlan extends Model<AdvertingPlan> {
+
+    private static final long serialVersionUID=1L;
+
+      @TableId(value = "id", type = IdType.AUTO)
+      private Long id;
+
+      /**
+     * 鎵�灞炵粍缁嘔D
+     */
+      private Long orgId;
+
+      /**
+     * 缁勭粐鏍囧織
+     */
+      private String orgTag;
+
+      /**
+     * 骞垮憡涓籭d
+     */
+      private Long advertiserId;
+
+      /**
+     * 搴楀皬浜宨d
+     */
+      private Long assistantId;
+
+      /**
+     * 璁″垝缂栧彿
+     */
+      private String planNumber;
+
+      /**
+     * 骞垮憡鍚嶇О
+     */
+      private String name;
+
+      /**
+     * 骞垮憡棰勭畻
+     */
+      private BigDecimal budget;
+
+      /**
+     * 鎶曟斁寮�濮嬫棩鏈�
+     */
+      private Date releaseStartTime;
+
+      /**
+     * 鎶曟斁缁撴潫鏃ユ湡
+     */
+      private Date releaseEndTime;
+
+      /**
+     * 骞垮憡绫诲瀷
+     */
+      private String type;
+
+      /**
+     * 骞垮憡鏃堕暱
+     */
+      private String duration;
+
+      /**
+     * 宸查�夊尯鍩�
+     */
+      private String district;
+
+    private Date createdTime;
+
+    private Date updateTime;
+
+      /**
+     * 璇存槑 澶囨敞
+     */
+      private String note;
+
+      /**
+     * 骞垮憡璁″垝鐘舵�侊紙寰呭鏍搞�佸凡瀹℃牳銆佸凡涓嬪崟銆佸凡鎷掔粷锛�
+     */
+      private String status;
+
+      /**
+     * 鎷掔粷鍘熷洜
+     */
+      private String reason;
+
+    
+    public Long getId() {
+        return id;
+    }
+
+      public AdvertingPlan setId(Long id) {
+          this.id = id;
+          return this;
+      }
+    
+    public Long getOrgId() {
+        return orgId;
+    }
+
+      public AdvertingPlan setOrgId(Long orgId) {
+          this.orgId = orgId;
+          return this;
+      }
+    
+    public String getOrgTag() {
+        return orgTag;
+    }
+
+      public AdvertingPlan setOrgTag(String orgTag) {
+          this.orgTag = orgTag;
+          return this;
+      }
+    
+    public Long getAdvertiserId() {
+        return advertiserId;
+    }
+
+      public AdvertingPlan setAdvertiserId(Long advertiserId) {
+          this.advertiserId = advertiserId;
+          return this;
+      }
+    
+    public Long getAssistantId() {
+        return assistantId;
+    }
+
+      public AdvertingPlan setAssistantId(Long assistantId) {
+          this.assistantId = assistantId;
+          return this;
+      }
+    
+    public String getPlanNumber() {
+        return planNumber;
+    }
+
+      public AdvertingPlan setPlanNumber(String planNumber) {
+          this.planNumber = planNumber;
+          return this;
+      }
+    
+    public String getName() {
+        return name;
+    }
+
+      public AdvertingPlan setName(String name) {
+          this.name = name;
+          return this;
+      }
+    
+    public BigDecimal getBudget() {
+        return budget;
+    }
+
+      public AdvertingPlan setBudget(BigDecimal budget) {
+          this.budget = budget;
+          return this;
+      }
+    
+    public Date getReleaseStartTime() {
+        return releaseStartTime;
+    }
+
+      public AdvertingPlan setReleaseStartTime(Date releaseStartTime) {
+          this.releaseStartTime = releaseStartTime;
+          return this;
+      }
+    
+    public Date getReleaseEndTime() {
+        return releaseEndTime;
+    }
+
+      public AdvertingPlan setReleaseEndTime(Date releaseEndTime) {
+          this.releaseEndTime = releaseEndTime;
+          return this;
+      }
+    
+    public String getType() {
+        return type;
+    }
+
+      public AdvertingPlan setType(String type) {
+          this.type = type;
+          return this;
+      }
+    
+    public String getDuration() {
+        return duration;
+    }
+
+      public AdvertingPlan setDuration(String duration) {
+          this.duration = duration;
+          return this;
+      }
+    
+    public String getDistrict() {
+        return district;
+    }
+
+      public AdvertingPlan setDistrict(String district) {
+          this.district = district;
+          return this;
+      }
+    
+    public Date getCreatedTime() {
+        return createdTime;
+    }
+
+      public AdvertingPlan setCreatedTime(Date createdTime) {
+          this.createdTime = createdTime;
+          return this;
+      }
+    
+    public Date getUpdateTime() {
+        return updateTime;
+    }
+
+      public AdvertingPlan setUpdateTime(Date updateTime) {
+          this.updateTime = updateTime;
+          return this;
+      }
+    
+    public String getNote() {
+        return note;
+    }
+
+      public AdvertingPlan setNote(String note) {
+          this.note = note;
+          return this;
+      }
+    
+    public String getStatus() {
+        return status;
+    }
+
+      public AdvertingPlan setStatus(String status) {
+          this.status = status;
+          return this;
+      }
+    
+    public String getReason() {
+        return reason;
+    }
+
+      public AdvertingPlan setReason(String reason) {
+          this.reason = reason;
+          return this;
+      }
+
+      public static final String ID = "id";
+
+      public static final String ORG_ID = "org_id";
+
+      public static final String ORG_TAG = "org_tag";
+
+      public static final String ADVERTISER_ID = "advertiser_id";
+
+      public static final String ASSISTANT_ID = "assistant_id";
+
+      public static final String PLAN_NUMBER = "plan_number";
+
+      public static final String NAME = "name";
+
+      public static final String BUDGET = "budget";
+
+      public static final String RELEASE_START_TIME = "release_start_time";
+
+      public static final String RELEASE_END_TIME = "release_end_time";
+
+      public static final String TYPE = "type";
+
+      public static final String DURATION = "duration";
+
+      public static final String DISTRICT = "district";
+
+      public static final String CREATED_TIME = "created_time";
+
+      public static final String UPDATE_TIME = "update_time";
+
+      public static final String NOTE = "note";
+
+      public static final String STATUS = "status";
+
+      public static final String REASON = "reason";
+
+      @Override
+    protected Serializable pkVal() {
+          return this.id;
+      }
+
+    @Override
+    public String toString() {
+        return "AdvertingPlan{" +
+              "id=" + id +
+                  ", orgId=" + orgId +
+                  ", orgTag=" + orgTag +
+                  ", advertiserId=" + advertiserId +
+                  ", assistantId=" + assistantId +
+                  ", planNumber=" + planNumber +
+                  ", name=" + name +
+                  ", budget=" + budget +
+                  ", releaseStartTime=" + releaseStartTime +
+                  ", releaseEndTime=" + releaseEndTime +
+                  ", type=" + type +
+                  ", duration=" + duration +
+                  ", district=" + district +
+                  ", createdTime=" + createdTime +
+                  ", updateTime=" + updateTime +
+                  ", note=" + note +
+                  ", status=" + status +
+                  ", reason=" + reason +
+              "}";
+    }
+}
