@@ -11,22 +11,22 @@
     </sql>
 
     <select id="queryMasterModel" resultType="OrderModel">
-       SELECT ca_planning_order.*
+          SELECT ca_planning_order.*,
        ca_adverting_plan.plan_number,
        ca_adverting_plan.name,
        ca_adverting_plan.budget,
        ca_adverting_plan.type,
        ca_adverting_plan.duration,
        ca_adverting_plan.district,
-       ca_advertiser.contactName,
-       ca_advertiser.contactPhone,
-       ca_advertiser.companyName,
+       ca_advertiser.contact_name,
+       ca_advertiser.contact_phone,
+       ca_advertiser.company_name,
        ca_advertiser.address,
-       t_sys_user.name AS assistantName
-       FROM ca_order.district
+       t_sys_user.name AS assistant_name
+       FROM ca_planning_order
        LEFT JOIN
        ca_adverting_plan
-       ON ca_adverting_plan.id = ca_order.plan_id
+       ON ca_adverting_plan.id = ca_planning_order.plan_id
        LEFT JOIN ca_advertiser
        ON ca_advertiser.id = ca_adverting_plan.advertiser_id
        LEFT JOIN
