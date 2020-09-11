@@ -13,11 +13,11 @@
     <select id="queryMasterModel" resultType="OrderTaskModel">
        SELECT ca_order_task.*,
        ca_cinema.name,
-       ca_film.name AS film_name,
-       ca_film.film_start_date,
-       ca_film.film_end_date,
-       ca_film.round,
-       ca_film.duration
+       ca_order_task_schedule.film_name,
+       ca_order_task_schedule.film_start_date,
+       ca_order_task_schedule.film_end_date,
+       ca_order_task_schedule.round,
+       ca_order_task_schedule.duration
        FROM ca_order_task
        LEFT JOIN
        ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
