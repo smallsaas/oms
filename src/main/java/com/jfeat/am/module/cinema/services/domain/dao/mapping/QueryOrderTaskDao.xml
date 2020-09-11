@@ -11,8 +11,19 @@
     </sql>
 
     <select id="queryMasterModel" resultType="OrderTaskModel">
-       SELECT ca_order_task.*
+       SELECT ca_order_task.*,
+       ca_cinema.name,
+       ca_film.name AS film_name,
+       ca_film.film_start_date,
+       ca_film.film_end_date,
+       ca_film.round,
+       ca_film.duration
        FROM ca_order_task
+       LEFT JOIN
+       ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
+       LEFT JOIN
+       ca_order_task_schedule ON ca_order_task_schedule.order_task_id = ca_order_task.id
+
        WHERE ca_order_task.id=#{id}
        GROUP BY ca_order_task.id
     </select>
