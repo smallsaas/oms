@@ -10,14 +10,16 @@
         <result column="plan_id" property="planId" />
         <result column="order_number" property="orderNumber" />
         <result column="fee" property="fee" />
-        <result column="status" property="status" />
+        <result column="fee" property="fee" />
+        <result column="release_start_time" property="releaseStartTime" />
+        <result column="release_end_time" property="releaseEndTime" />
         <result column="advertiser_id" property="advertiserId" />
         <result column="assistant_id" property="assistantId" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, plan_id, order_number, fee, status, advertiser_id, assistant_id
+        id, org_id, org_tag, plan_id, order_number, fee,release_start_time, status,release_end_time, advertiser_id, assistant_id
     </sql>
 
 </mapper>
