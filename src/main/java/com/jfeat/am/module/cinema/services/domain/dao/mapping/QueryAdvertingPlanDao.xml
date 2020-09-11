@@ -49,8 +49,8 @@
     <select id="queryMasterModel" resultType="AdvertingPlanModel">
        SELECT ca_adverting_plan.*,
        ca_planning_order.order_number,
-       ca_advertiser.contactName,
-       ca_advertiser.contactPhone,
+       ca_advertiser.contact_name,
+       ca_advertiser.contact_phone,
        ca_advertiser.address,
        t_sys_user.name AS assistantName
 
