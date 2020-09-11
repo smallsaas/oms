@@ -1,4 +1,4 @@
-package com.jfeat.am.module.cinema.services.domain.dto;
+package com.jfeat.am.module.cinema.services.biz.dto;
 
 import lombok.AccessLevel;
 import lombok.Data;
