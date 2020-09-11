@@ -1,0 +1,33 @@
+package com.jfeat.am.module.cinema.services.biz.enums;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.util.stream.Stream;
+
+/**
+ * Created on 2020/9/11 7:07 下午.
+ *
+ * 订单状态
+ * @author Wen Hao
+ */
+@Getter
+@AllArgsConstructor
+public enum OrderStatusEnum {
+    PASS("AUDIT_PASS", "审核通过"),
+    EXECUTING("EXECUTING", "执行中"),
+    ABOLISHED("ABOLISHED", "已作废");
+
+    private String value;
+    private String desc;
+
+    public static OrderStatusEnum getByValue(String value) {
+        for (OrderStatusEnum orderStatusEnum : values()) {
+            if (orderStatusEnum.getValue().equals(value)) {
+                return orderStatusEnum;
+            }
+        }
+        return null;
+    }
+}
