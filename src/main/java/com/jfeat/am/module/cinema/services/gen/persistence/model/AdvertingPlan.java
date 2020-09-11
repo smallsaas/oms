@@ -25,62 +25,67 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
       private Long id;
 
       /**
-     * 鎵�灞炵粍缁嘔D
+     * 所属组织ID
      */
       private Long orgId;
 
       /**
-     * 缁勭粐鏍囧織
+     * 组织标志
      */
       private String orgTag;
 
       /**
-     * 骞垮憡涓籭d
+     * 广告主id
      */
       private Long advertiserId;
 
       /**
-     * 搴楀皬浜宨d
+     * 店小二id
      */
       private Long assistantId;
 
       /**
-     * 璁″垝缂栧彿
+     * 计划编号
      */
       private String planNumber;
 
       /**
-     * 骞垮憡鍚嶇О
+     * 广告名称
      */
       private String name;
 
       /**
-     * 骞垮憡棰勭畻
+     * 广告预算
      */
       private BigDecimal budget;
 
       /**
-     * 鎶曟斁寮�濮嬫棩鏈�
+     * 投放开始日期
      */
       private Date releaseStartTime;
 
       /**
-     * 鎶曟斁缁撴潫鏃ユ湡
+     * 投放结束日期
      */
       private Date releaseEndTime;
 
       /**
-     * 骞垮憡绫诲瀷
+     * 广告类型
      */
       private String type;
 
       /**
-     * 骞垮憡鏃堕暱
+     * 广告时长
      */
       private String duration;
 
+    /**
+     * 申请时间
+     */
+    private String applyTime;
+
       /**
-     * 宸查�夊尯鍩�
+     * 已选区域
      */
       private String district;
 

@@ -24,47 +24,47 @@ public class FilmSchedule extends Model<FilmSchedule> {
       private Long id;
 
       /**
-     * 鎵�灞炵粍缁嘔D
+     * 所属组织ID
      */
       private Long orgId;
 
       /**
-     * 缁勭粐鏍囧織
+     * 组织标志
      */
       private String orgTag;
 
       /**
-     * 褰辩墖id
+     * 影片id
      */
       private Long filmId;
 
       /**
-     * 褰辩墖鍚嶇О
+     * 影片名称
      */
       private String filmName;
 
       /**
-     * 鍑哄搧鍦板尯
+     * 出品地区
      */
       private String manufactureAreas;
 
       /**
-     * 褰辩墖鍑哄搧鏂�
+     * 影片出品方
      */
       private String producer;
 
       /**
-     * 鎾斁寮�濮嬫椂闂�
+     * 播放开始时间
      */
       private Date filmStartTime;
 
       /**
-     * 鎾斁缁撴潫鏃堕棿
+     * 播放结束时间
      */
       private Date filmEndTime;
 
       /**
-     * 涓婃槧鐘舵�侊紙鏈笂鏄狅紝涓婃槧涓紝宸蹭笂鏄狅級
+     * 涓上映状态（未上映，上映中，已上映）
      */
       private String status;
 

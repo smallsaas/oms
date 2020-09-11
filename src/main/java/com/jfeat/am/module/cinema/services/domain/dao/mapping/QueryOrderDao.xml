@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryOrderDao">
-                                                                                                                                                                                                                                                                                                                                                        <sql id="Base_Column_List">
+    <sql id="Base_Column_List">
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ca_order.id, ca_order.org_id AS orgId, ca_order.org_tag AS orgTag, ca_order.plan_id AS planId, ca_order.order_number AS orderNumber, ca_order.fee, ca_order.status, ca_order.advertiser_id AS advertiserId, ca_order.assistant_id AS assistantId
     </sql>
 
-        <sql id="QueryOwnedOrgIds">
+    <sql id="QueryOwnedOrgIds">
          SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{ownerOrgId} order by t_sys_org.node_level ASC
     </sql>
-    
+
     <select id="queryMasterModel" resultType="OrderModel">
        SELECT ca_order.*
        FROM ca_order
@@ -18,61 +18,62 @@
     </select>
 
 
-                                        
     <select id="findOrderPage" resultType="PlanningOrderRecord" parameterType="PlanningOrderRecord">
-            SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
 
         FROM ca_order
-                <if test="record.orgId > 0">
+        <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
-                WHERE 1=1
-                <if test="record.orgId > 0">
+        WHERE 1=1
+        <if test="record.orgId > 0">
             AND t_sys_user.org_id = ownedOrgIds.id
         </if>
-                                                                            <if test="record.id != null and record.id>0 ">
-                                    AND ca_order.id LIKE CONCAT('%',#{record.id},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.orgId != null and record.orgId>0 ">
-                                    AND ca_order.org_id IN <include refid="QueryOwnedOrgIds"/>
-                            </if>
-                                                                    
-                                                                                        <if test="record.orgTag != null and record.orgTag!= ''">
-                                    AND ca_order.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.planId != null and record.planId>0 ">
-                                    AND ca_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.orderNumber != null and record.orderNumber!= ''">
-                                    AND ca_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
-                            </if>
-                                                                    <if test="record.fee != null and record.fee>0 ">
-                                    AND ca_order.fee LIKE CONCAT('%',#{record.fee},'%')
-                            </if>
-                                                                    <if test="record.status != null and record.status!= ''">
-                                    AND ca_order.status LIKE CONCAT('%',#{record.status},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.advertiserId != null and record.advertiserId>0 ">
-                                    AND ca_order.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.assistantId != null and record.assistantId>0 ">
-                                    AND ca_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
-                            </if>
-                <if test="startTime != null">
+        <if test="record.id != null and record.id>0 ">
+            AND ca_order.id LIKE CONCAT('%',#{record.id},'%')
+        </if>
+
+        <if test="record.orgId != null and record.orgId>0 ">
+            AND ca_order.org_id IN
+            <include refid="QueryOwnedOrgIds"/>
+        </if>
+
+        <if test="record.orgTag != null and record.orgTag!= ''">
+            AND ca_order.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
+        </if>
+
+        <if test="record.planId != null and record.planId>0 ">
+            AND ca_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
+        </if>
+
+        <if test="record.orderNumber != null and record.orderNumber!= ''">
+            AND ca_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
+        </if>
+        <if test="record.fee != null and record.fee>0 ">
+            AND ca_order.fee LIKE CONCAT('%',#{record.fee},'%')
+        </if>
+        <if test="record.status != null and record.status!= ''">
+            AND ca_order.status LIKE CONCAT('%',#{record.status},'%')
+        </if>
+
+        <if test="record.advertiserId != null and record.advertiserId>0 ">
+            AND ca_order.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
+        </if>
+
+        <if test="record.assistantId != null and record.assistantId>0 ">
+            AND ca_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
+        </if>
+        <if test="startTime != null">
             <![CDATA[AND ca_order.start_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
             <![CDATA[AND ca_order.end_time <= DATE(#{endTime)]]>
         </if>
-            <!--
-        <if test="search != null and search != ''">
-            OR ca_order.name LIKE CONCAT('%',#{search},'%')
-        </if>
-        -->
-                                    </select>
+        <!--
+    <if test="search != null and search != ''">
+        OR ca_order.name LIKE CONCAT('%',#{search},'%')
+    </if>
+    -->
+    </select>
 </mapper>

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    <sql id="Base_Column_List">
+    <sql id="Base_Column_List">
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ca_adverting_plan.id, ca_adverting_plan.org_id AS orgId, ca_adverting_plan.org_tag AS orgTag, ca_adverting_plan.advertiser_id AS advertiserId, ca_adverting_plan.assistant_id AS assistantId, ca_adverting_plan.plan_number AS planNumber, ca_adverting_plan.name, ca_adverting_plan.budget, ca_adverting_plan.release_start_time AS releaseStartTime, ca_adverting_plan.release_end_time AS releaseEndTime, ca_adverting_plan.type, ca_adverting_plan.duration, ca_adverting_plan.district, ca_adverting_plan.created_time AS createdTime, ca_adverting_plan.update_time AS updateTime, ca_adverting_plan.note, ca_adverting_plan.status, ca_adverting_plan.reason
     </sql>
 
-        <sql id="QueryOwnedOrgIds">
+    <sql id="QueryOwnedOrgIds">
          SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{ownerOrgId} order by t_sys_org.node_level ASC
     </sql>
-    
+
     <select id="queryMasterModel" resultType="AdvertingPlanModel">
        SELECT ca_adverting_plan.*
        FROM ca_adverting_plan
@@ -18,92 +18,93 @@
     </select>
 
 
-                                                                            
     <select id="findAdvertingPlanPage" resultType="AdvertingPlanRecord" parameterType="AdvertingPlanRecord">
-            SELECT <include refid="Base_Column_List"/>
+        SELECT
+        <include refid="Base_Column_List"/>
 
         FROM ca_adverting_plan
-                <if test="record.orgId > 0">
+        <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
-                WHERE 1=1
-                <if test="record.orgId > 0">
+        WHERE 1=1
+        <if test="record.orgId > 0">
             AND t_sys_user.org_id = ownedOrgIds.id
         </if>
-                                                                            <if test="record.id != null and record.id>0 ">
-                                    AND ca_adverting_plan.id LIKE CONCAT('%',#{record.id},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.orgId != null and record.orgId>0 ">
-                                    AND ca_adverting_plan.org_id IN <include refid="QueryOwnedOrgIds"/>
-                            </if>
-                                                                    
-                                                                                        <if test="record.orgTag != null and record.orgTag!= ''">
-                                    AND ca_adverting_plan.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.advertiserId != null and record.advertiserId>0 ">
-                                    AND ca_adverting_plan.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.assistantId != null and record.assistantId>0 ">
-                                    AND ca_adverting_plan.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.planNumber != null and record.planNumber!= ''">
-                                    AND ca_adverting_plan.plan_number LIKE CONCAT('%',#{record.planNumber},'%')
-                            </if>
-                                                                    <if test="record.name != null and record.name!= ''">
-                                    AND ca_adverting_plan.name LIKE CONCAT('%',#{record.name},'%')
-                            </if>
-                                                                    <if test="record.budget != null and record.budget>0 ">
-                                    AND ca_adverting_plan.budget LIKE CONCAT('%',#{record.budget},'%')
-                            </if>
-                                                                    
-                                                                                                        <if test="record.releaseStartTime != null and record.releaseStartTime>0 ">
-                                    AND ca_adverting_plan.release_start_time LIKE CONCAT('%',#{record.releaseStartTime},'%')
-                            </if>
-                                                                    
-                                                                                                        <if test="record.releaseEndTime != null and record.releaseEndTime>0 ">
-                                    AND ca_adverting_plan.release_end_time LIKE CONCAT('%',#{record.releaseEndTime},'%')
-                            </if>
-                                                                    <if test="record.type != null and record.type!= ''">
-                                    AND ca_adverting_plan.type LIKE CONCAT('%',#{record.type},'%')
-                            </if>
-                                                                    <if test="record.duration != null and record.duration!= ''">
-                                    AND ca_adverting_plan.duration LIKE CONCAT('%',#{record.duration},'%')
-                            </if>
-                                                                    <if test="record.district != null and record.district!= ''">
-                                    AND ca_adverting_plan.district LIKE CONCAT('%',#{record.district},'%')
-                            </if>
-                                                                                
-                                                                                        <if test="record.createdTime != null and record.createdTime>0 ">
-                                    AND ca_adverting_plan.created_time LIKE CONCAT('%',#{record.createdTime},'%')
-                            </if>
-                                                                    
-                                                                                        <if test="record.updateTime != null and record.updateTime>0 ">
-                                    AND ca_adverting_plan.update_time LIKE CONCAT('%',#{record.updateTime},'%')
-                            </if>
-                                                                    <if test="record.note != null and record.note!= ''">
-                                    AND ca_adverting_plan.note LIKE CONCAT('%',#{record.note},'%')
-                            </if>
-                                                                    <if test="record.status != null and record.status!= ''">
-                                    AND ca_adverting_plan.status LIKE CONCAT('%',#{record.status},'%')
-                            </if>
-                                                                    <if test="record.reason != null and record.reason!= ''">
-                                    AND ca_adverting_plan.reason LIKE CONCAT('%',#{record.reason},'%')
-                            </if>
-                <if test="startTime != null">
+        <if test="record.id != null and record.id>0 ">
+            AND ca_adverting_plan.id LIKE CONCAT('%',#{record.id},'%')
+        </if>
+
+        <if test="record.orgId != null and record.orgId>0 ">
+            AND ca_adverting_plan.org_id IN
+            <include refid="QueryOwnedOrgIds"/>
+        </if>
+
+        <if test="record.orgTag != null and record.orgTag!= ''">
+            AND ca_adverting_plan.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
+        </if>
+
+        <if test="record.advertiserId != null and record.advertiserId>0 ">
+            AND ca_adverting_plan.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
+        </if>
+
+        <if test="record.assistantId != null and record.assistantId>0 ">
+            AND ca_adverting_plan.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
+        </if>
+
+        <if test="record.planNumber != null and record.planNumber!= ''">
+            AND ca_adverting_plan.plan_number LIKE CONCAT('%',#{record.planNumber},'%')
+        </if>
+        <if test="record.name != null and record.name!= ''">
+            AND ca_adverting_plan.name LIKE CONCAT('%',#{record.name},'%')
+        </if>
+        <if test="record.budget != null and record.budget>0 ">
+            AND ca_adverting_plan.budget LIKE CONCAT('%',#{record.budget},'%')
+        </if>
+
+        <if test="record.releaseStartTime != null and record.releaseStartTime>0 ">
+            AND ca_adverting_plan.release_start_time LIKE CONCAT('%',#{record.releaseStartTime},'%')
+        </if>
+
+        <if test="record.releaseEndTime != null and record.releaseEndTime>0 ">
+            AND ca_adverting_plan.release_end_time LIKE CONCAT('%',#{record.releaseEndTime},'%')
+        </if>
+        <if test="record.type != null and record.type!= ''">
+            AND ca_adverting_plan.type LIKE CONCAT('%',#{record.type},'%')
+        </if>
+        <if test="record.duration != null and record.duration!= ''">
+            AND ca_adverting_plan.duration LIKE CONCAT('%',#{record.duration},'%')
+        </if>
+        <if test="record.district != null and record.district!= ''">
+            AND ca_adverting_plan.district LIKE CONCAT('%',#{record.district},'%')
+        </if>
+
+        <if test="record.createdTime != null and record.createdTime>0 ">
+            AND ca_adverting_plan.created_time LIKE CONCAT('%',#{record.createdTime},'%')
+        </if>
+
+        <if test="record.updateTime != null and record.updateTime>0 ">
+            AND ca_adverting_plan.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+        </if>
+        <if test="record.note != null and record.note!= ''">
+            AND ca_adverting_plan.note LIKE CONCAT('%',#{record.note},'%')
+        </if>
+        <if test="record.status != null and record.status!= ''">
+            AND ca_adverting_plan.status LIKE CONCAT('%',#{record.status},'%')
+        </if>
+        <if test="record.reason != null and record.reason!= ''">
+            AND ca_adverting_plan.reason LIKE CONCAT('%',#{record.reason},'%')
+        </if>
+        <if test="startTime != null">
             <![CDATA[AND ca_adverting_plan.start_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
             <![CDATA[AND ca_adverting_plan.end_time <= DATE(#{endTime)]]>
         </if>
-            <!--
-        <if test="search != null and search != ''">
-            OR ca_adverting_plan.name LIKE CONCAT('%',#{search},'%')
-        </if>
-        -->
-                                                            ORDER BY created_time DESC
-                        </select>
+        <!--
+    <if test="search != null and search != ''">
+        OR ca_adverting_plan.name LIKE CONCAT('%',#{search},'%')
+    </if>
+    -->
+        ORDER BY created_time DESC
+    </select>
 </mapper>

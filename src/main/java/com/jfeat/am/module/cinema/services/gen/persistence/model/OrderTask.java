@@ -23,32 +23,32 @@ public class OrderTask extends Model<OrderTask> {
       private Long id;
 
       /**
-     * 鎵�灞炵粍缁嘔D
+     * 所属组织ID
      */
       private Long orgId;
 
       /**
-     * 缁勭粐鏍囧織
+     * 组织标志
      */
       private String orgTag;
 
       /**
-     * 鎬昏鍗昳d
+     * 总订单id
      */
       private Long orderId;
 
       /**
-     * 瀛愯鍗曠紪鍙�
+     * 子订单编号
      */
       private String taskNumber;
 
       /**
-     * 褰遍櫌id
+     * 影院id
      */
       private Long cinemaId;
 
       /**
-     * 璁㈠崟鐘舵�侊紙寰呮姇鏀俱�佹姇鏀句腑銆佹姇鏀剧粨鏉熴�佸凡缁撴銆佸凡缁撶畻 锛�
+     * 订单状态（待投放、投放中、投放结束、已结案、已结算 ）
      */
       private String status;
 

@@ -24,47 +24,47 @@ public class OrderTaskSchedule extends Model<OrderTaskSchedule> {
       private Long id;
 
       /**
-     * 瀛愯鍗昳d
+     * 子订单id
      */
       private Long orderTaskId;
 
       /**
-     * 褰辩墖鍚�
+     * 影片名
      */
       private String filmName;
 
       /**
-     * 褰辩墖鎶曟斁鐘舵�侊紙鏈姇鏀撅紝宸叉姇鏀撅紝宸叉嫆缁濓級
+     * 影片投放状态（未投放，已投放，已拒绝）
      */
       private String status;
 
       /**
-     * 鎺掓湡鎾斁寮�濮嬫棩鏈�
+     * 排期播放开始日期
      */
       private Date filmStartDate;
 
       /**
-     * 鎺掓湡鎾斁缁撴潫鏃ユ湡
+     * 排期播放结束日期
      */
       private Date filmEndDate;
 
       /**
-     * 鍦烘 (姣忓ぉ)
+     * 场次 (每天)
      */
       private Integer round;
 
       /**
-     * 褰卞巺鏁�
+     * 影厅数
      */
       private Integer roomNumber;
 
       /**
-     * 鎶曟斁鏃堕棿 // 鍏蜂綋鏃堕棿
+     * 投放时间 // 具体时间
      */
       private Date castShowTime;
 
       /**
-     * 骞垮憡鏃堕暱 // 绉�
+     * 广告时长 // 秒
      */
       private Integer duration;
 

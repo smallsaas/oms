@@ -15,12 +15,12 @@ import java.util.List;
  * Created by Code generator on 2020-09-10
  */
 public interface QueryFilmScheduleDao extends QueryMasterDao<FilmSchedule> {
-   /*
-    * Query entity list by page
-    */
+    /*
+     * Query entity list by page
+     */
     List<FilmScheduleRecord> findFilmSchedulePage(Page<FilmScheduleRecord> page, @Param("record") FilmScheduleRecord record,
-                                            @Param("search") String search, @Param("orderBy") String orderBy,
-                                            @Param("startTime") Date startTime, @Param("endTime") Date endTime);
+                                                  @Param("search") String search, @Param("orderBy") String orderBy,
+                                                  @Param("startTime") Date startTime, @Param("endTime") Date endTime);
 
     /*
      * Query entity model for details

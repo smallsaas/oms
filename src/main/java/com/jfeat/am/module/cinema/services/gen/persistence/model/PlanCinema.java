@@ -23,12 +23,12 @@ public class PlanCinema extends Model<PlanCinema> {
       private Long id;
 
       /**
-     * 骞垮憡璁″垝id
+     * 广告计划id
      */
       private Long planId;
 
       /**
-     * 褰遍櫌id
+     * 影院id
      */
       private Long cinemaId;
 

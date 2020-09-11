@@ -24,37 +24,37 @@ public class Film extends Model<Film> {
       private Long id;
 
       /**
-     * 鎵�灞炵粍缁嘔D
+     * 所属组织ID
      */
       private Long orgId;
 
       /**
-     * 缁勭粐鏍囧織
+     * 组织标志
      */
       private String orgTag;
 
       /**
-     * 褰辩墖鍚嶇О
+     * 影片名称
      */
       private String name;
 
       /**
-     * 鍑哄搧鍦板尯
+     * 出品地区
      */
       private String manufactureAreas;
 
       /**
-     * 褰辩墖灏侀潰
+     * 影片封面
      */
       private String cover;
 
       /**
-     * 褰辩墖鍑哄搧鏂�
+     * 影片出品方
      */
       private String producer;
 
       /**
-     * 褰辩墖缂栧彿
+     * 影片编号
      */
       private String filmCode;
 

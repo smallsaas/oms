@@ -24,12 +24,12 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
       private Long id;
 
       /**
-     * 瀛愯鍗昳d
+     * 子订单id
      */
       private Long orderTaskId;
 
       /**
-     * 鎵ц浜篿d
+     * 执行人id
      */
       private Long operator;
 
@@ -38,52 +38,52 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
     private Date updateTime;
 
       /**
-     * 褰辩墖鍚�
+     * 影片名
      */
       private String filmName;
 
       /**
-     * 褰辩墖id
+     * 影片id
      */
       private Long filmId;
 
       /**
-     * 鎺掓湡鎾斁寮�濮嬫棩鏈�
+     * 排期播放开始日期
      */
       private Date fromFilmStartDate;
 
       /**
-     * 鎺掓湡鎾斁缁撴潫鏃ユ湡
+     * 排期播放结束日期
      */
       private Date fromFilmEndDate;
 
       /**
-     * 鎺掓湡鎾斁寮�濮嬫棩鏈�
+     * 排期播放开始日期
      */
       private Date toFilmStartDate;
 
       /**
-     * 鎺掓湡鎾斁缁撴潫鏃ユ湡
+     * 排期播放结束日期
      */
       private Date toFilmEndDate;
 
       /**
-     * 骞垮憡鏃堕暱 // 绉�
+     * 广告时长 // 秒
      */
       private Integer fromDuration;
 
       /**
-     * 骞垮憡鏃堕暱 // 绉�
+     * 广告时长 // 秒
      */
       private Integer toDuration;
 
       /**
-     * 鍦烘
+     * 场次
      */
       private Integer fromRound;
 
       /**
-     * 鍦烘
+     * 场次
      */
       private Integer toRound;
 
