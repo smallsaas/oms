@@ -65,6 +65,8 @@
        FROM ca_adverting_plan
        LEFT JOIN ca_planning_order
        ON ca_planning_order.id = ca_adverting_plan.id
+       LEFT JOIN ca_advertiser
+       ON ca_advertiser.id = ca_adverting_plan.advertiser_id
        LEFT JOIN t_sys_user
        ON t_sys_user.id = ca_adverting_plan.assistant_id
 
