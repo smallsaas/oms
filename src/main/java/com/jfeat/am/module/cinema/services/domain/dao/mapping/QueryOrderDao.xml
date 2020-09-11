@@ -21,8 +21,12 @@
     <select id="findOrderPage" resultType="PlanningOrderRecord" parameterType="PlanningOrderRecord">
         SELECT
         <include refid="Base_Column_List"/>
-
+        ca_adverting_plan.name,
+        ca_adverting_plan.duration
         FROM ca_order
+        LEFT JOIN
+        ca_adverting_plan
+        ON ca_adverting_plan.id = ca_order.plan_id
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
