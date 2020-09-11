@@ -8,6 +8,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import io.swagger.models.auth.In;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -158,7 +159,9 @@ public class AdvertingPlanEndpoint {
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                                    @RequestParam(name = "releaseEndTime", required = false) Date releaseEndTime,
                                    @RequestParam(name = "type", required = false) String type,
-                                   @RequestParam(name = "duration", required = false) String duration,
+                                   @RequestParam(name = "duration", required = false) Integer duration,
+                                   @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+                                   @RequestParam(name = "applyTime", required = false) Date applyTime,
                                    @RequestParam(name = "district", required = false) String district,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                                    @RequestParam(name = "createdTime", required = false) Date createdTime,
@@ -198,6 +201,7 @@ public class AdvertingPlanEndpoint {
         record.setReleaseEndTime(releaseEndTime);
         record.setType(type);
         record.setDuration(duration);
+        record.setApplyTime(applyTime);
         record.setDistrict(district);
         record.setCreatedTime(createdTime);
         record.setUpdateTime(updateTime);
