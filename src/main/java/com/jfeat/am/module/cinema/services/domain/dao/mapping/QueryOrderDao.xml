@@ -11,8 +11,28 @@
     </sql>
 
     <select id="queryMasterModel" resultType="OrderModel">
-       SELECT ca_order.*
-       FROM ca_order
+       SELECT ca_planning_order.*
+       ca_adverting_plan.plan_number,
+       ca_adverting_plan.name,
+       ca_adverting_plan.budget,
+       ca_adverting_plan.type,
+       ca_adverting_plan.duration,
+       ca_adverting_plan.district,
+       ca_advertiser.contactName,
+       ca_advertiser.contactPhone,
+       ca_advertiser.companyName,
+       ca_advertiser.address,
+       t_sys_user.name AS assistantName
+       FROM ca_order.district
+       LEFT JOIN
+       ca_adverting_plan
+       ON ca_adverting_plan.id = ca_order.plan_id
+       LEFT JOIN ca_advertiser
+       ON ca_advertiser.id = ca_adverting_plan.advertiser_id
+       LEFT JOIN
+       t_sys_user
+       ON t_sys_user.id = ca_planning_order.advertiser_id
+
        WHERE ca_order.id=#{id}
        GROUP BY ca_order.id
     </select>
