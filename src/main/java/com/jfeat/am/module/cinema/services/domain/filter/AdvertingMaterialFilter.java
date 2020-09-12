@@ -1,19 +1,19 @@
 package com.jfeat.am.module.cinema.services.domain.filter;
 
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 import com.jfeat.crud.plus.CRUDFilter;
 
 
 /**
  * Created by Code generator on 2020-09-11
  */
-public class PlanningMaterialFilter implements CRUDFilter<PlanningMaterial> {
+public class AdvertingMaterialFilter implements CRUDFilter<AdvertingMaterial> {
 
     private String[] ignoreFields = new String[]{};
     private String[] updateIgnoreFields = new String[]{};
 
     @Override
-    public void filter(PlanningMaterial entity, boolean insertOrUpdate) {
+    public void filter(AdvertingMaterial entity, boolean insertOrUpdate) {
 
         //if insertOrUpdate is true,means for insert, do this
         if (insertOrUpdate){
