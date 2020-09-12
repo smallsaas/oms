@@ -1,7 +1,7 @@
 package com.jfeat.am.module.cinema.services.gen.persistence.dao;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 
 /**
  * <p>
@@ -11,6 +11,6 @@ import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningMateria
  * @author Code generator
  * @since 2020-09-11
  */
-public interface PlanningMaterialMapper extends BaseMapper<PlanningMaterial> {
+public interface AdvertingMaterialMapper extends BaseMapper<AdvertingMaterial> {
 
 }
