@@ -1,11 +1,11 @@
 package com.jfeat.am.module.cinema.api;
 
 
-import com.jfeat.am.module.cinema.api.permission.PlanningMaterialPermission;
-import com.jfeat.am.module.cinema.services.domain.dao.QueryPlanningMaterialDao;
-import com.jfeat.am.module.cinema.services.domain.model.PlanningMaterialRecord;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningMaterialService;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningMaterial;
+import com.jfeat.am.module.cinema.api.permission.AdvertingMaterialPermission;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingMaterialDao;
+import com.jfeat.am.module.cinema.services.domain.model.AdvertingMaterialRecord;
+import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -24,22 +24,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.dao.DuplicateKeyException;
 import com.jfeat.crud.base.tips.SuccessTip;
-import com.jfeat.crud.base.request.Ids;
 import com.jfeat.crud.base.tips.Tip;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
-import com.jfeat.crud.plus.CRUDObject;
 import com.jfeat.am.common.annotation.Permission;
-
-import java.math.BigDecimal;
 
 
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import java.util.Date;
-// ca_planning_material
+// ca_adverting_material
 // serviceOnly
 // false
 // ${cfg.slave1}
@@ -54,26 +50,26 @@ import java.util.Date;
  */
 @RestController
 
-@Api("PlanningMaterial")
-@RequestMapping("/api/crud/planningMaterial/planningMaterials")
-public class PlanningMaterialEndpoint {
+@Api("AdvertingMaterial")
+@RequestMapping("/api/crud/advertingMaterial/advertingMaterials")
+public class AdvertingMaterialEndpoint {
 
 
     @Resource
-    PlanningMaterialService planningMaterialService;
+    AdvertingMaterialService advertingMaterialService;
 
     @Resource
-    QueryPlanningMaterialDao queryPlanningMaterialDao;
+    QueryAdvertingMaterialDao queryAdvertingMaterialDao;
 
-    @BusinessLog(name = "PlanningMaterial", value = "create PlanningMaterial")
-    @Permission(PlanningMaterialPermission.PLANNINGMATERIAL_NEW)
+    @BusinessLog(name = "AdvertingMaterial", value = "create AdvertingMaterial")
+    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_NEW)
     @PostMapping
-    @ApiOperation(value = "新建 PlanningMaterial", response = PlanningMaterial.class)
-    public Tip createPlanningMaterial(@RequestBody PlanningMaterial entity) {
+    @ApiOperation(value = "新建 AdvertingMaterial", response = AdvertingMaterial.class)
+    public Tip createAdvertingMaterial(@RequestBody AdvertingMaterial entity) {
 
         Integer affected = 0;
         try {
-            affected = planningMaterialService.createMaster(entity);
+            affected = advertingMaterialService.createMaster(entity);
 
         } catch (DuplicateKeyException e) {
             throw new BusinessException(BusinessCode.DuplicateKey);
@@ -82,32 +78,32 @@ public class PlanningMaterialEndpoint {
         return SuccessTip.create(affected);
     }
 
-    @Permission(PlanningMaterialPermission.PLANNINGMATERIAL_VIEW)
+    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_VIEW)
     @GetMapping("/{id}")
-    @ApiOperation(value = "查看 PlanningMaterial", response = PlanningMaterial.class)
-    public Tip getPlanningMaterial(@PathVariable Long id) {
-        return SuccessTip.create(planningMaterialService.queryMasterModel(queryPlanningMaterialDao, id));
+    @ApiOperation(value = "查看 AdvertingMaterial", response = AdvertingMaterial.class)
+    public Tip getAdvertingMaterial(@PathVariable Long id) {
+        return SuccessTip.create(advertingMaterialService.queryMasterModel(queryAdvertingMaterialDao, id));
     }
 
-    @BusinessLog(name = "PlanningMaterial", value = "update PlanningMaterial")
-    @Permission(PlanningMaterialPermission.PLANNINGMATERIAL_EDIT)
+    @BusinessLog(name = "AdvertingMaterial", value = "update AdvertingMaterial")
+    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_EDIT)
     @PutMapping("/{id}")
-    @ApiOperation(value = "修改 PlanningMaterial", response = PlanningMaterial.class)
-    public Tip updatePlanningMaterial(@PathVariable Long id, @RequestBody PlanningMaterial entity) {
+    @ApiOperation(value = "修改 AdvertingMaterial", response = AdvertingMaterial.class)
+    public Tip updateAdvertingMaterial(@PathVariable Long id, @RequestBody AdvertingMaterial entity) {
         entity.setId(id);
-        return SuccessTip.create(planningMaterialService.updateMaster(entity));
+        return SuccessTip.create(advertingMaterialService.updateMaster(entity));
     }
 
-    @BusinessLog(name = "PlanningMaterial", value = "delete PlanningMaterial")
-    @Permission(PlanningMaterialPermission.PLANNINGMATERIAL_DELETE)
+    @BusinessLog(name = "AdvertingMaterial", value = "delete AdvertingMaterial")
+    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_DELETE)
     @DeleteMapping("/{id}")
-    @ApiOperation("删除 PlanningMaterial")
-    public Tip deletePlanningMaterial(@PathVariable Long id) {
-        return SuccessTip.create(planningMaterialService.deleteMaster(id));
+    @ApiOperation("删除 AdvertingMaterial")
+    public Tip deleteAdvertingMaterial(@PathVariable Long id) {
+        return SuccessTip.create(advertingMaterialService.deleteMaster(id));
     }
 
-    @Permission(PlanningMaterialPermission.PLANNINGMATERIAL_VIEW)
-    @ApiOperation(value = "PlanningMaterial 列表信息", response = PlanningMaterialRecord.class)
+    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_VIEW)
+    @ApiOperation(value = "AdvertingMaterial 列表信息", response = AdvertingMaterialRecord.class)
     @GetMapping
     @ApiImplicitParams({
             @ApiImplicitParam(name = "pageNum", dataType = "Integer"),
@@ -125,7 +121,7 @@ public class PlanningMaterialEndpoint {
             @ApiImplicitParam(name = "orderBy", dataType = "String"),
             @ApiImplicitParam(name = "sort", dataType = "String")
     })
-    public Tip queryPlanningMaterials(Page<PlanningMaterialRecord> page,
+    public Tip queryAdvertingMaterial(Page<AdvertingMaterialRecord> page,
                                       @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
                                       @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
                                       @RequestParam(name = "search", required = false) String search,
@@ -156,7 +152,7 @@ public class PlanningMaterialEndpoint {
         page.setCurrent(pageNum);
         page.setSize(pageSize);
 
-        PlanningMaterialRecord record = new PlanningMaterialRecord();
+        AdvertingMaterialRecord record = new AdvertingMaterialRecord();
         record.setId(id);
         if (META.enabledSaaS()) {
             record.setOrgId(JWTKit.getOrgId());
@@ -168,7 +164,7 @@ public class PlanningMaterialEndpoint {
         record.setCreateTime(createTime);
         record.setUpdateTime(updateTime);
         record.setNote(note);
-        page.setRecords(queryPlanningMaterialDao.findPlanningMaterialPage(page, record, search, orderBy, null, null));
+        page.setRecords(queryAdvertingMaterialDao.findAdvertingMaterialPage(page, record, search, orderBy, null, null));
 
         return SuccessTip.create(page);
     }
