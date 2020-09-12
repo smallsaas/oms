@@ -41,7 +41,7 @@ public class AdvertisingPlanDTO {
     Integer duration;
 
     /**
-     * 广告素材
+     * 广告素材 列表
      */
-    List materialList;
+    List<Long> materialId;
 }

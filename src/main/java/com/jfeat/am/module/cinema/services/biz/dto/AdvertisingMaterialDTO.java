@@ -20,6 +20,9 @@ public class AdvertisingMaterialDTO {
     @ApiModelProperty(value = "素材名称")
     String name;
 
+    @ApiModelProperty(value = "素材备注")
+    String note;
+
     @NotNull
     @ApiModelProperty(value = "素材文件路径")
     String fileUrl;
