@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.api.action;
 
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
@@ -28,5 +29,10 @@ public class OrderActionEndpoint {
         return SuccessTip.create();
     }
 
+    // 店小二上传总订单结案报告文件
+    @PostMapping("/{id}/action/uploadFinalReport")
+    public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
+        return SuccessTip.create();
+    }
 
 }
