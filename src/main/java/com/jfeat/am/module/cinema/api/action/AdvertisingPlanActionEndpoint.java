@@ -1,4 +1,4 @@
-package com.jfeat.am.module.cinema.api;
+package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
@@ -22,18 +22,18 @@ public class AdvertisingPlanActionEndpoint {
     @Resource
     AdvertingPlanOverModelService advertingPlanService;
 
-    @PostMapping("/{planId}/action/auditPass")
-    public Tip advertisingPlanAuditPass(@PathVariable Long planId) {
+    @PostMapping("/{id}/action/auditPass")
+    public Tip advertisingPlanAuditPass(@PathVariable Long id) {
         return SuccessTip.create();
     }
 
-    @PostMapping("/{planId}/action/auditReject")
-    public Tip advertisingPlanAuditReject(@PathVariable Long planId, @RequestBody String result) {
+    @PostMapping("/{id}/action/auditReject")
+    public Tip advertisingPlanAuditReject(@PathVariable Long id, @RequestBody String reason) {
         return SuccessTip.create();
     }
 
-    @PostMapping("{planId}/action/createOrder")
-    public Tip advertisingPlanCreateOrder(@PathVariable Long planId) {
+    @PostMapping("{id}/action/createOrder")
+    public Tip advertisingPlanCreateOrder(@PathVariable Long id) {
         return SuccessTip.create();
     }
 

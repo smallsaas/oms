@@ -14,8 +14,8 @@ public enum OrderTaskStatusEnum {
 
     TO_BE_CONFIRM("TO_BE_CONFIRM", "待确定"),
     CONFIRMED("CONFIRMED", "已确定-执行中"),
-    TO_BE_SETTLED("TO_BE_SETTLED", "已完成-待结算"),
-    FINISHED("FINISHED", "已完成-已结算"),
+    TO_BE_SETTLED("TO_BE_SETTLED", "已结案-待结算"),
+    FINISHED("FINISHED", "已结算"),
     ABOLISHED("ABOLISHED", "已作废");
 
     private String value;
