@@ -3,8 +3,8 @@ package com.jfeat.am.module.cinema.services.gen.crud.service.impl;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningMaterialMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 import com.jfeat.crud.plus.FIELD;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
@@ -71,7 +71,7 @@ public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<Adver
 
 
     @Resource
-    private PlanningMaterialMapper planningMaterialMapper;
+    private AdvertingMaterialMapper advertingMaterialMapper;
     private final static String planMaterialFieldName = "plan_id";
 
     private final static String planMaterialKeyName = "planMaterials";
@@ -111,8 +111,8 @@ public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<Adver
             FIELD _field = new FIELD();
             _field.setItemKeyName(field);
             _field.setItemFieldName(planMaterialFieldName);
-            _field.setItemClassName(PlanningMaterial.class);
-            _field.setItemMapper(planningMaterialMapper);
+            _field.setItemClassName(AdvertingMaterial.class);
+            _field.setItemMapper(advertingMaterialMapper);
 
             return _field;
         }
