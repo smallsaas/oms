@@ -3,9 +3,8 @@ package com.jfeat.am.module.cinema.services.gen.crud.model;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Film;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -26,7 +25,7 @@ public class AdvertingPlanModel extends AdvertingPlan{
     /**
      * 已选素材
      */
-    private List<PlanningMaterial> materials;
+    private List<AdvertingMaterial> materials;
 
     /**
      * 广告主名称
@@ -91,11 +90,11 @@ public class AdvertingPlanModel extends AdvertingPlan{
         this.films = films;
     }
 
-    public List<PlanningMaterial> getMaterials() {
+    public List<AdvertingMaterial> getMaterials() {
         return materials;
     }
 
-    public void setMaterials(List<PlanningMaterial> materials) {
+    public void setMaterials(List<AdvertingMaterial> materials) {
         this.materials = materials;
     }
 

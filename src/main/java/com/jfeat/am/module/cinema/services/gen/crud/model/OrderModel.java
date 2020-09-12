@@ -23,7 +23,7 @@ public class OrderModel extends PlanningOrder {
     /**
      * 素材
      */
-    private List<PlanningMaterial> materials;
+    private List<AdvertingMaterial> materials;
 
 
     /**
@@ -58,11 +58,11 @@ public class OrderModel extends PlanningOrder {
         this.advertiser = advertiser;
     }
 
-    public List<PlanningMaterial> getMaterials() {
+    public List<AdvertingMaterial> getMaterials() {
         return materials;
     }
 
-    public void setMaterials(List<PlanningMaterial> materials) {
+    public void setMaterials(List<AdvertingMaterial> materials) {
         this.materials = materials;
     }
 

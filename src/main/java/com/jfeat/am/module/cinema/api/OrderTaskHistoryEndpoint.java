@@ -89,14 +89,14 @@ public class OrderTaskHistoryEndpoint {
         return SuccessTip.create(orderTaskHistoryService.queryMasterModel(queryOrderTaskHistoryDao, id));
     }
 
-    @BusinessLog(name = "OrderTaskHistory", value = "update OrderTaskHistory")
+   /* @BusinessLog(name = "OrderTaskHistory", value = "update OrderTaskHistory")
     @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_EDIT)
     @PutMapping("/{id}")
     @ApiOperation(value = "修改 OrderTaskHistory", response = OrderTaskHistory.class)
     public Tip updateOrderTaskHistory(@PathVariable Long id, @RequestBody OrderTaskHistory entity) {
         entity.setId(id);
         return SuccessTip.create(orderTaskHistoryService.updateMaster(entity));
-    }
+    }*/
 
     @BusinessLog(name = "OrderTaskHistory", value = "delete OrderTaskHistory")
     @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_DELETE)

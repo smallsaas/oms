@@ -26,4 +26,5 @@ public interface QueryAdvertingPlanDao extends QueryMasterDao<AdvertingPlan> {
      * Query entity model for details
      */
     AdvertingPlanModel queryMasterModel(@Param("id") Long id);
+
 }
