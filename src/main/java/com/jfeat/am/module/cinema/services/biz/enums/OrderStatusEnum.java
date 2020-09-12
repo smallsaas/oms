@@ -15,8 +15,9 @@ import java.util.stream.Stream;
 @Getter
 @AllArgsConstructor
 public enum OrderStatusEnum {
-    PASS("AUDIT_PASS", "审核通过"),
+
     EXECUTING("EXECUTING", "执行中"),
+    FINISHED("FINISHED", "执行完毕"),
     ABOLISHED("ABOLISHED", "已作废");
 
     private String value;
