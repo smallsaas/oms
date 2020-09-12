@@ -71,7 +71,7 @@ public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<Adver
 
 
     @Resource
-    private PlanningMaterialMapper planMaterialMapper;
+    private PlanningMaterialMapper planningMaterialMapper;
     private final static String planMaterialFieldName = "plan_id";
 
     private final static String planMaterialKeyName = "planMaterials";
@@ -112,7 +112,7 @@ public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<Adver
             _field.setItemKeyName(field);
             _field.setItemFieldName(planMaterialFieldName);
             _field.setItemClassName(PlanningMaterial.class);
-            _field.setItemMapper(planMaterialMapper);
+            _field.setItemMapper(planningMaterialMapper);
 
             return _field;
         }
