@@ -21,13 +21,11 @@ import java.util.List;
 @Service("advertingMaterialService")
 public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceImpl implements AdvertingMaterialService {
 
-
     @Resource
     AdvertingMaterialMapper advertingMaterialMapper;
 
     @Override
     public List<AdvertingMaterial> queryMaterialByPlanId(Long planId) {
-
         return advertingMaterialMapper.findMaterialByPlanId(planId);
     }
 }

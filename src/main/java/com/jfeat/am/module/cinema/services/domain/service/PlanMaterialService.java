@@ -7,4 +7,5 @@ import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanMaterialServ
  * Created by vincent on 2017/10/19.
  */
 public interface PlanMaterialService extends CRUDPlanMaterialService {
-    }
+
+}

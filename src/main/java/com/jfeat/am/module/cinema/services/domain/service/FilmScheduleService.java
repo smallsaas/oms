@@ -5,5 +5,5 @@ import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDFilmScheduleServ
 /**
  * Created by vincent on 2017/10/19.
  */
-public interface FilmScheduleService extends CRUDFilmScheduleService{
-    }
+public interface FilmScheduleService extends CRUDFilmScheduleService {
+}

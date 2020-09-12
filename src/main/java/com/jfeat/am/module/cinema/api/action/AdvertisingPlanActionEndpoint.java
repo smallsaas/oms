@@ -24,17 +24,17 @@ public class AdvertisingPlanActionEndpoint {
 
     @PostMapping("/{id}/action/auditPass")
     public Tip advertisingPlanAuditPass(@PathVariable Long id) {
-        return SuccessTip.create();
+        return SuccessTip.create(advertingPlanService.advertisingPlanAuditPass(id));
     }
 
     @PostMapping("/{id}/action/auditReject")
     public Tip advertisingPlanAuditReject(@PathVariable Long id, @RequestBody String reason) {
-        return SuccessTip.create();
+        return SuccessTip.create(advertingPlanService.advertisingPlanAuditReject(id, reason));
     }
 
     @PostMapping("{id}/action/createOrder")
     public Tip advertisingPlanCreateOrder(@PathVariable Long id) {
-        return SuccessTip.create();
+        return SuccessTip.create(advertingPlanService.createOrderByPlanId(id));
     }
 
 

@@ -1,9 +1,12 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDOrderTaskService;
 
 /**
  * Created by vincent on 2017/10/19.
  */
-public interface OrderTaskOverModelService extends CRUDOrderTaskService{
-    }
+public interface OrderTaskOverModelService extends CRUDOrderTaskService {
+
+    Boolean completeOrderTask(Long id, ReportFileUploadDTO reportFileDTO);
+}

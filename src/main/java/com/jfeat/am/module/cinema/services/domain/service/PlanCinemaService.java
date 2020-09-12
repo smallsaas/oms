@@ -5,5 +5,6 @@ import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanCinemaServic
 /**
  * Created by vincent on 2017/10/19.
  */
-public interface PlanCinemaService extends CRUDPlanCinemaService{
-    }
+public interface PlanCinemaService extends CRUDPlanCinemaService {
+
+}
