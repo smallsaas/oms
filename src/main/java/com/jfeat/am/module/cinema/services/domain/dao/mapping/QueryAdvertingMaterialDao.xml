@@ -12,9 +12,9 @@
 
     <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingMaterialModel">
        SELECT ca_adverting_material.*
-       FROM ca_planning_material
-       WHERE ca_planning_material.id=#{id}
-       GROUP BY ca_planning_material.id
+       FROM ca_adverting_material
+       WHERE ca_adverting_material.id=#{id}
+       GROUP BY ca_adverting_material.id
     </select>
 
 
