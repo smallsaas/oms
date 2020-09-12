@@ -32,8 +32,8 @@ CREATE TABLE `ca_film_schedule` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `ca_planning_material`;
-CREATE TABLE `ca_planning_material` (
+DROP TABLE IF EXISTS `ca_adverting_material`;
+CREATE TABLE `ca_adverting_material` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
@@ -59,6 +59,7 @@ CREATE TABLE `ca_planning_order` (
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（执行中、已作废、执行完毕）',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -71,6 +72,7 @@ CREATE TABLE `ca_order_task` (
   `task_number` varchar(255) DEFAULT NULL COMMENT '子订单编号',
   `cinema_id` bigint(20) DEFAULT NULL COMMENT '影院id',
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（待投放、投放中、投放结束、已结案、已结算 ）',
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -151,7 +153,7 @@ CREATE TABLE `ca_plan_film` (
 
 DROP TABLE IF EXISTS `ca_plan_material`;
 CREATE TABLE `ca_plan_material` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `id` bigint(20) NOT NULL ,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
