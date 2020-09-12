@@ -19,8 +19,8 @@ import java.io.Serializable;
  * @author Code generator
  * @since 2020-09-11
  */
-@TableName("ca_planning_material")
-public class PlanningMaterial extends Model<PlanningMaterial> {
+@TableName("ca_adverting_material")
+public class AdvertingMaterial extends Model<AdvertingMaterial> {
 
     private static final long serialVersionUID = 1L;
 
@@ -65,7 +65,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return id;
     }
 
-    public PlanningMaterial setId(Long id) {
+    public AdvertingMaterial setId(Long id) {
         this.id = id;
         return this;
     }
@@ -74,7 +74,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return orgId;
     }
 
-    public PlanningMaterial setOrgId(Long orgId) {
+    public AdvertingMaterial setOrgId(Long orgId) {
         this.orgId = orgId;
         return this;
     }
@@ -83,7 +83,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return orgTag;
     }
 
-    public PlanningMaterial setOrgTag(String orgTag) {
+    public AdvertingMaterial setOrgTag(String orgTag) {
         this.orgTag = orgTag;
         return this;
     }
@@ -92,7 +92,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return name;
     }
 
-    public PlanningMaterial setName(String name) {
+    public AdvertingMaterial setName(String name) {
         this.name = name;
         return this;
     }
@@ -101,7 +101,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return fileUrl;
     }
 
-    public PlanningMaterial setFileUrl(String fileUrl) {
+    public AdvertingMaterial setFileUrl(String fileUrl) {
         this.fileUrl = fileUrl;
         return this;
     }
@@ -110,7 +110,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return delFlag;
     }
 
-    public PlanningMaterial setDelFlag(String delFlag) {
+    public AdvertingMaterial setDelFlag(String delFlag) {
         this.delFlag = delFlag;
         return this;
     }
@@ -119,7 +119,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return createTime;
     }
 
-    public PlanningMaterial setCreateTime(Date createTime) {
+    public AdvertingMaterial setCreateTime(Date createTime) {
         this.createTime = createTime;
         return this;
     }
@@ -128,7 +128,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return updateTime;
     }
 
-    public PlanningMaterial setUpdateTime(Date updateTime) {
+    public AdvertingMaterial setUpdateTime(Date updateTime) {
         this.updateTime = updateTime;
         return this;
     }
@@ -137,7 +137,7 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
         return note;
     }
 
-    public PlanningMaterial setNote(String note) {
+    public AdvertingMaterial setNote(String note) {
         this.note = note;
         return this;
     }
@@ -167,16 +167,16 @@ public class PlanningMaterial extends Model<PlanningMaterial> {
 
     @Override
     public String toString() {
-        return "PlanningMaterial{" +
+        return "AdvertingMaterial{" +
                 "id=" + id +
                 ", orgId=" + orgId +
-                ", orgTag=" + orgTag +
-                ", name=" + name +
-                ", fileUrl=" + fileUrl +
-                ", delFlag=" + delFlag +
+                ", orgTag='" + orgTag + '\'' +
+                ", name='" + name + '\'' +
+                ", fileUrl='" + fileUrl + '\'' +
+                ", delFlag='" + delFlag + '\'' +
                 ", createTime=" + createTime +
                 ", updateTime=" + updateTime +
-                ", note=" + note +
-                "}";
+                ", note='" + note + '\'' +
+                '}';
     }
 }
