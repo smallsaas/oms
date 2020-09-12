@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.jfeat.am.module.material.services.domain.dao.QueryPlanningMaterialDao">
+<mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingMaterialDao">
     <sql id="Base_Column_List">
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ca_planning_material.id, ca_planning_material.org_id AS orgId, ca_planning_material.org_tag AS orgTag, ca_planning_material.name, ca_planning_material.file_url AS fileUrl, ca_planning_material.del_flag AS delFlag, ca_planning_material.create_time AS createTime, ca_planning_material.update_time AS updateTime, ca_planning_material.note
     </sql>
@@ -10,19 +10,19 @@
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{ownerOrgId} order by t_sys_org.node_level ASC
     </sql>
 
-    <select id="queryMasterModel" resultType="PlanningMaterialModel">
-       SELECT ca_planning_material.*
+    <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingMaterialModel">
+       SELECT ca_adverting_material.*
        FROM ca_planning_material
        WHERE ca_planning_material.id=#{id}
        GROUP BY ca_planning_material.id
     </select>
 
 
-    <select id="findPlanningMaterialPage" resultType="PlanningMaterialRecord" parameterType="PlanningMaterialRecord">
+    <select id="findAdvertingMaterialPage" resultType="com.jfeat.am.module.cinema.services.domain.model.AdvertingMaterialRecord" parameterType="com.jfeat.am.module.cinema.services.domain.model.AdvertingMaterialRecord">
         SELECT
         <include refid="Base_Column_List"/>
 
-        FROM ca_planning_material
+        FROM ca_adverting_material
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
@@ -31,48 +31,48 @@
             AND t_sys_user.org_id = ownedOrgIds.id
         </if>
         <if test="record.id != null and record.id>0 ">
-            AND ca_planning_material.id LIKE CONCAT('%',#{record.id},'%')
+            AND ca_adverting_material.id LIKE CONCAT('%',#{record.id},'%')
         </if>
 
         <if test="record.orgId != null and record.orgId>0 ">
-            AND ca_planning_material.org_id IN
+            AND ca_adverting_material.org_id IN
             <include refid="QueryOwnedOrgIds"/>
         </if>
 
         <if test="record.orgTag != null and record.orgTag!= ''">
-            AND ca_planning_material.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
+            AND ca_adverting_material.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
         </if>
         <if test="record.name != null and record.name!= ''">
-            AND ca_planning_material.name LIKE CONCAT('%',#{record.name},'%')
+            AND ca_adverting_material.name LIKE CONCAT('%',#{record.name},'%')
         </if>
 
         <if test="record.fileUrl != null and record.fileUrl!= ''">
-            AND ca_planning_material.file_url LIKE CONCAT('%',#{record.fileUrl},'%')
+            AND ca_adverting_material.file_url LIKE CONCAT('%',#{record.fileUrl},'%')
         </if>
 
         <if test="record.delFlag != null and record.delFlag!= ''">
-            AND ca_planning_material.del_flag LIKE CONCAT('%',#{record.delFlag},'%')
+            AND ca_adverting_material.del_flag LIKE CONCAT('%',#{record.delFlag},'%')
         </if>
 
         <if test="record.createTime != null and record.createTime>0 ">
-            AND ca_planning_material.create_time LIKE CONCAT('%',#{record.createTime},'%')
+            AND ca_adverting_material.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>
 
         <if test="record.updateTime != null and record.updateTime>0 ">
-            AND ca_planning_material.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+            AND ca_adverting_material.update_time LIKE CONCAT('%',#{record.updateTime},'%')
         </if>
         <if test="record.note != null and record.note!= ''">
-            AND ca_planning_material.note LIKE CONCAT('%',#{record.note},'%')
+            AND ca_adverting_material.note LIKE CONCAT('%',#{record.note},'%')
         </if>
         <if test="startTime != null">
-            <![CDATA[AND ca_planning_material.start_time >= DATE(#{startTime})]]>
+            <![CDATA[AND ca_adverting_material.start_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_planning_material.end_time <= DATE(#{endTime)]]>
+            <![CDATA[AND ca_adverting_material.end_time <= DATE(#{endTime)]]>
         </if>
         <!--
     <if test="search != null and search != ''">
-        OR ca_planning_material.name LIKE CONCAT('%',#{search},'%')
+        OR ca_adverting_material.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
     </select>
