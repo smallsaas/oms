@@ -50,21 +50,6 @@ public class AdvertingPlanEndpoint {
     @Resource
     QueryAdvertingPlanDao queryAdvertingPlanDao;
 
-    @PostMapping("/audit/pass/{planId}")
-    public Tip advertisingPlanAuditPass(@PathVariable Long planId) {
-        return SuccessTip.create();
-    }
-
-    @PostMapping("/audit/reject/{planId}")
-    public Tip advertisingPlanAuditReject(@PathVariable Long planId, @RequestBody String result) {
-        return SuccessTip.create();
-    }
-
-    @PostMapping("/createOrder/{planId}")
-    public Tip advertisingPlanCreateOrder(@PathVariable Long planId) {
-        return SuccessTip.create();
-    }
-
     @BusinessLog(name = "AdvertingPlan", value = "create AdvertingPlan")
     @Permission(AdvertingPlanPermission.ADVERTINGPLAN_NEW)
     @PostMapping
@@ -153,21 +138,20 @@ public class AdvertingPlanEndpoint {
                                    @RequestParam(name = "name", required = false) String name,
                                    @RequestParam(name = "budget", required = false) BigDecimal budget,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                   @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,
+                                       @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                   @RequestParam(name = "releaseEndTime", required = false) Date releaseEndTime,
+                                       @RequestParam(name = "releaseEndTime", required = false) Date releaseEndTime,
                                    @RequestParam(name = "type", required = false) String type,
                                    @RequestParam(name = "duration", required = false) Integer duration,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                   @RequestParam(name = "applyTime", required = false) Date applyTime,
+                                       @RequestParam(name = "applyTime", required = false) Date applyTime,
                                    @RequestParam(name = "district", required = false) String district,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                   @RequestParam(name = "createdTime", required = false) Date createdTime,
+                                       @RequestParam(name = "createdTime", required = false) Date createdTime,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                   @RequestParam(name = "updateTime", required = false) Date updateTime,
+                                       @RequestParam(name = "updateTime", required = false) Date updateTime,
                                    @RequestParam(name = "note", required = false) String note,
                                    @RequestParam(name = "status", required = false) String status,
-                                   @RequestParam(name = "reason", required = false) String reason,
                                    @RequestParam(name = "orderBy", required = false) String orderBy,
                                    @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
@@ -205,7 +189,6 @@ public class AdvertingPlanEndpoint {
         record.setUpdateTime(updateTime);
         record.setNote(note);
         record.setStatus(status);
-        record.setReason(reason);
         page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, null, null));
 
         return SuccessTip.create(page);
