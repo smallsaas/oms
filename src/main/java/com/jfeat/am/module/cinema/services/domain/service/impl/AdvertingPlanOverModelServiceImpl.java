@@ -1,23 +1,11 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
-import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
-import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
-import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryPlanCinemaDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
-import com.jfeat.crud.base.exception.BusinessCode;
-import com.jfeat.crud.base.exception.BusinessException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
-import java.util.List;
-import java.util.Optional;
 
 /**
  * <p>
@@ -32,7 +20,7 @@ import java.util.Optional;
 public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceImpl implements AdvertingPlanOverModelService {
 
     @Resource
-    OrderOverModelService orderService;
+    PlanningOrderOverModelService orderService;
 
     @Resource
     AdvertingMaterialService materialService;
@@ -47,7 +35,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     OrderTaskScheduleService orderTaskScheduleService;
 
 
-    @Override
+   /* @Override
     @Transactional(rollbackFor = Exception.class)
     public Integer createOrderByPlanId(Long id) {
         Integer affect = 0;
@@ -112,5 +100,5 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
 
     private List<OrderTaskSchedule> createTaskSchedule(Long orderTaskId, List<FilmSchedule> filmSchedules) {
         return null;
-    }
+    }*/
 }

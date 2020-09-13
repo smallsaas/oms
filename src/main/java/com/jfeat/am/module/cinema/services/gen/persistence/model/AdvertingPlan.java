@@ -89,7 +89,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
      */
       private String district;
 
-    private Date createdTime;
+    private Date createTime;
 
     private Date updateTime;
 
@@ -235,12 +235,12 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
         return this;
     }
 
-    public Date getCreatedTime() {
-        return createdTime;
+    public Date getCreateTime() {
+        return createTime;
     }
 
-      public AdvertingPlan setCreatedTime(Date createdTime) {
-          this.createdTime = createdTime;
+      public AdvertingPlan setCreateTime(Date createdTime) {
+          this.createTime = createdTime;
           return this;
       }
     
@@ -308,7 +308,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
 
     public static final String APPLY_TIME = "apply_time";
 
-      public static final String CREATED_TIME = "created_time";
+      public static final String CREATE_TIME = "create_time";
 
       public static final String UPDATE_TIME = "update_time";
 
@@ -340,7 +340,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
                 ", duration='" + duration + '\'' +
                 ", applyTime=" + applyTime +
                 ", district='" + district + '\'' +
-                ", createdTime=" + createdTime +
+                ", createdTime=" + createTime +
                 ", updateTime=" + updateTime +
                 ", note='" + note + '\'' +
                 ", status='" + status + '\'' +

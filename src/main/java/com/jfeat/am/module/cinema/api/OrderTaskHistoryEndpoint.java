@@ -139,7 +139,7 @@ public class OrderTaskHistoryEndpoint {
                                         @RequestParam(name = "orderTaskId", required = false) Long orderTaskId,
                                         @RequestParam(name = "operator", required = false) Long operator,
                                         @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "createdTime", required = false) Date createdTime,
+                                        @RequestParam(name = "createdTime", required = false) Date createTime,
                                         @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                                         @RequestParam(name = "updateTime", required = false) Date updateTime,
                                         @RequestParam(name = "filmName", required = false) String filmName,
@@ -176,7 +176,7 @@ public class OrderTaskHistoryEndpoint {
         record.setId(id);
         record.setOrderTaskId(orderTaskId);
         record.setOperator(operator);
-        record.setCreatedTime(createdTime);
+        record.setCreateTime(createTime);
         record.setUpdateTime(updateTime);
         record.setFilmName(filmName);
         record.setFilmId(filmId);

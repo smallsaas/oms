@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -54,8 +54,8 @@
             AND ca_order_task.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
         </if>
 
-        <if test="record.orderId != null and record.orderId>0 ">
-            AND ca_order_task.order_id LIKE CONCAT('%',#{record.orderId},'%')
+        <if test="record.planningOrderId != null and record.planningOrderId>0 ">
+            AND ca_order_task.planning_order_id LIKE CONCAT('%',#{record.planningOrderId},'%')
         </if>
 
         <if test="record.taskNumber != null and record.taskNumber!= ''">
@@ -68,6 +68,9 @@
         <if test="record.status != null and record.status!= ''">
             AND ca_order_task.status LIKE CONCAT('%',#{record.status},'%')
         </if>
+        <if test="record.createTime != null  ">
+        AND ca_order_task.create_time LIKE CONCAT('%',#{record.createTime},'%')
+    </if>
         <if test="startTime != null">
             <![CDATA[AND ca_order_task.start_time >= DATE(#{startTime})]]>
         </if>
@@ -79,5 +82,6 @@
         OR ca_order_task.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
+        ORDER BY create_time DESC
     </select>
 </mapper>

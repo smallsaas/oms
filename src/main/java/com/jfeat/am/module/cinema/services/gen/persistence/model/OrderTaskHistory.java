@@ -33,7 +33,7 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
      */
       private Long operator;
 
-    private Date createdTime;
+    private Date createTime;
 
     private Date updateTime;
 
@@ -115,12 +115,13 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
           return this;
       }
     
-    public Date getCreatedTime() {
-        return createdTime;
+    public Date getCreateTime() {
+        return createTime;
     }
 
-      public OrderTaskHistory setCreatedTime(Date createdTime) {
-          this.createdTime = createdTime;
+
+    public OrderTaskHistory setCreateTime(Date createTime) {
+          this.createTime = createTime;
           return this;
       }
     
@@ -229,7 +230,7 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
 
       public static final String OPERATOR = "operator";
 
-      public static final String CREATED_TIME = "created_time";
+      public static final String CREATE_TIME = "create_time";
 
       public static final String UPDATE_TIME = "update_time";
 
@@ -264,7 +265,7 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
               "id=" + id +
                   ", orderTaskId=" + orderTaskId +
                   ", operator=" + operator +
-                  ", createdTime=" + createdTime +
+                  ", createTime=" + createTime +
                   ", updateTime=" + updateTime +
                   ", filmName=" + filmName +
                   ", filmId=" + filmId +

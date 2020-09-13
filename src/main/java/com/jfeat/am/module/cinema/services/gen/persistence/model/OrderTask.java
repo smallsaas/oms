@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
+import java.util.Date;
 
 /**
  * <p>
@@ -35,7 +36,7 @@ public class OrderTask extends Model<OrderTask> {
       /**
      * 总订单id
      */
-      private Long orderId;
+      private Long planningOrderId;
 
       /**
      * 子订单编号
@@ -51,6 +52,11 @@ public class OrderTask extends Model<OrderTask> {
      * 订单状态（待投放、投放中、投放结束、已结案、已结算 ）
      */
       private String status;
+
+    /**
+     * 订单创建日期
+     */
+    private Date createTime;
 
     
     public Long getId() {
@@ -80,12 +86,12 @@ public class OrderTask extends Model<OrderTask> {
           return this;
       }
     
-    public Long getOrderId() {
-        return orderId;
+    public Long getPlanningOrderId() {
+        return planningOrderId;
     }
 
-      public OrderTask setOrderId(Long orderId) {
-          this.orderId = orderId;
+      public OrderTask setPlanningOrderId(Long planningOrderId) {
+          this.planningOrderId = planningOrderId;
           return this;
       }
     
@@ -116,19 +122,30 @@ public class OrderTask extends Model<OrderTask> {
           return this;
       }
 
-      public static final String ID = "id";
+    public Date getCreateTime() {
+        return createTime;
+    }
+
+    public OrderTask setCreateTime(Date createTime) {
+        this.createTime = createTime;
+        return this;
+    }
+
+    public static final String ID = "id";
 
       public static final String ORG_ID = "org_id";
 
       public static final String ORG_TAG = "org_tag";
 
-      public static final String ORDER_ID = "order_id";
+      public static final String PLANNING_ORDER_ID = "planning_order_id";
 
       public static final String TASK_NUMBER = "task_number";
 
       public static final String CINEMA_ID = "cinema_id";
 
       public static final String STATUS = "status";
+
+    public static final String CREATE_TIME = "create_time";
 
       @Override
     protected Serializable pkVal() {
@@ -138,13 +155,14 @@ public class OrderTask extends Model<OrderTask> {
     @Override
     public String toString() {
         return "OrderTask{" +
-              "id=" + id +
-                  ", orgId=" + orgId +
-                  ", orgTag=" + orgTag +
-                  ", orderId=" + orderId +
-                  ", taskNumber=" + taskNumber +
-                  ", cinemaId=" + cinemaId +
-                  ", status=" + status +
-              "}";
+                "id=" + id +
+                ", orgId=" + orgId +
+                ", orgTag='" + orgTag + '\'' +
+                ", planningOrderId=" + planningOrderId +
+                ", taskNumber='" + taskNumber + '\'' +
+                ", cinemaId=" + cinemaId +
+                ", status='" + status + '\'' +
+                ", createTime='" + createTime + '\'' +
+                '}';
     }
 }

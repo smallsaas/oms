@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_adverting_plan.id, ca_adverting_plan.org_id AS orgId, ca_adverting_plan.org_tag AS orgTag, ca_adverting_plan.advertiser_id AS advertiserId, ca_adverting_plan.assistant_id AS assistantId, ca_adverting_plan.plan_number AS planNumber, ca_adverting_plan.name, ca_adverting_plan.budget, ca_adverting_plan.release_start_time AS releaseStartTime, ca_adverting_plan.release_end_time AS releaseEndTime, ca_adverting_plan.type, ca_adverting_plan.duration, ca_adverting_plan.district, ca_adverting_plan.created_time AS createdTime, ca_adverting_plan.update_time AS updateTime, ca_adverting_plan.note, ca_adverting_plan.status, ca_adverting_plan.reason
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_adverting_plan.id, ca_adverting_plan.org_id AS orgId, ca_adverting_plan.org_tag AS orgTag, ca_adverting_plan.advertiser_id AS advertiserId, ca_adverting_plan.assistant_id AS assistantId, ca_adverting_plan.plan_number AS planNumber, ca_adverting_plan.name, ca_adverting_plan.budget, ca_adverting_plan.release_start_time AS releaseStartTime, ca_adverting_plan.release_end_time AS releaseEndTime, ca_adverting_plan.type, ca_adverting_plan.duration, ca_adverting_plan.district, ca_adverting_plan.create_time AS createdTime, ca_adverting_plan.update_time AS updateTime, ca_adverting_plan.note, ca_adverting_plan.status, ca_adverting_plan.reason
     </sql>
 
   <!--  <resultMap id="AdvertingPlanModelMap" type="com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel">
@@ -19,7 +19,7 @@
         <result column="type" property="type" />
         <result column="duration" property="duration" />
         <result column="district" property="district" />
-        <result column="created_time" property="createdTime" />
+        <result column="create_time" property="createdTime" />
         <result column="update_time" property="updateTime" />
         <result column="apply_time" property="applyTime" />
         <result column="note" property="note" />
@@ -143,8 +143,8 @@
             AND ca_adverting_plan.district LIKE CONCAT('%',#{record.district},'%')
         </if>
 
-        <if test="record.createdTime != null and record.createdTime>0 ">
-            AND ca_adverting_plan.created_time LIKE CONCAT('%',#{record.createdTime},'%')
+        <if test="record.createTime != null and record.createTime>0 ">
+            AND ca_adverting_plan.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>
 
         <if test="record.updateTime != null and record.updateTime>0 ">
@@ -170,6 +170,6 @@
         OR ca_adverting_plan.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
-        ORDER BY created_time DESC
+        ORDER BY create_time DESC
     </select>
 </mapper>

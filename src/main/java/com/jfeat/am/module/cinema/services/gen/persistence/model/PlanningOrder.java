@@ -74,7 +74,7 @@ public class PlanningOrder extends Model<PlanningOrder> {
      */
       private Long assistantId;
 
-    private Date createdTime;
+    private Date createTime;
 
     
     public Long getId() {
@@ -177,11 +177,11 @@ public class PlanningOrder extends Model<PlanningOrder> {
     }
 
     public Date getCreatedTime() {
-        return createdTime;
+        return createTime;
     }
 
     public PlanningOrder setCreatedTime(Date createdTime) {
-        this.createdTime = createdTime;
+        this.createTime = createdTime;
         return this;
     }
 
@@ -205,7 +205,7 @@ public class PlanningOrder extends Model<PlanningOrder> {
 
       public static final String REALEASE_END_TIME = "release_end_time";
 
-     public static final String CREATED_TIME = "created_time";
+     public static final String CREATE_TIME = "create_time";
 
 
       @Override
@@ -227,7 +227,7 @@ public class PlanningOrder extends Model<PlanningOrder> {
                 ", status='" + status + '\'' +
                 ", advertiserId=" + advertiserId +
                 ", assistantId=" + assistantId +
-                ", createdTime=" + createdTime +
+                ", createdTime=" + createTime +
                 '}';
     }
 }

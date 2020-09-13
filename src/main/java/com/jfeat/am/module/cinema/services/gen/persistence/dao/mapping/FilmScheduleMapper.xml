@@ -14,13 +14,13 @@
         <result column="film_start_time" property="filmStartTime" />
         <result column="film_end_time" property="filmEndTime" />
         <result column="status" property="status" />
-        <result column="created_time" property="createdTime" />
+        <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, film_id, film_name, manufacture_areas, producer, film_start_time, film_end_time, status, created_time, update_time
+        id, org_id, org_tag, film_id, film_name, manufacture_areas, producer, film_start_time, film_end_time, status, create_time, update_time
     </sql>
 
 </mapper>

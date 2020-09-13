@@ -3,12 +3,13 @@ package com.jfeat.am.module.cinema.services.gen.crud.service.impl;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import com.jfeat.crud.plus.FIELD;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningOrderMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDOrderService;
+import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderService;
 import org.springframework.stereotype.Service;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -16,7 +17,6 @@ import com.jfeat.crud.base.exception.BusinessException;
 import javax.annotation.Resource;
 
 import com.jfeat.crud.plus.impl.CRUDServiceOverModelImpl;
-import com.jfeat.am.module.cinema.services.gen.crud.model.OrderModel;
 
 /**
  * <p>
@@ -29,7 +29,7 @@ import com.jfeat.am.module.cinema.services.gen.crud.model.OrderModel;
  */
 
 @Service
-public class CRUDOrderServiceImpl extends CRUDServiceOverModelImpl<PlanningOrder, OrderModel> implements CRUDOrderService {
+public class CRUDPlanningOrderServiceImpl extends CRUDServiceOverModelImpl<PlanningOrder, PlanningOrderModel> implements CRUDPlanningOrderService {
 
 
     @Resource
@@ -47,15 +47,15 @@ public class CRUDOrderServiceImpl extends CRUDServiceOverModelImpl<PlanningOrder
     }
 
     @Override
-    protected Class<OrderModel> modelClassName() {
-        return OrderModel.class;
+    protected Class<PlanningOrderModel> modelClassName() {
+        return PlanningOrderModel.class;
     }
 
 
     @Resource
     private OrderTaskMapper orderTaskMapper;
 
-    private final static String orderTaskFieldName = "order_id";
+    private final static String orderTaskFieldName = "planning_order_id";
 
     private final static String orderTaskKeyName = "items";
 

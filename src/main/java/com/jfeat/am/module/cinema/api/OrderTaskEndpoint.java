@@ -141,6 +141,8 @@ public class OrderTaskEndpoint {
                                @RequestParam(name = "taskNumber", required = false) String taskNumber,
                                @RequestParam(name = "cinemaId", required = false) Long cinemaId,
                                @RequestParam(name = "status", required = false) String status,
+                               @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+                                   @RequestParam(name = "createdTime", required = false) Date createdTime,
                                @RequestParam(name = "orderBy", required = false) String orderBy,
                                @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
@@ -163,10 +165,11 @@ public class OrderTaskEndpoint {
             record.setOrgId(JWTKit.getOrgId());
         }
         record.setOrgTag(orgTag);
-        record.setOrderId(orderId);
+        record.setPlanningOrderId(orderId);
         record.setTaskNumber(taskNumber);
         record.setCinemaId(cinemaId);
         record.setStatus(status);
+        record.setCreateTime(createdTime);
         page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy, null, null));
 
         return SuccessTip.create(page);

@@ -68,7 +68,7 @@ public class FilmSchedule extends Model<FilmSchedule> {
      */
       private String status;
 
-    private Date createdTime;
+    private Date createTime;
 
       /**
      * 鏇存柊鏃堕棿
@@ -166,12 +166,12 @@ public class FilmSchedule extends Model<FilmSchedule> {
           return this;
       }
     
-    public Date getCreatedTime() {
-        return createdTime;
+    public Date getCreateTime() {
+        return createTime;
     }
 
-      public FilmSchedule setCreatedTime(Date createdTime) {
-          this.createdTime = createdTime;
+      public FilmSchedule setCreateTime(Date createTime) {
+          this.createTime = createTime;
           return this;
       }
     
@@ -204,7 +204,7 @@ public class FilmSchedule extends Model<FilmSchedule> {
 
       public static final String STATUS = "status";
 
-      public static final String CREATED_TIME = "created_time";
+      public static final String CREATE_TIME = "create_time";
 
       public static final String UPDATE_TIME = "update_time";
 
@@ -226,7 +226,7 @@ public class FilmSchedule extends Model<FilmSchedule> {
                   ", filmStartTime=" + filmStartTime +
                   ", filmEndTime=" + filmEndTime +
                   ", status=" + status +
-                  ", createdTime=" + createdTime +
+                  ", createdTime=" + createTime +
                   ", updateTime=" + updateTime +
               "}";
     }

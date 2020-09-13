@@ -147,7 +147,7 @@ public class AdvertingPlanEndpoint {
                                        @RequestParam(name = "applyTime", required = false) Date applyTime,
                                    @RequestParam(name = "district", required = false) String district,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                       @RequestParam(name = "createdTime", required = false) Date createdTime,
+                                       @RequestParam(name = "createdTime", required = false) Date createTime,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                                        @RequestParam(name = "updateTime", required = false) Date updateTime,
                                    @RequestParam(name = "note", required = false) String note,
@@ -185,7 +185,7 @@ public class AdvertingPlanEndpoint {
         record.setDuration(duration);
         record.setApplyTime(applyTime);
         record.setDistrict(district);
-        record.setCreatedTime(createdTime);
+        record.setCreateTime(createTime);
         record.setUpdateTime(updateTime);
         record.setNote(note);
         record.setStatus(status);
