@@ -1,7 +1,7 @@
 package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
-import com.jfeat.am.module.cinema.services.domain.service.OrderOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
@@ -22,7 +22,7 @@ import javax.annotation.Resource;
 public class OrderActionEndpoint {
 
     @Resource
-    OrderOverModelService orderService;
+    PlanningOrderOverModelService orderService;
 
     @PostMapping("/{id}/action/abolish")
     public Tip abolishOrder(@PathVariable Long id) {
