@@ -11,8 +11,8 @@
         <result column="task_number" property="taskNumber" />
         <result column="cinema_id" property="cinemaId" />
         <result column="film_id" property="filmId"/>
-        <result column="film_start_date" property="filmStartTime"/>
-        <result column="film_end_date" property="filmEndTime"/>
+        <result column="film_start_date" property="filmStartDate"/>
+        <result column="film_end_date" property="filmEndDate"/>
         <result column="status" property="status" />
         <result column="create_time" property="createTime" />
     </resultMap>
