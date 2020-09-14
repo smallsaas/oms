@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
@@ -7,10 +8,7 @@ import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryPlanCinemaDao;
-import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskScheduleService;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -21,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.annotation.Resource;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -37,7 +36,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     @Resource
     PlanningOrderOverModelService orderService;
 
+    @Resource
+    AdvertiserService advertiserService;
 
+    @Resource
+    PlanMaterialService planMaterialService;
 
     @Resource
     QueryPlanCinemaDao queryPlanCinemaDao;
@@ -50,11 +53,30 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
 
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
-        // TODO 创建广告计划
-        // TODO 计划和素材的关联
-        // TODO 计划和影片排期的关联
+        // TODO 获取当前广告主
+        Long advertiserId = 1L;
+        Advertiser advertiser = Optional.ofNullable(advertiserService.retrieveMaster(advertiserId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+
+        // 拷贝
+        AdvertingPlan advertingPlan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
+        // TODO 计划编号
+        advertingPlan.setPlanNumber(null);
+        advertingPlan.setAdvertiserId(advertiserId);
+        advertingPlan.setAssistantId(advertiser.getAssistantId());
+        advertingPlan.setOrgId(advertiser.getOrgId());
+        affect += createMaster(advertingPlan);
+
+        // 计划和素材的关联
+        Long planId = advertingPlan.getId();
+        List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
+        List<PlanMaterial> planMaterials = materialIds.stream()
+                .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
+                .collect(Collectors.toList());
+        planMaterialService.bulkAppendMasterList(planMaterials);
         return affect;
     }
 

@@ -5,6 +5,10 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.experimental.Tolerate;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
@@ -12,128 +16,68 @@ import java.util.Date;
 
 /**
  * <p>
- * 
+ *
  * </p>
  *
  * @author Code generator
  * @since 2020-09-11
  */
+
+@Data
+@Builder
+@EqualsAndHashCode(callSuper = true)
 @TableName("ca_plan_material")
 public class PlanMaterial extends Model<PlanMaterial> {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-      @TableId(value = "id", type = IdType.AUTO)
-      private Long id;
+    @Tolerate
+    public PlanMaterial() {}
 
-      /**
-     * 骞垮憡璁″垝id
+    @TableId(value = "id", type = IdType.AUTO)
+    private Long id;
+
+    /**
+     * 广告计划id
      */
-      private Long planId;
+    private Long planId;
 
-      /**
-     * 骞垮憡绱犳潗id
+    /**
+     * 广告素材id
      */
-      private Long materialId;
+    private Long materialId;
 
-      /**
-     * 鍒涘缓鏃堕棿
+    /**
+     * 创建时间
      */
-      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
-      private Date createTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date createTime;
 
-      /**
-     * 鍒涘缓鏃堕棿
+    /**
+     * 更新时间
      */
-      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
-      private Date updateTime;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date updateTime;
 
-      /**
-     * 璇存槑 澶囨敞
+    /**
+     * 备注
      */
-      private String note;
+    private String note;
 
-    
-    public Long getId() {
-        return id;
-    }
+    public static final String ID = "id";
 
-      public PlanMaterial setId(Long id) {
-          this.id = id;
-          return this;
-      }
-    
-    public Long getPlanId() {
-        return planId;
-    }
+    public static final String PLAN_ID = "plan_id";
 
-      public PlanMaterial setPlanId(Long planId) {
-          this.planId = planId;
-          return this;
-      }
-    
-    public Long getMaterialId() {
-        return materialId;
-    }
+    public static final String MATERIAL_ID = "material_id";
 
-      public PlanMaterial setMaterialId(Long materialId) {
-          this.materialId = materialId;
-          return this;
-      }
-    
-    public Date getCreateTime() {
-        return createTime;
-    }
+    public static final String CREATE_TIME = "create_time";
 
-      public PlanMaterial setCreateTime(Date createTime) {
-          this.createTime = createTime;
-          return this;
-      }
-    
-    public Date getUpdateTime() {
-        return updateTime;
-    }
+    public static final String UPDATE_TIME = "update_time";
 
-      public PlanMaterial setUpdateTime(Date updateTime) {
-          this.updateTime = updateTime;
-          return this;
-      }
-    
-    public String getNote() {
-        return note;
-    }
-
-      public PlanMaterial setNote(String note) {
-          this.note = note;
-          return this;
-      }
-
-      public static final String ID = "id";
-
-      public static final String PLAN_ID = "plan_id";
-
-      public static final String MATERIAL_ID = "material_id";
-
-      public static final String CREATE_TIME = "create_time";
-
-      public static final String UPDATE_TIME = "update_time";
-
-      public static final String NOTE = "note";
-
-      @Override
-    protected Serializable pkVal() {
-          return this.id;
-      }
+    public static final String NOTE = "note";
 
     @Override
-    public String toString() {
-        return "PlanMaterial{" +
-              "id=" + id +
-                  ", planId=" + planId +
-                  ", materialId=" + materialId +
-                  ", createTime=" + createTime +
-                  ", updateTime=" + updateTime +
-                  ", note=" + note +
-              "}";
+    protected Serializable pkVal() {
+        return this.id;
     }
 }
