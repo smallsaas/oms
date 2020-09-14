@@ -10,13 +10,17 @@
         <result column="planning_order_id" property="planningOrderId" />
         <result column="task_number" property="taskNumber" />
         <result column="cinema_id" property="cinemaId" />
+        <result column="film_id" property="filmId"/>
+        <result column="film_start_date" property="filmStartTime"/>
+        <result column="film_end_date" property="filmEndTime"/>
         <result column="status" property="status" />
         <result column="create_time" property="createTime" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, planning_order_id, task_number, cinema_id, status,create_time
+        id, org_id, org_tag, planning_order_id, task_number,
+        cinema_id, film_start_date, film_end_date, status,create_time
     </sql>
 
 </mapper>
