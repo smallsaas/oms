@@ -1,13 +1,17 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import com.jfeat.am.module.cinema.services.biz.dto.BusinessMaterialUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingMaterialServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
+import com.jfeat.crud.base.exception.BusinessCode;
+import com.jfeat.crud.base.exception.BusinessException;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * <p>
@@ -27,5 +31,18 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
     @Override
     public List<AdvertingMaterial> queryMaterialByPlanId(Long planId) {
         return advertingMaterialMapper.findMaterialByPlanId(planId);
+    }
+
+    @Override
+    public Integer businessAssistantUploadMaterial(Long id, BusinessMaterialUploadDTO businessMaterialUploadDTO) {
+        Integer affect = 0;
+        AdvertingMaterial advertingMaterial = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+
+        advertingMaterial.setAssistantResourceUrl(businessMaterialUploadDTO.getResourceUrl());
+        advertingMaterial.setAssistantResourcePassword(businessMaterialUploadDTO.getResourcePassword());
+
+        affect += getMasterMapper().updateById(advertingMaterial);
+        return affect;
     }
 }

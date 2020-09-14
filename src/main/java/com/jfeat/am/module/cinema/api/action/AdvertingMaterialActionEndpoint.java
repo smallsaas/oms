@@ -27,7 +27,7 @@ public class AdvertingMaterialActionEndpoint {
     // 商务人员上传广告素材云盘
     @PostMapping("/{id}/action/business/uploadResource")
     public Tip BusinessAssistantUpdateMaterialResource(@PathVariable Long id, @Validated @RequestBody BusinessMaterialUploadDTO businessMaterialUploadDTO) {
-
-        return SuccessTip.create();
+        return SuccessTip.create(advertingMaterialService
+                .businessAssistantUploadMaterial(id, businessMaterialUploadDTO));
     }
 }
