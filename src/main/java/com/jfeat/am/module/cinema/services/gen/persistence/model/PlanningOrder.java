@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
@@ -54,13 +55,13 @@ public class PlanningOrder extends Model<PlanningOrder> {
     /**
      * 排期开始日期
      */
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date releaseStartTime;
 
     /**
      * 排期结束日期
      */
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date releaseEndTime;
 
       /**
@@ -77,7 +78,8 @@ public class PlanningOrder extends Model<PlanningOrder> {
      * 店小二id
      */
       private Long assistantId;
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     

@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
@@ -64,13 +65,13 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
       /**
      * 投放开始日期
      */
-      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date releaseStartTime;
 
       /**
      * 投放结束日期
      */
-      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date releaseEndTime;
 
       /**
@@ -86,7 +87,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 申请时间
      */
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date applyTime;
 
       /**
@@ -94,10 +95,10 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
      */
       private String district;
 
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
       /**

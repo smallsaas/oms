@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
@@ -58,20 +59,20 @@ public class FilmSchedule extends Model<FilmSchedule> {
       /**
      * 播放开始时间
      */
-      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date filmStartTime;
 
       /**
      * 播放结束时间
      */
-      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date filmEndTime;
 
       /**
      * 涓上映状态（未上映，上映中，已上映）
      */
       private String status;
-    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
       /**
