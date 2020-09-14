@@ -8,8 +8,10 @@ import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 
@@ -69,8 +71,10 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
     @TableLogic
     private String delFlag;
 
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
     /**

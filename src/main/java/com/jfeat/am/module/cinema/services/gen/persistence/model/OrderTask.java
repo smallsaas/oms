@@ -4,26 +4,24 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import com.baomidou.mybatisplus.annotation.TableId;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.util.Date;
 
 /**
  * <p>
- *
+ * 
  * </p>
  *
  * @author Code generator
  * @since 2020-09-10
  */
-@Data
-@EqualsAndHashCode(callSuper = false)
 @TableName("ca_order_task")
 public class OrderTask extends Model<OrderTask> {
 
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID=1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
@@ -70,6 +68,7 @@ public class OrderTask extends Model<OrderTask> {
     /**
      * 订单创建日期
      */
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     public static final String ID = "id";

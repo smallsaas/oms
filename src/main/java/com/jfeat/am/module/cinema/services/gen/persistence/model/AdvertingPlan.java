@@ -1,23 +1,22 @@
 package com.jfeat.am.module.cinema.services.gen.persistence.model;
 
 import java.math.BigDecimal;
-
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
-
 import java.util.Date;
-
 import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import org.springframework.format.annotation.DateTimeFormat;
 
+import java.io.Serializable;
 
 /**
  * <p>
- *
+ * 
  * </p>
  *
  * @author Code generator
@@ -76,12 +75,14 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 投放开始日期
      */
-    private Date releaseStartTime;
+      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      private Date releaseStartTime;
 
     /**
      * 投放结束日期
      */
-    private Date releaseEndTime;
+      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      private Date releaseEndTime;
 
     /**
      * 广告类型
@@ -103,8 +104,10 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
      */
     private String district;
 
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
     /**
