@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * Created on 2020/9/11 11:43 上午.
- *
+ * 创建计划DTO
  * @author Wen Hao
  */
 @Data
@@ -31,8 +31,8 @@ public class AdvertisingPlanDTO {
     /**
      * 广告类型
      */
-    @NotNull
-    String type;
+    //@NotNull
+    // String type;
 
     /**
      * 广告时长
@@ -41,7 +41,12 @@ public class AdvertisingPlanDTO {
     Integer duration;
 
     /**
-     * 广告素材 列表
+     * 广告素材列表
      */
-    List<Long> materialId;
+    List<Long> materialIds;
+
+    /**
+     * 影片排期列表
+     */
+    List<Long> scheduleIds;
 }

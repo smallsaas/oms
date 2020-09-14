@@ -33,7 +33,7 @@ public class OrderTaskActionEndpoint {
     // 影院方上传子订单结案   状态转为待结算
     @PostMapping("/{id}/action/complete")
     public Tip completeOrderTask(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileDTO) {
-        return SuccessTip.create();
+        return SuccessTip.create(orderTaskService.completeOrderTask(id, reportFileDTO));
     }
 
     // 订单结算

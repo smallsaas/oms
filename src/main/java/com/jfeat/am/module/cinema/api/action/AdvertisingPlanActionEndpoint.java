@@ -1,9 +1,11 @@
 package com.jfeat.am.module.cinema.api.action;
 
+import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -32,7 +34,12 @@ public class AdvertisingPlanActionEndpoint {
         return SuccessTip.create(advertingPlanService.advertisingPlanAuditReject(id, reason));
     }
 
-    @PostMapping("{id}/action/createOrder")
+    @PostMapping("/action/create")
+    public Tip createAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
+        return SuccessTip.create(advertingPlanService.createAdvertisingPlan(advertisingPlanDTO));
+    }
+
+    @PostMapping("/{id}/action/createOrder")
     public Tip advertisingPlanCreateOrder(@PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.createOrderByPlanId(id));
     }
