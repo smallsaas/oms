@@ -61,7 +61,6 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         Long advertiserId = 1L;
         Advertiser advertiser = Optional.ofNullable(advertiserService.retrieveMaster(advertiserId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
-
         // 拷贝
         AdvertingPlan advertingPlan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
         // TODO 计划编号
@@ -97,6 +96,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         order.setReleaseStartTime(advertingPlan.getReleaseStartTime());
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
         orderService.createMaster(order);
+
+        // 更新计划状态为已下单
+        advertingPlan.setStatus(PlanStatusEnum.ORDER_PLACED.getValue());
+        updateMaster(advertingPlan);
 
         // 获取广告计划下影院
         List<Cinema> cinemas = Optional.ofNullable(queryPlanCinemaDao.queryCinemaByPlanId(id))
