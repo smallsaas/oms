@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryFilmDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_film.id, ca_film.org_id AS orgId, ca_film.org_tag AS orgTag, ca_film.name, ca_film.manufacture_areas AS manufactureAreas, ca_film.cover, ca_film.producer, ca_film.film_code AS filmCode, ca_film.created_time AS createdTime, ca_film.update_time AS updateTime
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_film.id, ca_film.org_id AS orgId, ca_film.org_tag AS orgTag, ca_film.name, ca_film.manufacture_areas AS manufactureAreas, ca_film.cover, ca_film.producer, ca_film.film_code AS filmCode, ca_film.create_time AS createdTime, ca_film.update_time AS updateTime
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -60,8 +60,8 @@
             AND ca_film.film_code LIKE CONCAT('%',#{record.filmCode},'%')
         </if>
 
-        <if test="record.createdTime != null and record.createdTime>0 ">
-            AND ca_film.created_time LIKE CONCAT('%',#{record.createdTime},'%')
+        <if test="record.createTime != null and record.createTime>0 ">
+            AND ca_film.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>
 
         <if test="record.updateTime != null and record.updateTime>0 ">
@@ -78,6 +78,6 @@
         OR ca_film.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
-        ORDER BY created_time DESC
+        ORDER BY create_time DESC
     </select>
 </mapper>

@@ -7,7 +7,7 @@ import com.jfeat.crud.plus.CRUDFilter;
 /**
  * Created by Code generator on 2020-09-10
  */
-public class OrderFilter implements CRUDFilter<PlanningOrder> {
+public class PlanningOrderFilter implements CRUDFilter<PlanningOrder> {
 
     private String[] ignoreFields = new String[]{};
     private String[] updateIgnoreFields = new String[]{};

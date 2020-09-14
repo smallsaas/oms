@@ -7,7 +7,7 @@
         <id column="id" property="id" />
         <result column="order_task_id" property="orderTaskId" />
         <result column="operator" property="operator" />
-        <result column="created_time" property="createdTime" />
+        <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
         <result column="film_name" property="filmName" />
         <result column="film_id" property="filmId" />
@@ -23,7 +23,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, order_task_id, operator, created_time, update_time, film_name, film_id, from_film_start_date, from_film_end_date, to_film_start_date, to_film_end_date, from_duration, to_duration, from_round, to_round
+        id, order_task_id, operator, create_time, update_time, film_name, film_id, from_film_start_date, from_film_end_date, to_film_start_date, to_film_end_date, from_duration, to_duration, from_round, to_round
     </sql>
 
 </mapper>

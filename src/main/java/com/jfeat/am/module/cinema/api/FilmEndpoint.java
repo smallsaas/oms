@@ -139,7 +139,7 @@ public class FilmEndpoint {
                           @RequestParam(name = "producer", required = false) String producer,
                           @RequestParam(name = "filmCode", required = false) String filmCode,
                           @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                          @RequestParam(name = "createdTime", required = false) Date createdTime,
+                          @RequestParam(name = "createdTime", required = false) Date createTime,
                           @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                           @RequestParam(name = "updateTime", required = false) Date updateTime,
                           @RequestParam(name = "orderBy", required = false) String orderBy,
@@ -169,7 +169,7 @@ public class FilmEndpoint {
         record.setCover(cover);
         record.setProducer(producer);
         record.setFilmCode(filmCode);
-        record.setCreatedTime(createdTime);
+        record.setCreateTime(createTime);
         record.setUpdateTime(updateTime);
         page.setRecords(queryFilmDao.findFilmPage(page, record, search, orderBy, null, null));
 

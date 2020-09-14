@@ -62,7 +62,7 @@
         <result column="address" property="address" />
         <result column="org_id" property="orgId" />
         <result column="note" property="note" />
-        <result column="created_time" property="createdTime" />
+        <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
     </resultMap>
 
@@ -83,7 +83,7 @@
         C.address,
         C.org_id,
         C.note,
-        C.created_time,
+        C.create_time,
         C.update_time
 
         FROM ca_cinema C

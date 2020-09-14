@@ -1,17 +1,13 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
-import cn.hutool.core.collection.CollectionUtil;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryPlanCinemaDao;
-import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskScheduleService;
+import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -36,7 +32,7 @@ import java.util.Optional;
 public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceImpl implements AdvertingPlanOverModelService {
 
     @Resource
-    OrderOverModelService orderService;
+    PlanningOrderOverModelService orderService;
 
 
 
@@ -49,15 +45,6 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     @Resource
     OrderTaskScheduleService orderTaskScheduleService;
 
-
-    @Override
-    public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
-        Integer affect = 0;
-        // TODO 创建广告计划
-        // TODO 计划和素材的关联
-        // TODO 计划和影片排期的关联
-        return affect;
-    }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -76,9 +63,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
         orderService.createMaster(order);
 
+
         // 获取广告计划下影院
         List<Cinema> cinemas = queryPlanCinemaDao.queryCinemaByPlanId(id);
-        if (CollectionUtil.isEmpty(cinemas)) {
+        if (cinemas == null) {
             throw new RuntimeException("广告计划下影院不能为空！");
         }
         // TODO 获取广告计划下选择影片排期
@@ -96,8 +84,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
             List<OrderTaskSchedule> orderTaskSchedules = null;
             orderTaskScheduleService.bulkAppendMasterList(orderTaskSchedules);
         }
-        affect += 1;
-        return affect;
+
+        return 1;
     }
 
     @Override

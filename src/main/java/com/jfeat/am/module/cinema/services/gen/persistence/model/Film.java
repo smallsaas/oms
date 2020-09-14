@@ -58,7 +58,7 @@ public class Film extends Model<Film> {
      */
       private String filmCode;
 
-    private Date createdTime;
+    private Date createTime;
 
     private Date updateTime;
 
@@ -135,12 +135,12 @@ public class Film extends Model<Film> {
           return this;
       }
     
-    public Date getCreatedTime() {
-        return createdTime;
+    public Date getCreateTime() {
+        return createTime;
     }
 
-      public Film setCreatedTime(Date createdTime) {
-          this.createdTime = createdTime;
+      public Film setCreateTime(Date createdTime) {
+          this.createTime = createdTime;
           return this;
       }
     
@@ -169,7 +169,7 @@ public class Film extends Model<Film> {
 
       public static final String FILM_CODE = "film_code";
 
-      public static final String CREATED_TIME = "created_time";
+      public static final String CREATE_TIME = "create_time";
 
       public static final String UPDATE_TIME = "update_time";
 
@@ -189,7 +189,7 @@ public class Film extends Model<Film> {
                   ", cover=" + cover +
                   ", producer=" + producer +
                   ", filmCode=" + filmCode +
-                  ", createdTime=" + createdTime +
+                  ", createdTime=" + createTime +
                   ", updateTime=" + updateTime +
               "}";
     }

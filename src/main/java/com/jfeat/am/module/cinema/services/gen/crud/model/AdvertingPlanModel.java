@@ -1,9 +1,6 @@
 package com.jfeat.am.module.cinema.services.gen.crud.model;
 
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Film;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 
 import java.util.List;
 
@@ -27,25 +24,31 @@ public class AdvertingPlanModel extends AdvertingPlan{
      */
     private List<AdvertingMaterial> materials;
 
+
+    /**
+     * 广告主
+     */
+    private Advertiser advertiser;
+
     /**
      * 广告主名称
      */
-    private String contactName;
+//    private String contactName;
 
     /**
      * 广告主联系方式
      */
-    private String contactPhone;
+//    private String contactPhone;
 
     /**
      * 广告主公司名
      */
-    private String companyName;
+//    private String companyName;
 
     /**
      * 广告主地址
      */
-    private String address;
+//    private String address;
 
     /**
      * 店小二
@@ -98,7 +101,7 @@ public class AdvertingPlanModel extends AdvertingPlan{
         this.materials = materials;
     }
 
-    public String getContactName() {
+   /* public String getContactName() {
         return contactName;
     }
 
@@ -128,7 +131,7 @@ public class AdvertingPlanModel extends AdvertingPlan{
 
     public void setAddress(String address) {
         this.address = address;
-    }
+    }*/
 
     public String getAssistantName() {
         return assistantName;
@@ -168,5 +171,13 @@ public class AdvertingPlanModel extends AdvertingPlan{
 
     public void setRound(Integer round) {
         this.round = round;
+    }
+
+    public Advertiser getAdvertiser() {
+        return advertiser;
+    }
+
+    public void setAdvertiser(Advertiser advertiser) {
+        this.advertiser = advertiser;
     }
 }

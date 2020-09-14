@@ -2,13 +2,15 @@ package com.jfeat.am.module.cinema.api;
 
 
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
-import com.jfeat.am.module.cinema.services.domain.service.OrderOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
+import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,11 +20,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.dao.DuplicateKeyException;
-import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderDao;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryPlanningOrderDao;
 import com.jfeat.crud.base.tips.SuccessTip;
-import com.jfeat.crud.base.request.Ids;
 import com.jfeat.crud.base.tips.Tip;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -32,13 +32,12 @@ import com.jfeat.am.module.cinema.api.permission.*;
 import com.jfeat.am.common.annotation.Permission;
 
 import java.math.BigDecimal;
+import java.util.Date;
 
-import com.jfeat.am.module.cinema.services.gen.crud.model.OrderModel;
 
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
-import java.util.Date;
 // ca_order
 // ca_order
 // true
@@ -56,21 +55,38 @@ import java.util.Date;
 
 @Api("Order")
 @RequestMapping("/api/crud/order/orders")
-public class OrderEndpoint {
+public class PlanningOrderEndpoint {
 
 
     @Resource
-    OrderOverModelService orderService;
+    PlanningOrderOverModelService orderService;
 
     @Resource
-    QueryOrderDao queryOrderDao;
+    QueryPlanningOrderDao queryPlanningOrderDao;
+
+    @BusinessLog(name = "Order", value = "create Order")
+    @Permission(OrderPermission.ORDER_NEW)
+    @PostMapping
+    @ApiOperation(value = "新建 Order", response = OrderModel.class)
+    public Tip createOrder(@RequestBody OrderModel entity) {
+
+        Integer affected = 0;
+        try {
+            affected = orderService.createMaster(entity, null, null, null);
+
+        } catch (DuplicateKeyException e) {
+            throw new BusinessException(BusinessCode.DuplicateKey);
+        }
+
+        return SuccessTip.create(affected);
+    }
 
     @BusinessLog(name = "Order", value = "查看 OrderModel")
     @Permission(OrderPermission.ORDER_VIEW)
     @GetMapping("/{id}")
-    @ApiOperation(value = "查看 Order", response = OrderModel.class)
+    @ApiOperation(value = "查看 Order", response = PlanningOrderModel.class)
     public Tip getOrder(@PathVariable Long id) {
-        CRUDObject<OrderModel> entity = orderService.retrieveMaster(id, null, null, null);
+        CRUDObject<PlanningOrderModel> entity = orderService.retrieveMaster(id, null, null, null);
         if (entity != null) {
             return SuccessTip.create(entity.toJSONObject());
         } else {
@@ -81,8 +97,8 @@ public class OrderEndpoint {
     @BusinessLog(name = "Order", value = "update Order")
     @Permission(OrderPermission.ORDER_EDIT)
     @PutMapping("/{id}")
-    @ApiOperation(value = "修改 Order", response = OrderModel.class)
-    public Tip updateOrder(@PathVariable Long id, @RequestBody OrderModel entity) {
+    @ApiOperation(value = "修改 Order", response = PlanningOrderModel.class)
+    public Tip updateOrder(@PathVariable Long id, @RequestBody PlanningOrderModel entity) {
         entity.setId(id);
         return SuccessTip.create(orderService.updateMaster(entity, null, null, null));
     }
@@ -124,9 +140,15 @@ public class OrderEndpoint {
                            @RequestParam(name = "planId", required = false) Long planId,
                            @RequestParam(name = "orderNumber", required = false) String orderNumber,
                            @RequestParam(name = "fee", required = false) BigDecimal fee,
+                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+                               @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,
+                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+                               @RequestParam(name = "releaseEndTime", required = false) Date releaseEndTime,
                            @RequestParam(name = "status", required = false) String status,
                            @RequestParam(name = "advertiserId", required = false) Long advertiserId,
                            @RequestParam(name = "assistantId", required = false) Long assistantId,
+                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+                               @RequestParam(name = "createdTime", required = false) Date createdTime,
                            @RequestParam(name = "orderBy", required = false) String orderBy,
                            @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
@@ -152,10 +174,13 @@ public class OrderEndpoint {
         record.setPlanId(planId);
         record.setOrderNumber(orderNumber);
         record.setFee(fee);
+        record.setReleaseStartTime(releaseStartTime);
+        record.setReleaseEndTime(releaseEndTime);
         record.setStatus(status);
         record.setAdvertiserId(advertiserId);
         record.setAssistantId(assistantId);
-        page.setRecords(queryOrderDao.findOrderPage(page, record, search, orderBy, null, null));
+        record.setCreatedTime(createdTime);
+        page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, null, null));
 
         return SuccessTip.create(page);
     }

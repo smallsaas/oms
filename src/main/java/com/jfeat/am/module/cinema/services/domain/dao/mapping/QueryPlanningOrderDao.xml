@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryOrderDao">
+<mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryPlanningOrderDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_order.id, ca_order.org_id AS orgId, ca_order.org_tag AS orgTag, ca_order.plan_id AS planId, ca_order.order_number AS orderNumber, ca_order.fee, ca_order.status, ca_order.advertiser_id AS advertiserId, ca_order.assistant_id AS assistantId
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_planning_order.id, ca_planning_order.org_id AS orgId, ca_planning_order.org_tag AS orgTag, ca_planning_order.plan_id AS planId, ca_planning_order.order_number AS orderNumber, ca_planning_order.fee, ca_planning_order.status, ca_planning_order.advertiser_id AS advertiserId, ca_planning_order.assistant_id AS assistantId
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -10,9 +10,9 @@
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{ownerOrgId} order by t_sys_org.node_level ASC
     </sql>
 
-    <select id="queryMasterModel" resultType="OrderModel">
+    <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
         SELECT ca_planning_order.*,
-       ca_adverting_plan.plan_number,
+     /*  ca_adverting_plan.plan_number,
        ca_adverting_plan.name,
        ca_adverting_plan.budget,
        ca_adverting_plan.type,
@@ -22,26 +22,27 @@
        ca_advertiser.contact_phone,
        ca_advertiser.company_name,
        ca_advertiser.address,
-       t_sys_user.name AS assistant_name
+       t_sys_user.name AS assistant_name*/
        FROM ca_planning_order
-       LEFT JOIN
+     /*  LEFT JOIN
        ca_adverting_plan
        ON ca_adverting_plan.id = ca_planning_order.plan_id
        LEFT JOIN ca_advertiser
        ON ca_advertiser.id = ca_adverting_plan.advertiser_id
        LEFT JOIN
        t_sys_user
-       ON t_sys_user.id = ca_planning_order.advertiser_id
+       ON t_sys_user.id = ca_planning_order.advertiser_id*/
 
        WHERE ca_planning_order.id=#{id}
        GROUP BY ca_planning_order.id
     </select>
 
 
-    <select id="findOrderPage" resultType="PlanningOrderRecord" parameterType="PlanningOrderRecord">
+    <select id="findOrderPage" resultType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord" parameterType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord">
         SELECT
         <include refid="Base_Column_List"/>
-        ca_adverting_plan.name,
+
+    /*    ca_adverting_plan.name,
         ca_adverting_plan.plan_number,
         ca_adverting_plan.duration,
         t_sys_user.name AS assistant_name
@@ -49,21 +50,22 @@
         LEFT JOIN
         ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
         LEFT JOIN
-        t_sys_user ON t_sys_user.id = ca_order.assistant_id
+        t_sys_user ON t_sys_user.id = ca_planning_order.assistant_id*/
+
+        FROM ca_planning_order
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
         WHERE 1=1
         <if test="record.orgId > 0">
-            AND t_sys_user.org_id = ownedOrgIds.id
+            AND ca_planning_order.org_id = ownedOrgIds.id
         </if>
         <if test="record.id != null and record.id>0 ">
             AND ca_planning_order.id LIKE CONCAT('%',#{record.id},'%')
         </if>
 
         <if test="record.orgId != null and record.orgId>0 ">
-            AND ca_planning_order.org_id IN
-            <include refid="QueryOwnedOrgIds"/>
+            AND ca_planning_order.org_id IN (<include refid="QueryOwnedOrgIds"/>)
         </if>
 
         <if test="record.orgTag != null and record.orgTag!= ''">
@@ -80,6 +82,14 @@
         <if test="record.fee != null and record.fee>0 ">
             AND ca_planning_order.fee LIKE CONCAT('%',#{record.fee},'%')
         </if>
+
+        <if test="record.releaseStartTime != null and record.releaseStartTime>0 ">
+            AND ca_planning_order.release_start_time LIKE CONCAT('%',#{record.releaseStartTime},'%')
+        </if>
+
+        <if test="record.releaseEndTime != null and record.releaseEndTime>0 ">
+            AND ca_planning_order.release_end_time LIKE CONCAT('%',#{record.releaseEndTime},'%')
+        </if>
         <if test="record.status != null and record.status!= ''">
             AND ca_planning_order.status LIKE CONCAT('%',#{record.status},'%')
         </if>
@@ -91,16 +101,21 @@
         <if test="record.assistantId != null and record.assistantId>0 ">
             AND ca_planning_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
         </if>
+
+        <if test="record.createTime != null and record.createTime>0 ">
+            AND ca_planning_order.create_time LIKE CONCAT('%',#{record.createTime},'%')
+        </if>
         <if test="startTime != null">
             <![CDATA[AND ca_planning_order.start_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_planning_order.end_time <= DATE(#{endTime)]]>
+            <![CDATA[AND ca_planning_order.end_time <= DATE(#{endTime}]]>
         </if>
         <!--
     <if test="search != null and search != ''">
-        OR ca_order.name LIKE CONCAT('%',#{search},'%')
+        OR ca_planning_order.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
+        ORDER BY create_time DESC
     </select>
 </mapper>

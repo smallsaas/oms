@@ -17,7 +17,7 @@
         <result column="type" property="type" />
         <result column="duration" property="duration" />
         <result column="district" property="district" />
-        <result column="created_time" property="createdTime" />
+        <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
         <result column="apply_time" property="applyTime" />
         <result column="note" property="note" />
@@ -27,7 +27,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, advertiser_id, assistant_id, plan_number, name, budget, release_start_time, release_end_time, type, duration, district, created_time, update_time,apply_time,note, status, reason
+        id, org_id, org_tag, advertiser_id, assistant_id, plan_number, name, budget, release_start_time, release_end_time, type, duration, district, create_time, update_time,apply_time,note, status, reason
     </sql>
 
 </mapper>

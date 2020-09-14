@@ -3,10 +3,10 @@ package com.jfeat.am.module.cinema.services.domain.dao;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
+import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import com.jfeat.crud.plus.QueryMasterDao;
 import org.apache.ibatis.annotations.Param;
-import com.jfeat.am.module.cinema.services.gen.crud.model.OrderModel;
 
 import java.util.Date;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * Created by Code generator on 2020-09-10
  */
-public interface QueryOrderDao extends QueryMasterDao<PlanningOrder> {
+public interface QueryPlanningOrderDao extends QueryMasterDao<PlanningOrder> {
    /*
     * Query entity list by page
     */
@@ -25,5 +25,5 @@ public interface QueryOrderDao extends QueryMasterDao<PlanningOrder> {
     /*
      * Query entity model for details
      */
-    OrderModel queryMasterModel(@Param("id") Long id);
+    PlanningOrderModel queryMasterModel(@Param("id") Long id);
 }

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryFilmScheduleDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_film_schedule.id, ca_film_schedule.org_id AS orgId, ca_film_schedule.org_tag AS orgTag, ca_film_schedule.film_id AS filmId, ca_film_schedule.film_name AS filmName, ca_film_schedule.manufacture_areas AS manufactureAreas, ca_film_schedule.producer, ca_film_schedule.film_start_time AS filmStartTime, ca_film_schedule.film_end_time AS filmEndTime, ca_film_schedule.status, ca_film_schedule.created_time AS createdTime, ca_film_schedule.update_time AS updateTime
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_film_schedule.id, ca_film_schedule.org_id AS orgId, ca_film_schedule.org_tag AS orgTag, ca_film_schedule.film_id AS filmId, ca_film_schedule.film_name AS filmName, ca_film_schedule.manufacture_areas AS manufactureAreas, ca_film_schedule.producer, ca_film_schedule.film_start_time AS filmStartTime, ca_film_schedule.film_end_time AS filmEndTime, ca_film_schedule.status, ca_film_schedule.create_time AS createdTime, ca_film_schedule.update_time AS updateTime
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -69,8 +69,8 @@
             AND ca_film_schedule.status LIKE CONCAT('%',#{record.status},'%')
         </if>
 
-        <if test="record.createdTime != null and record.createdTime>0 ">
-            AND ca_film_schedule.created_time LIKE CONCAT('%',#{record.createdTime},'%')
+        <if test="record.createTime != null and record.createTime>0 ">
+            AND ca_film_schedule.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>
 
         <if test="record.updateTime != null and record.updateTime>0 ">
@@ -87,6 +87,6 @@
         OR ca_film_schedule.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
-        ORDER BY created_time DESC
+        ORDER BY create_time DESC
     </select>
 </mapper>
