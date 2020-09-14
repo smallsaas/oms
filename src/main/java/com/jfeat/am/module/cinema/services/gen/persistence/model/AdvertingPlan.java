@@ -68,6 +68,11 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     private String name;
 
     /**
+     * 广告播放时间段（一分钟内、1-3分钟、3分钟后）
+     */
+    private String timeSlot;
+
+    /**
      * 广告预算
      */
     private BigDecimal budget;
