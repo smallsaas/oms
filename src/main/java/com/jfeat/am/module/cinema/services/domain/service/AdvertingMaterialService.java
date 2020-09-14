@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
+import com.jfeat.am.module.cinema.services.biz.dto.BusinessMaterialUploadDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingMaterialService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 
@@ -16,4 +17,12 @@ public interface AdvertingMaterialService extends CRUDAdvertingMaterialService {
      * @return
      */
     List<AdvertingMaterial> queryMaterialByPlanId(Long planId);
+
+    /**
+     * 商务人员上传编码后素材内容
+     * @param id                        - 广告素材 id
+     * @param businessMaterialUploadDTO - dto
+     * @return
+     */
+    Integer businessAssistantUploadMaterial(Long id, BusinessMaterialUploadDTO businessMaterialUploadDTO);
 }
