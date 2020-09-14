@@ -22,18 +22,10 @@
     <select id="findMaterialByPlanId"
             resultType="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial">
         SELECT
-        M.id,
-        M.org_id,
-        M.org_tag,
-        M.name,
-        M.file_url,
-        M.del_flag,
-        M.create_time,
-        M.update_time,
-        M.note
+        M.*
         FROM ca_adverting_material M
         LEFT JOIN ca_plan_material PM ON M.id = PM.plan_id
-        WHERE M.id = #{planId}
+        WHERE PM.plan_id = #{planId}
     </select>
 
 </mapper>
