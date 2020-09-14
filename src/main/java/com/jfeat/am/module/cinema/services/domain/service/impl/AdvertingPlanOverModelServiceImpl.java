@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -97,29 +98,22 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
         orderService.createMaster(order);
 
-
         // 获取广告计划下影院
-        List<Cinema> cinemas = queryPlanCinemaDao.queryCinemaByPlanId(id);
-        if (cinemas == null) {
-            throw new RuntimeException("广告计划下影院不能为空！");
-        }
-        // TODO 获取广告计划下选择影片排期
-        List<Long> filmScheduleIdList = null;
-        // 广告时长
-        Integer duration = advertingPlan.getDuration();
+        List<Cinema> cinemas = Optional.ofNullable(queryPlanCinemaDao.queryCinemaByPlanId(id))
+                .orElseThrow(() -> new RuntimeException("广告计划下影院不能为空！"));
+        // 广告类型
+        String type = advertingPlan.getType();
         // 创建子订单
+        List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {
             OrderTask orderTask = new OrderTask();
             orderTask.setPlanningOrderId(order.getId());
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_CONFIRM.getValue());
-            orderTaskService.createMaster(orderTask);
-            // TODO 保存子订单下影片排期
-            List<OrderTaskSchedule> orderTaskSchedules = null;
-            orderTaskScheduleService.bulkAppendMasterList(orderTaskSchedules);
+            orderTaskList.add(orderTask);
         }
-
-        return 1;
+        affect += orderTaskService.bulkAppendMasterList(orderTaskList);
+        return affect;
     }
 
     @Override
@@ -141,7 +135,4 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         return  getMasterMapper().update(null, luw) > 0;
     }
 
-    private List<OrderTaskSchedule> createTaskSchedule(Long orderTaskId, List<FilmSchedule> filmSchedules) {
-        return null;
-    }
 }
