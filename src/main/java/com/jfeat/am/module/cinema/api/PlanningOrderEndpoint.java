@@ -84,13 +84,32 @@ public class PlanningOrderEndpoint {
         PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
         AdvertingPlan advertingPlan = queryAdvertingPlanDao.queryMasterModel(planningOrderModel.getPlanId());
         Advertiser advertiser = queryAdvertiserDao.queryMasterModel(planningOrderModel.getAdvertiserId());
+        PlanningOrderModel queryPlanningOrderModel = queryPlanningOrderDao.queryMasterModel(planningOrderModel.getId());
         planningOrderModel.setAdvertingPlan(advertingPlan);
         planningOrderModel.setAdvertiser(advertiser);
+        planningOrderModel.setAssistantName(queryPlanningOrderModel.getAssistantName());
         if (entity != null) {
             return SuccessTip.create(/*entity.toJSONObject()*/planningOrderModel);
         } else {
             return SuccessTip.create();
         }
+    }
+
+    @BusinessLog(name = "Order", value = "create Order")
+    @Permission(OrderPermission.ORDER_NEW)
+    @PostMapping
+    @ApiOperation(value = "新建 Order", response = PlanningOrderModel.class)
+    public Tip createOrder(@RequestBody PlanningOrderModel entity) {
+
+        Integer affected = 0;
+        try {
+            affected = orderService.createMaster(entity, null, null, null);
+
+        } catch (DuplicateKeyException e) {
+            throw new BusinessException(BusinessCode.DuplicateKey);
+        }
+
+        return SuccessTip.create(affected);
     }
 
     @BusinessLog(name = "Order", value = "update Order")
