@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -37,11 +38,13 @@ public class PlanMaterial extends Model<PlanMaterial> {
       /**
      * 鍒涘缓鏃堕棿
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date createTime;
 
       /**
      * 鍒涘缓鏃堕棿
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date updateTime;
 
       /**

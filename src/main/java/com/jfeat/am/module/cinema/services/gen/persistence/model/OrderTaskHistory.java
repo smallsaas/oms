@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 import com.baomidou.mybatisplus.annotation.TableId;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.io.Serializable;
 
 /**
@@ -33,8 +35,9 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
      */
       private Long operator;
 
+    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
-
+    @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
       /**
@@ -50,16 +53,19 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
       /**
      * 排期播放开始日期
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date fromFilmStartDate;
 
       /**
      * 排期播放结束日期
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date fromFilmEndDate;
 
       /**
      * 排期播放开始日期
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date toFilmStartDate;
 
       /**
@@ -70,6 +76,7 @@ public class OrderTaskHistory extends Model<OrderTaskHistory> {
       /**
      * 广告时长 // 秒
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Integer fromDuration;
 
       /**

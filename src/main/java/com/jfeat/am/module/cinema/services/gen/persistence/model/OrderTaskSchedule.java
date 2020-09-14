@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 import com.baomidou.mybatisplus.annotation.TableId;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.io.Serializable;
 
 /**
@@ -46,6 +48,7 @@ public class OrderTaskSchedule extends Model<OrderTaskSchedule> {
       /**
      * 排期播放结束日期
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date filmEndDate;
 
       /**
@@ -61,6 +64,7 @@ public class OrderTaskSchedule extends Model<OrderTaskSchedule> {
       /**
      * 投放时间 // 具体时间
      */
+      @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
       private Date castShowTime;
 
       /**
