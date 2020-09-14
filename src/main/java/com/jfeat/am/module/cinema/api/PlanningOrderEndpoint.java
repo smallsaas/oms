@@ -64,22 +64,6 @@ public class PlanningOrderEndpoint {
     @Resource
     QueryPlanningOrderDao queryPlanningOrderDao;
 
-    @BusinessLog(name = "Order", value = "create Order")
-    @Permission(OrderPermission.ORDER_NEW)
-    @PostMapping
-    @ApiOperation(value = "新建 Order", response = OrderModel.class)
-    public Tip createOrder(@RequestBody OrderModel entity) {
-
-        Integer affected = 0;
-        try {
-            affected = orderService.createMaster(entity, null, null, null);
-
-        } catch (DuplicateKeyException e) {
-            throw new BusinessException(BusinessCode.DuplicateKey);
-        }
-
-        return SuccessTip.create(affected);
-    }
 
     @BusinessLog(name = "Order", value = "查看 OrderModel")
     @Permission(OrderPermission.ORDER_VIEW)

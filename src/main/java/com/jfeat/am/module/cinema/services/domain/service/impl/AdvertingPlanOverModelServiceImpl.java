@@ -1,13 +1,16 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryPlanCinemaDao;
-import com.jfeat.am.module.cinema.services.domain.service.*;
+import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.OrderTaskScheduleService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -47,6 +50,15 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
 
 
     @Override
+    public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
+        Integer affect = 0;
+        // TODO 创建广告计划
+        // TODO 计划和素材的关联
+        // TODO 计划和影片排期的关联
+        return affect;
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public Integer createOrderByPlanId(Long id) {
         Integer affect = 0;
@@ -76,7 +88,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         // 创建子订单
         for (Cinema cinema : cinemas) {
             OrderTask orderTask = new OrderTask();
-            orderTask.setOrderId(order.getId());
+            orderTask.setPlanningOrderId(order.getId());
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_CONFIRM.getValue());
             orderTaskService.createMaster(orderTask);
