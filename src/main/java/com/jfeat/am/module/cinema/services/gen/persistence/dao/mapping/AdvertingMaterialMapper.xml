@@ -9,6 +9,8 @@
         <result column="org_tag" property="orgTag" />
         <result column="name" property="name" />
         <result column="file_url" property="fileUrl" />
+        <result column="advertiser_resource" property="advertiserResource"/>
+        <result column="assistant_resource" property="assistantResource"/>
         <result column="del_flag" property="delFlag" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
@@ -17,7 +19,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, name, file_url, del_flag, create_time, update_time, note
+        id, org_id, org_tag, name, file_url, advertiser_resource, assistant_resource, del_flag, create_time, update_time, note
     </sql>
     <select id="findMaterialByPlanId"
             resultType="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial">

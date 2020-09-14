@@ -8,6 +8,8 @@ import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.TableId;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
 
@@ -19,6 +21,9 @@ import java.io.Serializable;
  * @author Code generator
  * @since 2020-09-11
  */
+
+@Data
+@EqualsAndHashCode(callSuper = false)
 @TableName("ca_adverting_material")
 public class AdvertingMaterial extends Model<AdvertingMaterial> {
 
@@ -43,10 +48,19 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
     private String name;
 
     /**
-     * 绱犳潗url
+     * 素材 url
      */
     private String fileUrl;
 
+    /**
+     * 广告主素材云盘地址和密码
+     */
+    private String advertiserResource;
+
+    /**
+     * 商务人员素材云盘地址和密码
+     */
+    private String assistantResource;
 
     @TableLogic
     private String delFlag;
@@ -59,88 +73,6 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
      * 璇存槑 澶囨敞
      */
     private String note;
-
-
-    public Long getId() {
-        return id;
-    }
-
-    public AdvertingMaterial setId(Long id) {
-        this.id = id;
-        return this;
-    }
-
-    public Long getOrgId() {
-        return orgId;
-    }
-
-    public AdvertingMaterial setOrgId(Long orgId) {
-        this.orgId = orgId;
-        return this;
-    }
-
-    public String getOrgTag() {
-        return orgTag;
-    }
-
-    public AdvertingMaterial setOrgTag(String orgTag) {
-        this.orgTag = orgTag;
-        return this;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public AdvertingMaterial setName(String name) {
-        this.name = name;
-        return this;
-    }
-
-    public String getFileUrl() {
-        return fileUrl;
-    }
-
-    public AdvertingMaterial setFileUrl(String fileUrl) {
-        this.fileUrl = fileUrl;
-        return this;
-    }
-
-    public String getDelFlag() {
-        return delFlag;
-    }
-
-    public AdvertingMaterial setDelFlag(String delFlag) {
-        this.delFlag = delFlag;
-        return this;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public AdvertingMaterial setCreateTime(Date createTime) {
-        this.createTime = createTime;
-        return this;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
-    }
-
-    public AdvertingMaterial setUpdateTime(Date updateTime) {
-        this.updateTime = updateTime;
-        return this;
-    }
-
-    public String getNote() {
-        return note;
-    }
-
-    public AdvertingMaterial setNote(String note) {
-        this.note = note;
-        return this;
-    }
 
     public static final String ID = "id";
 
