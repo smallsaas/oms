@@ -33,17 +33,17 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
     private Long id;
 
     /**
-     * 鎵�灞炵粍缁嘔D
+     * 组织id
      */
     private Long orgId;
 
     /**
-     * 缁勭粐鏍囧織
+     * 组织标签
      */
     private String orgTag;
 
     /**
-     * 绱犳潗鍚嶇О
+     * 素材名称
      */
     private String name;
 
@@ -55,12 +55,16 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
     /**
      * 广告主素材云盘地址和密码
      */
-    private String advertiserResource;
+    private String advertiserResourceUrl;
+
+    private String advertiserResourcePassword;
 
     /**
      * 商务人员素材云盘地址和密码
      */
-    private String assistantResource;
+    private String assistantResourceUrl;
+
+    private String assistantResourcePassword;
 
     @TableLogic
     private String delFlag;

@@ -9,8 +9,10 @@
         <result column="org_tag" property="orgTag" />
         <result column="name" property="name" />
         <result column="file_url" property="fileUrl" />
-        <result column="advertiser_resource" property="advertiserResource"/>
-        <result column="assistant_resource" property="assistantResource"/>
+        <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
+        <result column="advertiser_resource_password" property="advertiserResourcePassword"/> <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
+        <result column="assistant_resource_url" property="assistantResourceUrl"/>
+        <result column="assistant_resource_password" property="assistantResourcePassword"/>
         <result column="del_flag" property="delFlag" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
