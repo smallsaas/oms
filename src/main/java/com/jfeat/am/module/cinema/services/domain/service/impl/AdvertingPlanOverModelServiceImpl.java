@@ -104,7 +104,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         // 获取广告计划下影院
         List<Cinema> cinemas = Optional.ofNullable(queryPlanCinemaDao.queryCinemaByPlanId(id))
                 .orElseThrow(() -> new RuntimeException("广告计划下影院不能为空！"));
-        // 广告类型
+        // TODO 广告类型
         String type = advertingPlan.getType();
         // 创建子订单
         List<OrderTask> orderTaskList = new ArrayList<>();

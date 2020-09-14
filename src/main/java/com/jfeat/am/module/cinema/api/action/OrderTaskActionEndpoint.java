@@ -24,10 +24,10 @@ public class OrderTaskActionEndpoint {
     @Resource
     OrderTaskOverModelService orderTaskService;
 
-    // 确认订单
+    // 商务助理确认订单
     @GetMapping("/{id}/action/confirm")
     public Tip confirmOrderTask(@PathVariable Long id) {
-        return SuccessTip.create("confirm");
+        return SuccessTip.create(orderTaskService.confirmOrderTask(id));
     }
 
     // 影院方上传子订单结案   状态转为待结算
