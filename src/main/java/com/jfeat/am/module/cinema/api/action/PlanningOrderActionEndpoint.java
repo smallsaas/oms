@@ -19,7 +19,7 @@ import javax.annotation.Resource;
 
 @Api("Order")
 @RequestMapping("/api/crud/order/orders")
-public class OrderActionEndpoint {
+public class PlanningOrderActionEndpoint {
 
     @Resource
     PlanningOrderOverModelService orderService;

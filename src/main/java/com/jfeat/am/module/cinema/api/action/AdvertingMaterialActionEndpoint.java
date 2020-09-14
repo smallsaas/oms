@@ -19,7 +19,7 @@ import javax.annotation.Resource;
 @RestController
 @Api("AdvertingMaterial")
 @RequestMapping("/api/crud/advertingMaterial/advertingMaterials")
-public class AdvertingMaterialEndpoint {
+public class AdvertingMaterialActionEndpoint {
 
     @Resource
     AdvertingMaterialService advertingMaterialService;
