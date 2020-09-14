@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryPlanningOrderDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_planning_order.id, ca_planning_order.org_id AS orgId, ca_planning_order.org_tag AS orgTag, ca_planning_order.plan_id AS planId, ca_planning_order.order_number AS orderNumber, ca_planning_order.fee, ca_planning_order.status, ca_planning_order.advertiser_id AS advertiserId, ca_planning_order.assistant_id AS assistantId
+    ca_planning_order.id, ca_planning_order.org_id AS orgId, ca_planning_order.org_tag AS orgTag, ca_planning_order.plan_id AS planId, ca_planning_order.order_number AS orderNumber, ca_planning_order.fee, ca_planning_order.status, ca_planning_order.advertiser_id AS advertiserId, ca_planning_order.assistant_id AS assistantId,ca_planning_order.release_start_time AS releaseStartTime,ca_planning_order.release_end_time AS releaseEndTime,ca_planning_order.create_time AS createTime,
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -12,26 +12,26 @@
 
     <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
         SELECT ca_planning_order.*,
-     /*  ca_adverting_plan.plan_number,
-       ca_adverting_plan.name,
-       ca_adverting_plan.budget,
-       ca_adverting_plan.type,
-       ca_adverting_plan.duration,
-       ca_adverting_plan.district,
-       ca_advertiser.contact_name,
-       ca_advertiser.contact_phone,
-       ca_advertiser.company_name,
-       ca_advertiser.address,
-       t_sys_user.name AS assistant_name*/
+       /*ca_adverting_plan.plan_number AS planNumber,
+       ca_adverting_plan.name AS name,
+       ca_adverting_plan.budget AS budget,
+       ca_adverting_plan.type AS type,
+       ca_adverting_plan.duration AS duration,
+       ca_adverting_plan.district AS district,
+       ca_advertiser.contact_name AS contactName,
+       ca_advertiser.contact_phone AS contactPhone,
+       ca_advertiser.company_name AS companyName,
+       ca_advertiser.address AS address,*/
+       t_sys_user.name AS assistantName
        FROM ca_planning_order
      /*  LEFT JOIN
        ca_adverting_plan
        ON ca_adverting_plan.id = ca_planning_order.plan_id
        LEFT JOIN ca_advertiser
-       ON ca_advertiser.id = ca_adverting_plan.advertiser_id
+       ON ca_advertiser.id = ca_adverting_plan.advertiser_id*/
        LEFT JOIN
        t_sys_user
-       ON t_sys_user.id = ca_planning_order.advertiser_id*/
+       ON t_sys_user.id = ca_planning_order.advertiser_id
 
        WHERE ca_planning_order.id=#{id}
        GROUP BY ca_planning_order.id
@@ -41,18 +41,16 @@
     <select id="findOrderPage" resultType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord" parameterType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord">
         SELECT
         <include refid="Base_Column_List"/>
-
-    /*    ca_adverting_plan.name,
-        ca_adverting_plan.plan_number,
-        ca_adverting_plan.duration,
-        t_sys_user.name AS assistant_name
+        ca_adverting_plan.name AS name,
+        ca_adverting_plan.plan_number AS planNumber,
+        ca_adverting_plan.duration AS duration,
+        t_sys_user.name AS assistantName
         FROM ca_planning_order
         LEFT JOIN
         ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
         LEFT JOIN
-        t_sys_user ON t_sys_user.id = ca_planning_order.assistant_id*/
+        t_sys_user ON t_sys_user.id = ca_planning_order.assistant_id
 
-        FROM ca_planning_order
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
@@ -116,6 +114,6 @@
         OR ca_planning_order.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
-        ORDER BY create_time DESC
+        ORDER BY createTime DESC
     </select>
 </mapper>

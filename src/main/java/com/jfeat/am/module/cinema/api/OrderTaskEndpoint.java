@@ -1,7 +1,9 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.domain.dao.QueryCinemaDao;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
+import com.jfeat.am.module.cinema.services.gen.crud.model.CinemaModel;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -66,6 +68,9 @@ public class OrderTaskEndpoint {
     @Resource
     QueryOrderTaskDao queryOrderTaskDao;
 
+    @Resource
+    QueryCinemaDao queryCinemaDao;
+
     @BusinessLog(name = "OrderTask", value = "create OrderTask")
     @Permission(OrderTaskPermission.ORDERTASK_NEW)
     @PostMapping
@@ -89,8 +94,11 @@ public class OrderTaskEndpoint {
     @ApiOperation(value = "查看 OrderTask", response = OrderTaskModel.class)
     public Tip getOrderTask(@PathVariable Long id) {
         CRUDObject<OrderTaskModel> entity = orderTaskService.retrieveMaster(id, null, null, null);
+        OrderTaskModel orderTaskModel = entity.toJavaObject(OrderTaskModel.class);
+        CinemaModel queryCinemaModel = queryCinemaDao.queryMasterModel(orderTaskModel.getCinemaId());
+        orderTaskModel.setCinemaName(queryCinemaModel.getName());
         if (entity != null) {
-            return SuccessTip.create(entity.toJSONObject());
+            return SuccessTip.create(/*entity.toJSONObject()*/orderTaskModel);
         } else {
             return SuccessTip.create();
         }

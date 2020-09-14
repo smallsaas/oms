@@ -1,9 +1,13 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertiserDao;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -64,6 +68,12 @@ public class PlanningOrderEndpoint {
     @Resource
     QueryPlanningOrderDao queryPlanningOrderDao;
 
+    @Resource
+    QueryAdvertingPlanDao queryAdvertingPlanDao;
+
+    @Resource
+    QueryAdvertiserDao queryAdvertiserDao;
+
 
     @BusinessLog(name = "Order", value = "查看 OrderModel")
     @Permission(OrderPermission.ORDER_VIEW)
@@ -71,8 +81,13 @@ public class PlanningOrderEndpoint {
     @ApiOperation(value = "查看 Order", response = PlanningOrderModel.class)
     public Tip getOrder(@PathVariable Long id) {
         CRUDObject<PlanningOrderModel> entity = orderService.retrieveMaster(id, null, null, null);
+        PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
+        AdvertingPlan advertingPlan = queryAdvertingPlanDao.queryMasterModel(planningOrderModel.getPlanId());
+        Advertiser advertiser = queryAdvertiserDao.queryMasterModel(planningOrderModel.getAdvertiserId());
+        planningOrderModel.setAdvertingPlan(advertingPlan);
+        planningOrderModel.setAdvertiser(advertiser);
         if (entity != null) {
-            return SuccessTip.create(entity.toJSONObject());
+            return SuccessTip.create(/*entity.toJSONObject()*/planningOrderModel);
         } else {
             return SuccessTip.create();
         }
