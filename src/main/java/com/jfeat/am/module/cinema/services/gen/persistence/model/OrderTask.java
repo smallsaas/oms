@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
@@ -18,6 +20,8 @@ import java.util.Date;
  * @author Code generator
  * @since 2020-09-10
  */
+@Data
+@EqualsAndHashCode(callSuper = false)
 @TableName("ca_order_task")
 public class OrderTask extends Model<OrderTask> {
 
