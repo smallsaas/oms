@@ -13,7 +13,7 @@ import lombok.Getter;
 public enum OrderTaskStatusEnum {
 
     TO_BE_CONFIRM("TO_BE_CONFIRM", "待确定"),
-    CONFIRMED("CONFIRMED", "已确定-执行中"),
+    CONFIRMED("CONFIRMED", "已确定-发送给影院方"),
     TO_BE_SETTLED("TO_BE_SETTLED", "已结案-待结算"),
     FINISHED("FINISHED", "已结算"),
     ABOLISHED("ABOLISHED", "已作废");

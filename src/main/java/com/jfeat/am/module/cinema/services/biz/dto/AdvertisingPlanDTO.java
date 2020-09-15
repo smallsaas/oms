@@ -1,10 +1,12 @@
 package com.jfeat.am.module.cinema.services.biz.dto;
 
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
 import javax.validation.constraints.NotNull;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -19,34 +21,49 @@ public class AdvertisingPlanDTO {
     /**
      * 广告名称
      */
-    @NotNull
+    @NotNull(message = "广告名称不能为空")
+    @ApiModelProperty(value = "广告名称")
     String name;
 
     /**
-     * 广告预算
+     * 广告类型(贴片， 按场次)
      */
-    @NotNull
-    Double budget;
+    @NotNull(message = "广告那些不能为空")
+    @ApiModelProperty(value = "广告类型(贴片， 按场次)")
+    String type;
 
-    /**
-     * 广告类型
-     */
-    //@NotNull
-    // String type;
+    @ApiModelProperty(value = "广告投放开始时间")
+    Date releaseStartTime;
+
+    @ApiModelProperty(value = "广告投放结束时间")
+    Date releaseEndTime;
+
 
     /**
      * 广告时长
      */
-    @NotNull
+    @ApiModelProperty(value = "广告时长")
     Integer duration;
 
     /**
      * 广告素材列表
      */
+    @ApiModelProperty(value = "广告素材列表")
     List<Long> materialIds;
 
     /**
-     * 影片排期列表
+     * 选择区域
      */
-    List<Long> scheduleIds;
+    @ApiModelProperty(value = "选择区域")
+    String district;
+
+    /**
+     * 影院列表
+     */
+    @ApiModelProperty(value = "影院列表")
+    List<Long> cinemaIds;
+
+    @ApiModelProperty(value = "影片id")
+    Long filmId;
+
 }
