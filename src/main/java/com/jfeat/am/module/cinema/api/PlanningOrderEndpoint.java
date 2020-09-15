@@ -165,7 +165,7 @@ public class PlanningOrderEndpoint {
                            @RequestParam(name = "orderNumber", required = false) String orderNumber,
                            @RequestParam(name = "fee", required = false) BigDecimal fee,
                            @DateTimeFormat(pattern="yyyy-MM-dd")
-                           @RequestParam(name = "applyTime", required = false) Date applyTime[],
+                           @RequestParam(name = "applyTime", required = false) Date createTime[],
                            @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
                                @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,
                            @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
@@ -173,8 +173,8 @@ public class PlanningOrderEndpoint {
                            @RequestParam(name = "status", required = false) String status,
                            @RequestParam(name = "advertiserId", required = false) Long advertiserId,
                            @RequestParam(name = "assistantId", required = false) Long assistantId,
-                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
-                               @RequestParam(name = "createdTime", required = false) Date createdTime,
+                           /*@DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+                               @RequestParam(name = "createdTime", required = false) Date createdTime,*/
                            @RequestParam(name = "orderBy", required = false) String orderBy,
                            @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
@@ -206,9 +206,9 @@ public class PlanningOrderEndpoint {
         record.setStatus(status);
         record.setAdvertiserId(advertiserId);
         record.setAssistantId(assistantId);
-        record.setCreatedTime(createdTime);
-        if(applyTime!=null && applyTime.length==2){
-            page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, applyTime[0], applyTime[1]));
+//        record.setCreatedTime(createdTime);
+        if(createTime!=null && createTime.length==2){
+            page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, createTime[0], createTime[1]));
         }else {
             page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, null, null));
         }
