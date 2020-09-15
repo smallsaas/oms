@@ -129,6 +129,10 @@ public class AdvertingMaterialEndpoint {
                                       @RequestParam(name = "orgId", required = false) Long orgId,
                                       @RequestParam(name = "orgTag", required = false) String orgTag,
                                       @RequestParam(name = "name", required = false) String name,
+                                      @RequestParam(name = "advertiserResourceUrl", required = false) String advertiserResourceUrl,
+                                      @RequestParam(name = "advertiserResourcePassword", required = false) String advertiserResourcePassword,
+                                      @RequestParam(name = "assistantResourceUrl", required = false) String assistantResourceUrl,
+                                      @RequestParam(name = "assistantResourcePassword", required = false) String assistantResourcePassword,
                                       @RequestParam(name = "fileUrl", required = false) String fileUrl,
                                       @RequestParam(name = "delFlag", required = false) String delFlag,
                                       @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -159,6 +163,10 @@ public class AdvertingMaterialEndpoint {
         }
         record.setOrgTag(orgTag);
         record.setName(name);
+        record.setAdvertiserResourceUrl(advertiserResourceUrl);
+        record.setAssistantResourcePassword(advertiserResourcePassword);
+        record.setAssistantResourceUrl(assistantResourceUrl);
+        record.setAdvertiserResourcePassword(assistantResourcePassword);
         record.setFileUrl(fileUrl);
         record.setDelFlag(delFlag);
         record.setCreateTime(createTime);
