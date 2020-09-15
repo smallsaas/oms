@@ -151,13 +151,20 @@ CREATE TABLE `ca_plan_film` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `ca_plan_material`;
-CREATE TABLE `ca_plan_material` (
-  `id` bigint(20) NOT NULL ,
-  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
-  `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
+DROP TABLE IF EXISTS `ca_adverting_material`;
+CREATE TABLE `ca_adverting_material` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
+  `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
+  `name` varchar(255) DEFAULT NULL COMMENT '素材名称',
+  `advertiser_resource_url` varchar(255) DEFAULT NULL COMMENT '广告主云盘地址',
+  `advertiser_resource_password` varchar(255) DEFAULT NULL COMMENT '广告主云盘密码',
+  `assistant_resource_url` varchar(255) DEFAULT NULL COMMENT '商务人员主云盘地址',
+  `assistant_resource_password` varchar(255) DEFAULT NULL COMMENT '商务人员云盘密码',
+  `file_url` varchar(255) DEFAULT NULL COMMENT '素材url',
+  `del_flag` char(1) DEFAULT NULL COMMENT '删除状态（0-未删除，1-已删除）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
