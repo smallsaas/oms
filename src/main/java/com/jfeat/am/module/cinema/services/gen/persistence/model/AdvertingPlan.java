@@ -80,13 +80,13 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 投放开始日期
      */
-      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd ")
       private Date releaseStartTime;
 
     /**
      * 投放结束日期
      */
-      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd ")
       private Date releaseEndTime;
 
     /**
