@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -97,7 +98,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
         orderService.createMaster(order);
 
-        // 更新计划状态为已下单
+        // 更新广告计划状态为已下单
         advertingPlan.setStatus(PlanStatusEnum.ORDER_PLACED.getValue());
         updateMaster(advertingPlan);
 
@@ -120,16 +121,18 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     }
 
     @Override
-    public Boolean advertisingPlanAuditPass(Long id) {
+    public Boolean advertisingPlanApprove(Long id) {
+        LocalDateTime now = LocalDateTime.now();
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
                 .set(AdvertingPlan::getStatus, PlanStatusEnum.AUDIT_PASS.getValue())
+                .set(AdvertingPlan::getApplyTime, now)
                 .eq(AdvertingPlan::getId, id);
         // TODO 记录日志
         return getMasterMapper().update(null, luw) > 0;
     }
 
     @Override
-    public Boolean advertisingPlanAuditReject(Long id, String reason) {
+    public Boolean advertisingPlanReject(Long id, String reason) {
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
                 .set(AdvertingPlan::getStatus, PlanStatusEnum.ABOLISHED.getValue())
                 .set(AdvertingPlan::getReason, reason)
