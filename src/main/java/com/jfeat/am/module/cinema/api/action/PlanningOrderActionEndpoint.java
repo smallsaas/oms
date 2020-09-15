@@ -5,6 +5,7 @@ import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModel
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -24,9 +25,10 @@ public class PlanningOrderActionEndpoint {
     @Resource
     PlanningOrderOverModelService orderService;
 
-    @PostMapping("/{id}/action/abolish")
-    public Tip abolishOrder(@PathVariable Long id) {
-        return SuccessTip.create();
+    @ApiOperation(value = "取消订单")
+    @PostMapping("/{id}/action/cancel")
+    public Tip cancelPlanningOrder(@PathVariable Long id) {
+        return SuccessTip.create(orderService.cancelPlanningOrder(id));
     }
 
     // 店小二上传总订单结案报告文件
