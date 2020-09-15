@@ -55,13 +55,13 @@ public class PlanningOrder extends Model<PlanningOrder> {
     /**
      * 排期开始日期
      */
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd")
     private Date releaseStartTime;
 
     /**
      * 排期结束日期
      */
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd")
     private Date releaseEndTime;
 
       /**
