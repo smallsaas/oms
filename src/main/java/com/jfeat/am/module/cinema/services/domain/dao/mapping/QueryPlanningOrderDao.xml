@@ -10,32 +10,106 @@
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{ownerOrgId} order by t_sys_org.node_level ASC
     </sql>
 
-    <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
-        SELECT ca_planning_order.*,
-       /*ca_adverting_plan.plan_number AS planNumber,
-       ca_adverting_plan.name AS name,
-       ca_adverting_plan.budget AS budget,
-       ca_adverting_plan.type AS type,
-       ca_adverting_plan.duration AS duration,
-       ca_adverting_plan.district AS district,
-       ca_advertiser.contact_name AS contactName,
-       ca_advertiser.contact_phone AS contactPhone,
-       ca_advertiser.company_name AS companyName,
-       ca_advertiser.address AS address,*/
-       t_sys_user.name AS assistantName
+    <resultMap id="ModelResultMap" type="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
+        <id column="id" property="id" />
+        <result column="org_id" property="orgId" />
+        <result column="org_tag" property="orgTag" />
+        <result column="plan_id" property="planId" />
+        <result column="order_number" property="orderNumber" />
+        <result column="fee" property="fee" />
+        <result column="release_start_time" property="releaseStartTime" />
+        <result column="release_end_time" property="releaseEndTime" />
+        <result column="status" property="status" />
+        <result column="advertiser_id" property="advertiserId" />
+        <result column="assistant_id" property="assistantId" />
+        <result column="create_time" property="createTime" />
+        <association property="advertingPlan" javaType="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan" column="plan_id">
+            <id column="id" property="id" />
+            <result column="org_id" property="orgId" />
+            <result column="org_tag" property="orgTag" />
+            <result column="advertiser_id" property="advertiserId" />
+            <result column="film_id" property="filmId"/>
+            <result column="assistant_id" property="assistantId" />
+            <result column="plan_number" property="planNumber" />
+            <result column="name" property="name" />
+            <result column="budget" property="budget" />
+            <result column="release_start_time" property="releaseStartTime" />
+            <result column="release_end_time" property="releaseEndTime" />
+            <result column="type" property="type" />
+            <result column="time_slot" property="timeSlot" />
+            <result column="duration" property="duration" />
+            <result column="district" property="district" />
+            <result column="create_time" property="createTime" />
+            <result column="update_time" property="updateTime" />
+            <result column="apply_time" property="applyTime" />
+            <result column="note" property="note" />
+            <result column="status" property="status" />
+            <result column="reason" property="reason" />
+            <result column="assistant_name" property="assistantName" />
+        </association>
+        <association property="advertiser" javaType="com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser" column="advertiser_id">
+            <id column="id" property="id" />
+            <result column="company_name" property="companyName" />
+            <result column="contact_name" property="contactName" />
+            <result column="contact_phone" property="contactPhone" />
+            <result column="contact_id" property="contactId" />
+            <result column="balance" property="balance" />
+            <result column="come_from" property="comeFrom" />
+            <result column="status" property="status" />
+            <result column="address" property="address" />
+            <result column="assistant_id" property="assistantId" />
+            <result column="org_id" property="orgId" />
+            <result column="login_time" property="loginTime" />
+            <result column="create_time" property="createTime" />
+            <result column="update_time" property="updateTime" />
+            <result column="note" property="note" />
+        </association>
+        <collection property="materials" ofType="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial" column="plan_id">
+            <id column="id" property="id" />
+            <result column="org_id" property="orgId" />
+            <result column="org_tag" property="orgTag" />
+            <result column="name" property="name" />
+            <result column="file_url" property="fileUrl" />
+            <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
+            <result column="advertiser_resource_password" property="advertiserResourcePassword"/> <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
+            <result column="assistant_resource_url" property="assistantResourceUrl"/>
+            <result column="assistant_resource_password" property="assistantResourcePassword"/>
+            <result column="del_flag" property="delFlag" />
+            <result column="create_time" property="createTime" />
+            <result column="update_time" property="updateTime" />
+            <result column="note" property="note" />
+        </collection>
+    </resultMap>
+
+    <select id="queryMasterModel" resultMap="ModelResultMap">
+       SELECT ca_planning_order.*,
+       ca_adverting_plan.*,
+       ca_advertiser.*,
+       ca_adverting_material.*,
+       t_sys_user.name AS assistant_name
        FROM ca_planning_order
-     /*  LEFT JOIN
-       ca_adverting_plan
-       ON ca_adverting_plan.id = ca_planning_order.plan_id
-       LEFT JOIN ca_advertiser
-       ON ca_advertiser.id = ca_adverting_plan.advertiser_id*/
        LEFT JOIN
-       t_sys_user
-       ON t_sys_user.id = ca_planning_order.advertiser_id
+       ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+       LEFT JOIN
+       ca_plan_material ON ca_plan_material.plan_id = ca_adverting_plan.id
+       LEFT JOIN
+       ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id
+       LEFT JOIN
+       ca_advertiser ON ca_advertiser.id = ca_adverting_plan.advertiser_id
+       LEFT JOIN
+       t_sys_user ON t_sys_user.id = ca_planning_order.advertiser_id
+
+       WHERE ca_planning_order.id=#{id}
+       /*GROUP BY ca_planning_order.id*/
+    </select>
+
+   <!-- <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
+        SELECT ca_planning_order.*,
+        FROM ca_planning_order
 
        WHERE ca_planning_order.id=#{id}
        GROUP BY ca_planning_order.id
-    </select>
+    </select>-->
 
 
     <select id="findOrderPage" resultType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord" parameterType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord">
