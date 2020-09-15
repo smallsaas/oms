@@ -26,11 +26,11 @@ public class AdvertisingPlanDTO {
     String name;
 
     /**
-     * 广告类型(贴片， 按场次)
+     * 投放类型(贴片， 按场次)
      */
     @NotNull(message = "广告那些不能为空")
     @ApiModelProperty(value = "广告类型(贴片， 按场次)")
-    String type;
+    String releaseType;
 
     @ApiModelProperty(value = "广告投放开始时间")
     Date releaseStartTime;
