@@ -17,7 +17,8 @@ import java.util.stream.Stream;
 public enum OrderStatusEnum {
 
     EXECUTING("EXECUTING", "执行中"),
-    FINISHED("FINISHED", "执行完毕"),
+    TO_BE_VERIFY("TO_BE_VERIFY", "待结算-已结案"),
+    FINISHED("FINISHED", "已结算"),
     ABOLISHED("ABOLISHED", "已作废");
 
     private String value;
