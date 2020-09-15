@@ -31,7 +31,7 @@ CREATE TABLE `ca_adverting_material` (
   `file_url` varchar(255) DEFAULT NULL COMMENT '素材url',
   `del_flag` char(1) DEFAULT 0 COMMENT '删除状态（0-未删除，1-已删除）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -62,7 +62,7 @@ CREATE TABLE `ca_adverting_plan` (
   `duration` smallint(6) DEFAULT NULL COMMENT '广告时长',
   `district` varchar(255) DEFAULT NULL COMMENT '已选区域',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `apply_time` datetime DEFAULT NULL COMMENT '申请时间',
   `note` text COMMENT '说明 备注',
   `status` varchar(50) DEFAULT NULL COMMENT '广告计划状态（待审核、已审核、已下单、已拒绝）',
@@ -73,7 +73,6 @@ CREATE TABLE `ca_adverting_plan` (
 -- ----------------------------
 -- Records of ca_adverting_plan
 -- ----------------------------
-INSERT INTO `ca_adverting_plan` VALUES ('1', null, null, null, '1', '1', '1', '1', '1.00', '2020-09-14 11:39:50', null, '2020-09-14 11:39:53', '1', '1', '1', '2020-09-14 11:40:06', '2020-09-14 11:40:09', '2020-09-14 11:40:15', '1', '1', '1');
 
 -- ----------------------------
 -- Table structure for ca_advertiser
@@ -93,7 +92,7 @@ CREATE TABLE `ca_advertiser` (
   `org_id` bigint(20) NOT NULL,
   `login_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '最近登录时间',
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP,
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='广告主表';
@@ -123,7 +122,7 @@ CREATE TABLE `ca_cinema` (
   `org_id` bigint(20) NOT NULL,
   `note` text COMMENT '备注 说明',
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP,
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='影院表';
 
@@ -140,7 +139,7 @@ CREATE TABLE `ca_cinema_line` (
   `name` varchar(50) NOT NULL COMMENT '影线名称',
   `org_id` bigint(20) NOT NULL,
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP,
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='影线表';
@@ -163,7 +162,7 @@ CREATE TABLE `ca_film` (
   `producer` varchar(255) NOT NULL COMMENT '影片出品方',
   `film_code` varchar(50) NOT NULL COMMENT '影片编号',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -187,7 +186,7 @@ CREATE TABLE `ca_film_schedule` (
   `film_end_time` datetime DEFAULT NULL COMMENT '播放结束时间',
   `status` varchar(50) NOT NULL COMMENT '上映状态（未上映，上映中，已上映）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -229,7 +228,7 @@ CREATE TABLE `ca_order_task_history` (
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '执行人id',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `film_name` varchar(100) DEFAULT NULL COMMENT '影片名',
   `film_id` bigint(20) NOT NULL COMMENT '影片id',
   `from_film_start_date` datetime DEFAULT NULL COMMENT '排期播放开始日期',
@@ -312,7 +311,7 @@ CREATE TABLE `ca_plan_material` (
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '创建时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
