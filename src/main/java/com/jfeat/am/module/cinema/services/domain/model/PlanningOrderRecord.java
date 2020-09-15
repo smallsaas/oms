@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 
 import java.util.Date;
@@ -18,6 +19,11 @@ public class PlanningOrderRecord extends PlanningOrder {
      * 广告计划编号
      */
     private String planNumber;
+
+    /**
+     * 广告计划申请时间
+     */
+    private Date applyTime;
 
     /**
      * 广告时长
@@ -59,5 +65,13 @@ public class PlanningOrderRecord extends PlanningOrder {
 
     public void setAssistantName(String assistantName) {
         this.assistantName = assistantName;
+    }
+
+    public Date getApplyTime() {
+        return applyTime;
+    }
+
+    public void setApplyTime(Date applyTime) {
+        this.applyTime = applyTime;
     }
 }
