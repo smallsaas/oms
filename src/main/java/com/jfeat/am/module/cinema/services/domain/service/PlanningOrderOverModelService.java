@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderService;
 
 /**
@@ -13,4 +14,12 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderService 
      * @return
      */
     Boolean cancelPlanningOrder(Long id);
+
+    /**
+     * 助理上传总订单结案文件
+     * @param id                - 订单id
+     * @param reportFileUpDTO   - dto
+     * @return
+     */
+    Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO);
 }

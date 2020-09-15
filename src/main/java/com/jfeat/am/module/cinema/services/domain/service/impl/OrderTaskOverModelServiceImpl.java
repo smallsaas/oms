@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
@@ -27,6 +28,13 @@ import java.util.Optional;
 @Service("orderTaskService")
 public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl implements OrderTaskOverModelService {
 
+
+    @Override
+    public List<OrderTask> listOrderTaskByOrderId(Long orderId) {
+        LambdaQueryWrapper<OrderTask> lqw = Wrappers.<OrderTask>lambdaQuery()
+                .eq(OrderTask::getPlanningOrderId, orderId);
+        return getMasterMapper().selectList(lqw);
+    }
 
     @Override
     public Boolean confirmOrderTask(Long id) {

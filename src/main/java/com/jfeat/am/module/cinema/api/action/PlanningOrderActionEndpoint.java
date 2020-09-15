@@ -31,10 +31,16 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.cancelPlanningOrder(id));
     }
 
-    // 店小二上传总订单结案报告文件
+    @ApiOperation(value = "查看订单最终结案信息")
+    @GetMapping("{id}/finalReportInfo")
+    public Tip getReportFileInfo(@PathVariable Long id) {
+        return SuccessTip.create();
+    }
+
+    @ApiOperation(value = "助理上传总订单结案报告文件")
     @PostMapping("/{id}/action/uploadFinalReport")
     public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
-        return SuccessTip.create();
+        return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
     }
 
 }
