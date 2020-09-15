@@ -102,6 +102,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 申请时间
      */
+    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date applyTime;
 
     /**
