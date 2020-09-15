@@ -124,7 +124,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     public Boolean advertisingPlanApprove(Long id) {
         LocalDateTime now = LocalDateTime.now();
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
-                .set(AdvertingPlan::getStatus, PlanStatusEnum.AUDIT_PASS.getValue())
+                .set(AdvertingPlan::getStatus, PlanStatusEnum.REVIEW_APPROVED.getValue())
                 .set(AdvertingPlan::getApplyTime, now)
                 .eq(AdvertingPlan::getId, id);
         // TODO 记录日志

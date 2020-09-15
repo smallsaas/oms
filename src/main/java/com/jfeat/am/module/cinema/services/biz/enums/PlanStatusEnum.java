@@ -11,8 +11,8 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public enum PlanStatusEnum {
-    TO_BE_AUDIT("TO_BE_AUDIT", "待审核"),
-    AUDIT_PASS("AUDIT_PASS", "审核通过"),
+    TO_BE_REVIEWED("TO_BE_REVIEWED", "待审核"),
+    REVIEW_APPROVED("REVIEW_APPROVED", "审核通过"),
     ORDER_PLACED("ORDER_PLACED", "已下单"),
     ABOLISHED("ABOLISHED", "已作废");
 
