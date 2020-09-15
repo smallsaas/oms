@@ -22,4 +22,11 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderService 
      * @return
      */
     Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO);
+
+    /**
+     * 广告主结算订单
+     * @param id - 订单id
+     * @return
+     */
+    Boolean advertiserFinishOrder(Long id);
 }

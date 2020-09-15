@@ -37,6 +37,14 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
+    public Integer finishOrderTaskByOrderId(Long orderId) {
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.FINISHED.getValue())
+                .eq(OrderTask::getPlanningOrderId, orderId);
+        return orderTaskMapper.update(null, luw);
+    }
+
+    @Override
     public Boolean confirmOrderTask(Long id) {
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.CONFIRMED.getValue())

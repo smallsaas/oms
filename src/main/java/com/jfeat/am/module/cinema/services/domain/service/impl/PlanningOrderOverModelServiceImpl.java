@@ -13,6 +13,7 @@ import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,6 +30,7 @@ import java.util.Optional;
  * @since 2017-10-16
  */
 
+@Slf4j
 @Service("planningOrderService")
 public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceImpl implements PlanningOrderOverModelService {
 
@@ -53,19 +55,27 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
         PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
-        // 更新订单状态为已结算
-        planningOrder.setStatus(OrderStatusEnum.FINISHED.getValue());
+        // 更新订单状态为已结案
+        planningOrder.setStatus(OrderStatusEnum.TO_BE_VERIFY.getValue());
         planningOrder.setReportFileName(reportFileUpDTO.getFileName());
         planningOrder.setReportFileUrl(reportFileUpDTO.getFileUrl());
-
-        // 更新订单下所有子订单状态为已结算
-        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                .set(OrderTask::getStatus, OrderTaskStatusEnum.FINISHED.getValue())
-                .eq(OrderTask::getPlanningOrderId, id);
-        orderTaskMapper.update(null, luw);
-
         // TODO 记录日志
         return updateMaster(planningOrder) > 0;
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean advertiserFinishOrder(Long id) {
+        // 主订单更新状态为已计算
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.FINISHED.getValue())
+                .eq(PlanningOrder::getId, id);
+        getMasterMapper().update(null, luw);
+
+        // 更新订单下所有子订单状态为已结算
+        Integer affect = orderTaskService.finishOrderTaskByOrderId(id);
+        log.info("update order task count : {}", affect);
+        // TODO 记录日志
+        return affect > 0;
+    }
 }
