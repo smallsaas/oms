@@ -5,6 +5,7 @@ import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModel
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,21 +25,25 @@ public class AdvertisingPlanActionEndpoint {
     @Resource
     AdvertingPlanOverModelService advertingPlanService;
 
-    @PostMapping("/{id}/action/auditPass")
+    @ApiOperation(value = "广告计划审核通过")
+    @PostMapping("/{id}/action/approve")
     public Tip advertisingPlanAuditPass(@PathVariable Long id) {
-        return SuccessTip.create(advertingPlanService.advertisingPlanAuditPass(id));
+        return SuccessTip.create(advertingPlanService.advertisingPlanApprove(id));
     }
 
-    @PostMapping("/{id}/action/auditReject")
+    @ApiOperation(value = "广告计划审核拒绝")
+    @PostMapping("/{id}/action/reject")
     public Tip advertisingPlanAuditReject(@PathVariable Long id, @RequestBody String reason) {
-        return SuccessTip.create(advertingPlanService.advertisingPlanAuditReject(id, reason));
+        return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, reason));
     }
 
+    @ApiOperation(value = "广告主创建广告计划")
     @PostMapping("/action/create")
     public Tip createAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
         return SuccessTip.create(advertingPlanService.createAdvertisingPlan(advertisingPlanDTO));
     }
 
+    @ApiOperation(value = "广告计划下创建订单")
     @PostMapping("/{id}/action/createOrder")
     public Tip advertisingPlanCreateOrder(@PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.createOrderByPlanId(id));

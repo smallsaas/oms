@@ -27,7 +27,7 @@ public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanService 
      * @param id
      * @return
      */
-    Boolean advertisingPlanAuditPass(Long id);
+    Boolean advertisingPlanApprove(Long id);
 
     /**
      * 广告计划审核拒绝
@@ -35,7 +35,7 @@ public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanService 
      * @param reason    - 拒绝原因
      * @return
      */
-    Boolean advertisingPlanAuditReject(Long id, String reason);
+    Boolean advertisingPlanReject(Long id, String reason);
 
 
 }
