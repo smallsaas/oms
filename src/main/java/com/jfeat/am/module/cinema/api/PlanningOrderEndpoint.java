@@ -207,7 +207,11 @@ public class PlanningOrderEndpoint {
         record.setAdvertiserId(advertiserId);
         record.setAssistantId(assistantId);
         record.setCreatedTime(createdTime);
-        page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, applyTime[0], applyTime[1]));
+        if(applyTime!=null && applyTime.length==2){
+            page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, applyTime[0], applyTime[1]));
+        }else {
+            page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, null, null));
+        }
 
         return SuccessTip.create(page);
     }
