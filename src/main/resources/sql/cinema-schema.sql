@@ -10,7 +10,7 @@ CREATE TABLE `ca_film` (
   `cover` varchar(255) NOT NULL COMMENT '影片封面',
   `producer` varchar(255) NOT NULL COMMENT '影片出品方',
   `film_code` varchar(50) NOT NULL COMMENT '影片编号',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP  COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP  COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -27,7 +27,7 @@ CREATE TABLE `ca_film_schedule` (
   `film_start_time` datetime DEFAULT NULL COMMENT '播放开始时间',
   `film_end_time` datetime DEFAULT NULL COMMENT '播放结束时间',
   `status` varchar(50) NOT NULL COMMENT '上映状态（未上映，上映中，已上映）',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -59,7 +59,7 @@ CREATE TABLE `ca_planning_order` (
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（执行中、已作废、执行完毕）',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -72,7 +72,7 @@ CREATE TABLE `ca_order_task` (
   `task_number` varchar(255) DEFAULT NULL COMMENT '子订单编号',
   `cinema_id` bigint(20) DEFAULT NULL COMMENT '影院id',
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（待投放、投放中、投放结束、已结案、已结算 ）',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -81,7 +81,7 @@ CREATE TABLE `ca_order_task_history` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '执行人id',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `film_name` varchar(100) DEFAULT NULL COMMENT '影片名',
   `film_id` bigint(20) NOT NULL COMMENT '影片id',
@@ -126,7 +126,7 @@ CREATE TABLE `ca_adverting_plan` (
   `type` varchar(50) DEFAULT NULL COMMENT '广告类型',
   `duration` smallint(6) DEFAULT NULL COMMENT '广告时长',
   `district` varchar(255) DEFAULT NULL COMMENT '已选区域',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `apply_time` datetime DEFAULT NULL COMMENT '申请时间',
   `note` text COMMENT '说明 备注',
@@ -151,13 +151,20 @@ CREATE TABLE `ca_plan_film` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `ca_plan_material`;
-CREATE TABLE `ca_plan_material` (
-  `id` bigint(20) NOT NULL ,
-  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
-  `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
+DROP TABLE IF EXISTS `ca_adverting_material`;
+CREATE TABLE `ca_adverting_material` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
+  `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
+  `name` varchar(255) DEFAULT NULL COMMENT '素材名称',
+  `advertiser_resource_url` varchar(255) DEFAULT NULL COMMENT '广告主云盘地址',
+  `advertiser_resource_password` varchar(255) DEFAULT NULL COMMENT '广告主云盘密码',
+  `assistant_resource_url` varchar(255) DEFAULT NULL COMMENT '商务人员主云盘地址',
+  `assistant_resource_password` varchar(255) DEFAULT NULL COMMENT '商务人员云盘密码',
+  `file_url` varchar(255) DEFAULT NULL COMMENT '素材url',
+  `del_flag` char(1) DEFAULT NULL COMMENT '删除状态（0-未删除，1-已删除）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;

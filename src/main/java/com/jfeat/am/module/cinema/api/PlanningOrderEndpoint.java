@@ -82,11 +82,16 @@ public class PlanningOrderEndpoint {
     public Tip getOrder(@PathVariable Long id) {
         CRUDObject<PlanningOrderModel> entity = orderService.retrieveMaster(id, null, null, null);
         PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
-        AdvertingPlan advertingPlan = queryAdvertingPlanDao.queryMasterModel(planningOrderModel.getPlanId());
+       /* AdvertingPlan advertingPlan = queryAdvertingPlanDao.queryMasterModel(planningOrderModel.getPlanId());
         Advertiser advertiser = queryAdvertiserDao.queryMasterModel(planningOrderModel.getAdvertiserId());
         PlanningOrderModel queryPlanningOrderModel = queryPlanningOrderDao.queryMasterModel(planningOrderModel.getId());
         planningOrderModel.setAdvertingPlan(advertingPlan);
         planningOrderModel.setAdvertiser(advertiser);
+        planningOrderModel.setAssistantName(queryPlanningOrderModel.getAssistantName());*/
+        PlanningOrderModel queryPlanningOrderModel = queryPlanningOrderDao.queryMasterModel(planningOrderModel.getId());
+        planningOrderModel.setAdvertingPlan(queryPlanningOrderModel.getAdvertingPlan());
+        planningOrderModel.setAdvertiser(queryPlanningOrderModel.getAdvertiser());
+        planningOrderModel.setMaterials(queryPlanningOrderModel.getMaterials());
         planningOrderModel.setAssistantName(queryPlanningOrderModel.getAssistantName());
         if (entity != null) {
             return SuccessTip.create(/*entity.toJSONObject()*/planningOrderModel);
