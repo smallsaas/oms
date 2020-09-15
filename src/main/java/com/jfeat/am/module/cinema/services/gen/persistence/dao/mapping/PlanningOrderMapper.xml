@@ -12,6 +12,8 @@
         <result column="fee" property="fee" />
         <result column="release_start_time" property="releaseStartTime" />
         <result column="release_end_time" property="releaseEndTime" />
+        <result column="report_file_url" property="reportFileUrl"/>
+        <result column="report_file_name" property="reportFileName"/>
         <result column="status" property="status" />
         <result column="advertiser_id" property="advertiserId" />
         <result column="assistant_id" property="assistantId" />
@@ -20,7 +22,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, plan_id, order_number, fee,release_start_time, release_end_time, status,advertiser_id, assistant_id,create_time
+        id, org_id, org_tag, plan_id, order_number, fee, report_file_url, report_file_name, release_start_time, release_end_time, status,advertiser_id, assistant_id,create_time
     </sql>
 
 </mapper>
