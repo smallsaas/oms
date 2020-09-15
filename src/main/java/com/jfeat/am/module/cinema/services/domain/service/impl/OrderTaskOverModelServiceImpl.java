@@ -7,7 +7,13 @@ import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
+import com.jfeat.crud.base.exception.BusinessCode;
+import com.jfeat.crud.base.exception.BusinessException;
 import org.springframework.stereotype.Service;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * <p>
@@ -33,7 +39,38 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
-    public Boolean completeOrderTask(Long id, ReportFileUploadDTO reportFileDTO) {
-        return null;
+    public Boolean cinemaUploadReportFile(Long id, ReportFileUploadDTO reportFileDTO) {
+        OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+        orderTask.setReportFileName(reportFileDTO.getFileName());
+        orderTask.setReportFileUrl(reportFileDTO.getFileUrl());
+        // TODO 记录日志
+        return updateMaster(orderTask) > 0;
+    }
+
+    @Override
+    public Boolean verifyCinemaReportFile(Long id) {
+        // 更新子订单状态为待结算
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_SETTLED.getValue())
+                .eq(OrderTask::getId, id);
+        // TODO 记录日志
+        return getMasterMapper().update(null, luw) > 0;
+    }
+
+    @Override
+    public Boolean cancelOrderTask(Long id) {
+        // 可取消的子订单状态
+        List<String> avaliableStatusList = Arrays.asList(
+                OrderTaskStatusEnum.TO_BE_CONFIRM.getValue(),
+                OrderTaskStatusEnum.CONFIRMED.getValue(),
+                OrderTaskStatusEnum.TO_BE_VERIFY.getValue());
+        // 更新子订单状态为已废除
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue())
+                .eq(OrderTask::getId, id)
+                .in(OrderTask::getStatus, avaliableStatusList);
+        // TODO 记录日志
+        return getMasterMapper().update(null, luw) > 0;
     }
 }
