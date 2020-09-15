@@ -116,6 +116,7 @@
         SELECT
         <include refid="Base_Column_List"/>
         ca_adverting_plan.name AS name,
+        ca_adverting_plan.apply_time AS applyTime,
         ca_adverting_plan.plan_number AS planNumber,
         ca_adverting_plan.duration AS duration,
         t_sys_user.name AS assistantName
@@ -180,10 +181,10 @@
             AND ca_planning_order.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>
         <if test="startTime != null">
-            <![CDATA[AND ca_adverting_plan.apply_time >= DATE(#{startTime})]]>
+            <![CDATA[AND ca_planning_order.create_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_adverting_plan.apply_time <= DATE(#{endTime})]]>
+            <![CDATA[AND ca_planning_order.create_time <= DATE(#{endTime})]]>
         </if>
         <!--
     <if test="search != null and search != ''">
