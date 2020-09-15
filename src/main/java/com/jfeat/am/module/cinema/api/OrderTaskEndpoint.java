@@ -95,8 +95,10 @@ public class OrderTaskEndpoint {
     public Tip getOrderTask(@PathVariable Long id) {
         CRUDObject<OrderTaskModel> entity = orderTaskService.retrieveMaster(id, null, null, null);
         OrderTaskModel orderTaskModel = entity.toJavaObject(OrderTaskModel.class);
-        CinemaModel queryCinemaModel = queryCinemaDao.queryMasterModel(orderTaskModel.getCinemaId());
-        orderTaskModel.setCinemaName(queryCinemaModel.getName());
+        if(orderTaskModel.getCinemaId()!=null) {
+            CinemaModel queryCinemaModel = queryCinemaDao.queryMasterModel(orderTaskModel.getCinemaId());
+            orderTaskModel.setCinemaName(queryCinemaModel.getName());
+        }
         if (entity != null) {
             return SuccessTip.create(/*entity.toJSONObject()*/orderTaskModel);
         } else {
