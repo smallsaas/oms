@@ -5,10 +5,10 @@ import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelServ
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import javax.validation.Valid;
 
 /**
  * Created on 2020/9/12 11:36 上午.
@@ -30,15 +30,21 @@ public class OrderTaskActionEndpoint {
         return SuccessTip.create(orderTaskService.confirmOrderTask(id));
     }
 
-    // 影院方上传子订单结案   状态转为待结算
-    @PostMapping("/{id}/action/complete")
+    @ApiOperation(value =  "影院方上传子订单结案")
+    @PostMapping("/{id}/action/uploadReport")
     public Tip completeOrderTask(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileDTO) {
-        return SuccessTip.create(orderTaskService.completeOrderTask(id, reportFileDTO));
+        return SuccessTip.create(orderTaskService.cinemaUploadReportFile(id, reportFileDTO));
     }
 
-    // 订单结算
-    @GetMapping("/{id}/action/settle")
+    @ApiOperation(value = "商务人员确认子订单结案文件")
+    @GetMapping("/{id}/action/verifyReport")
     public Tip settleOrderTask(@PathVariable Long id) {
-        return SuccessTip.create();
+        return SuccessTip.create(orderTaskService.verifyCinemaReportFile(id));
+    }
+
+    @ApiOperation(value = "取消订单")
+    @GetMapping("/{id}/action/cancel")
+    public Tip cancelOrderTask(@PathVariable Long id) {
+        return SuccessTip.create(orderTaskService.cancelOrderTask(id));
     }
 }
