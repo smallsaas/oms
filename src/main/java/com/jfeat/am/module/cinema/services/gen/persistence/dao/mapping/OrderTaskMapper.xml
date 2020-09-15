@@ -13,13 +13,15 @@
         <result column="film_id" property="filmId"/>
         <result column="film_start_date" property="filmStartDate"/>
         <result column="film_end_date" property="filmEndDate"/>
+        <result column="report_file_name" property="reportFileName"/>
+        <result column="report_file_url" property="reportFileUrl"/>
         <result column="status" property="status" />
         <result column="create_time" property="createTime" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, planning_order_id, task_number,
+        id, org_id, org_tag, planning_order_id, task_number, report_file_url, report_file_name
         cinema_id, film_start_date, film_end_date, status,create_time
     </sql>
 

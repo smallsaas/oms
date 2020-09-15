@@ -72,10 +72,21 @@ public class OrderTask extends Model<OrderTask> {
     private String status;
 
     /**
+     * 结案文件名称
+     */
+    private String reportFileName;
+
+    /**
+     * 结案文件url路径
+     */
+    private String reportFileUrl;
+
+    /**
      * 订单创建日期
      */
     @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
+
 
     public static final String ID = "id";
 
