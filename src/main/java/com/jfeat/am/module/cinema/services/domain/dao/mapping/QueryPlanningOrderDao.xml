@@ -147,7 +147,9 @@
         <if test="record.planId != null and record.planId>0 ">
             AND ca_planning_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
         </if>
-
+        <if test="record.name != null and record.name!= ''">
+            AND ca_adverting_plan.name LIKE CONCAT('%',#{record.name},'%')
+        </if>
         <if test="record.orderNumber != null and record.orderNumber!= ''">
             AND ca_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
         </if>
@@ -178,10 +180,10 @@
             AND ca_planning_order.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>
         <if test="startTime != null">
-            <![CDATA[AND ca_planning_order.start_time >= DATE(#{startTime})]]>
+            <![CDATA[AND ca_adverting_plan.apply_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_planning_order.end_time <= DATE(#{endTime}]]>
+            <![CDATA[AND ca_adverting_plan.apply_time <= DATE(#{endTime})]]>
         </if>
         <!--
     <if test="search != null and search != ''">

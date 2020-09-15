@@ -161,8 +161,11 @@ public class PlanningOrderEndpoint {
                            @RequestParam(name = "orgId", required = false) Long orgId,
                            @RequestParam(name = "orgTag", required = false) String orgTag,
                            @RequestParam(name = "planId", required = false) Long planId,
+                           @RequestParam(name = "name", required = false) String name,
                            @RequestParam(name = "orderNumber", required = false) String orderNumber,
                            @RequestParam(name = "fee", required = false) BigDecimal fee,
+                           @DateTimeFormat(pattern="yyyy-MM-dd")
+                           @RequestParam(name = "applyTime", required = false) Date applyTime[],
                            @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
                                @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,
                            @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
@@ -195,6 +198,7 @@ public class PlanningOrderEndpoint {
         }
         record.setOrgTag(orgTag);
         record.setPlanId(planId);
+        record.setName(name);
         record.setOrderNumber(orderNumber);
         record.setFee(fee);
         record.setReleaseStartTime(releaseStartTime);
@@ -203,7 +207,7 @@ public class PlanningOrderEndpoint {
         record.setAdvertiserId(advertiserId);
         record.setAssistantId(assistantId);
         record.setCreatedTime(createdTime);
-        page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, null, null));
+        page.setRecords(queryPlanningOrderDao.findOrderPage(page, record, search, orderBy, applyTime[0], applyTime[1]));
 
         return SuccessTip.create(page);
     }
