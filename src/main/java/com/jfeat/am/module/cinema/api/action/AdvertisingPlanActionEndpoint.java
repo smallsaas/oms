@@ -27,13 +27,13 @@ public class AdvertisingPlanActionEndpoint {
 
     @ApiOperation(value = "广告计划审核通过")
     @PostMapping("/{id}/action/approve")
-    public Tip advertisingPlanAuditPass(@PathVariable Long id) {
+    public Tip advertisingPlanApprove(@PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.advertisingPlanApprove(id));
     }
 
     @ApiOperation(value = "广告计划审核拒绝")
     @PostMapping("/{id}/action/reject")
-    public Tip advertisingPlanAuditReject(@PathVariable Long id, @RequestBody String reason) {
+    public Tip advertisingPlanReject(@PathVariable Long id, @RequestBody String reason) {
         return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, reason));
     }
 

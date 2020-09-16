@@ -65,7 +65,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
-    public Boolean verifyCinemaReportFile(Long id) {
+    public Boolean approveCinemaReportFile(Long id) {
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_SETTLED.getValue())

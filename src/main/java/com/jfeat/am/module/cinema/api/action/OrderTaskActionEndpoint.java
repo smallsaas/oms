@@ -39,7 +39,7 @@ public class OrderTaskActionEndpoint {
     @ApiOperation(value = "商务人员确认子订单结案文件")
     @GetMapping("/{id}/action/verifyReport")
     public Tip settleOrderTask(@PathVariable Long id) {
-        return SuccessTip.create(orderTaskService.verifyCinemaReportFile(id));
+        return SuccessTip.create(orderTaskService.approveCinemaReportFile(id));
     }
 
     @ApiOperation(value = "取消订单")
