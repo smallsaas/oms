@@ -1,4 +1,4 @@
-package com.jfeat.am.module.cinema.services.biz.req;
+package com.jfeat.am.module.cinema.services.biz.query;
 
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
