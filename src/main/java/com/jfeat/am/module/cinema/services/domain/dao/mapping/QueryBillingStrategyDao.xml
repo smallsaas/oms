@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryBillingStrategyDao">
+                                                                                                                                                                                                                                                                                                            <sql id="Base_Column_List">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_billing_strategy.id, ca_billing_strategy.city_level AS cityLevel, ca_billing_strategy.box_office AS boxOffice, ca_billing_strategy.time_slot AS timeSlot, ca_billing_strategy.price, ca_billing_strategy.retail_price AS retailPrice, ca_billing_strategy.create_time AS createTime, ca_billing_strategy.update_time AS updateTime
+    </sql>
+
+    
+    <select id="queryMasterModel" resultType="BillingStrategyModel">
+       SELECT ca_billing_strategy.*
+       FROM ca_billing_strategy
+       WHERE ca_billing_strategy.id=#{id}
+       GROUP BY ca_billing_strategy.id
+    </select>
+
+
+                                
+    <select id="findBillingStrategyPage" resultType="BillingStrategyRecord" parameterType="BillingStrategyRecord">
+            SELECT <include refid="Base_Column_List"/>
+
+        FROM ca_billing_strategy
+                WHERE 1=1
+                                                                            <if test="record.id != null and record.id>0 ">
+                                    AND ca_billing_strategy.id LIKE CONCAT('%',#{record.id},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.cityLevel != null and record.cityLevel!= ''">
+                                    AND ca_billing_strategy.city_level LIKE CONCAT('%',#{record.cityLevel},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.boxOffice != null and record.boxOffice!= ''">
+                                    AND ca_billing_strategy.box_office LIKE CONCAT('%',#{record.boxOffice},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.timeSlot != null and record.timeSlot!= ''">
+                                    AND ca_billing_strategy.time_slot LIKE CONCAT('%',#{record.timeSlot},'%')
+                            </if>
+                                                                    <if test="record.price != null and record.price>0 ">
+                                    AND ca_billing_strategy.price LIKE CONCAT('%',#{record.price},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.retailPrice != null and record.retailPrice>0 ">
+                                    AND ca_billing_strategy.retail_price LIKE CONCAT('%',#{record.retailPrice},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.createTime != null and record.createTime>0 ">
+                                    AND ca_billing_strategy.create_time LIKE CONCAT('%',#{record.createTime},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.updateTime != null and record.updateTime>0 ">
+                                    AND ca_billing_strategy.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+                            </if>
+                <if test="startTime != null">
+            <![CDATA[AND ca_billing_strategy.start_time >= DATE(#{startTime})]]>
+        </if>
+        <if test="endTime != null">
+            <![CDATA[AND ca_billing_strategy.end_time <= DATE(#{endTime}]]>
+        </if>
+            <!--
+        <if test="search != null and search != ''">
+            OR ca_billing_strategy.name LIKE CONCAT('%',#{search},'%')
+        </if>
+        -->
+                                    </select>
+</mapper>
