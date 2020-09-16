@@ -19,7 +19,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 /**
  * <p>
@@ -50,10 +52,17 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
     public Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO) {
         PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+
+        // 检查订单所有子订单是否为已结案状态
+        List<OrderTask> orderTaskList = orderTaskService.listOrderTaskByOrderId(id);
+        Predicate<OrderTask> verify = task ->
+                Objects.equals(task.getStatus(), OrderTaskStatusEnum.TO_BE_SETTLED.getValue());
+        if (!orderTaskList.stream().allMatch(verify)) {
+           throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
+        }
 
         // 更新订单状态为已结案
         planningOrder.setStatus(OrderStatusEnum.TO_BE_VERIFY.getValue());
