@@ -43,7 +43,7 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
     }
 
-    @ApiOperation(value = "广告主同意结算订单")
+    @ApiOperation(value = "结算订单")
     @GetMapping("/{id}/action/approve")
     public Tip advertiserApproveReport(@PathVariable Long id) {
         return SuccessTip.create(orderService.advertiserFinishOrder(id));

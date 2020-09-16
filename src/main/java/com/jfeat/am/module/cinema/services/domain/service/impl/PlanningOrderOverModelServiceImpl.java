@@ -57,15 +57,11 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
         // 检查订单所有子订单是否为已结案状态
-        List<OrderTask> orderTaskList = orderTaskService.listOrderTaskByOrderId(id);
-        Predicate<OrderTask> verify = task ->
-                Objects.equals(task.getStatus(), OrderTaskStatusEnum.TO_BE_SETTLED.getValue());
-        if (!orderTaskList.stream().allMatch(verify)) {
-           throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
+        if (!checkOrderTasksVerified(id)) {
+            throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
         }
-
-        // 更新订单状态为已结案
-        planningOrder.setStatus(OrderStatusEnum.TO_BE_VERIFY.getValue());
+        // 更新订单状态为待确认
+        planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
         planningOrder.setReportFileName(reportFileUpDTO.getFileName());
         planningOrder.setReportFileUrl(reportFileUpDTO.getFileUrl());
         // TODO 记录日志
@@ -75,16 +71,32 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean advertiserFinishOrder(Long id) {
-        // 主订单更新状态为已计算
+        // 主订单更新状态为已结算
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
                 .set(PlanningOrder::getStatus, OrderStatusEnum.FINISHED.getValue())
+                .eq(PlanningOrder::getStatus, OrderStatusEnum.VERIFIED.getValue())
                 .eq(PlanningOrder::getId, id);
         getMasterMapper().update(null, luw);
 
-        // 更新订单下所有子订单状态为已结算
+        // 更新订单下所有子订单状态为已完成,并 检查子订单是否为已结案状态
+        if (!checkOrderTasksVerified(id)) {
+            throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
+        }
         Integer affect = orderTaskService.finishOrderTaskByOrderId(id);
         log.info("update order task count : {}", affect);
         // TODO 记录日志
         return affect > 0;
+    }
+
+    /**
+     * 检查订单下所有子订单是否为已结案状态
+     * @param orderId
+     * @return
+     */
+    private Boolean checkOrderTasksVerified(Long orderId) {
+        List<OrderTask> orderTaskList = orderTaskService.listOrderTaskByOrderId(orderId);
+        Predicate<OrderTask> verify = task ->
+                Objects.equals(task.getStatus(), OrderTaskStatusEnum.VERIFIED.getValue());
+        return orderTaskList.stream().allMatch(verify);
     }
 }

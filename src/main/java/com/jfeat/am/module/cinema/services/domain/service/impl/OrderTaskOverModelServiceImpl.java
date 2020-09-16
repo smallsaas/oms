@@ -68,7 +68,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     public Boolean approveCinemaReportFile(Long id) {
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_SETTLED.getValue())
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
                 .eq(OrderTask::getId, id);
         // TODO 记录日志
         return getMasterMapper().update(null, luw) > 0;
@@ -79,7 +79,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
-                .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_SETTLED.getValue())
+                .eq(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
                 .eq(OrderTask::getId, id);
         // TODO 记录日志
         return getMasterMapper().update(null, luw) > 0;
