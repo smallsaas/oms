@@ -42,7 +42,7 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
     Boolean cinemaUploadReportFile(Long id, ReportFileUploadDTO reportFileDTO);
 
     /**
-     * 商务助理确认通过影院方的结案文件, 并设置子订单状态为待结算
+     * 商务助理确认通过影院方的结案文件, 并设置子订单状态为已完成
      * @param id - 子订单id
      * @return
      */

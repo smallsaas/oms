@@ -43,7 +43,7 @@ public class OrderTaskActionEndpoint {
         return SuccessTip.create(orderTaskService.approveCinemaReportFile(id));
     }
 
-    @ApiModelProperty(value = "商务人员撤结案文件，将状态改回待结案")
+    @ApiModelProperty(value = "商务人员撤回结案文件，将状态改回待结案")
     @GetMapping("/{id}/action/withdraw")
     public Tip withdrawOrderTask (Long id) {
         return SuccessTip.create(orderTaskService.withdrawReportFile(id));
