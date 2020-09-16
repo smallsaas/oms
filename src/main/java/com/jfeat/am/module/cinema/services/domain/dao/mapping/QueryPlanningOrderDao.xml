@@ -130,7 +130,6 @@
         ca_plan_cinema ON ca_plan_cinema.plan_id = ca_adverting_plan.id
         LEFT JOIN
         ca_cinema ON ca_cinema.id = ca_plan_cinema.cinema_id
-        GROUP BY ca_planning_order.id
 
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
@@ -197,6 +196,7 @@
         OR ca_planning_order.name LIKE CONCAT('%',#{search},'%')
     </if>
     -->
+         GROUP BY ca_planning_order.id
         ORDER BY createTime DESC
     </select>
 </mapper>
