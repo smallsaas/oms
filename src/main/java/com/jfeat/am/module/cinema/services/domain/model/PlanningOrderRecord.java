@@ -35,6 +35,11 @@ public class PlanningOrderRecord extends PlanningOrder {
      */
     private String assistantName;
 
+    /**
+     * 广告投放区域
+     */
+    private String cinemaCity;
+
     public String getName() {
         return name;
     }
@@ -73,5 +78,13 @@ public class PlanningOrderRecord extends PlanningOrder {
 
     public void setApplyTime(Date applyTime) {
         this.applyTime = applyTime;
+    }
+
+    public String getCinemaCity() {
+        return cinemaCity;
+    }
+
+    public void setCinemaCity(String cinemaCity) {
+        this.cinemaCity = cinemaCity;
     }
 }
