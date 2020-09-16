@@ -18,7 +18,6 @@ SET FOREIGN_KEY_CHECKS=0;
 -- ----------------------------
 -- Table structure for ca_adverting_material
 -- ----------------------------
-DROP TABLE IF EXISTS `ca_adverting_material`;
 CREATE TABLE `ca_adverting_material` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
@@ -29,24 +28,17 @@ CREATE TABLE `ca_adverting_material` (
   `assistant_resource_url` varchar(255) DEFAULT NULL COMMENT '商务人员主云盘地址',
   `assistant_resource_password` varchar(255) DEFAULT NULL COMMENT '商务人员云盘密码',
   `file_url` varchar(255) DEFAULT NULL COMMENT '素材url',
-  `del_flag` char(1) DEFAULT NULL COMMENT '删除状态（0-未删除，1-已删除）',
+  `del_flag` char(1) DEFAULT 0 COMMENT '删除状态（0-未删除，1-已删除）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
-
--- ----------------------------
--- Records of ca_adverting_material
--- ----------------------------
-INSERT INTO `ca_adverting_material` VALUES ('1', '0', null, '1', '1111', '111', '111', '111', '111', '0', '2020-09-15 10:55:38', '2020-09-15 10:55:43', null);
-INSERT INTO `ca_adverting_material` VALUES ('2', null, null, '家装床垫', 'http://123', '123', 'http://123', '123', null, '1', '2020-09-15 11:44:11', '2020-09-15 11:44:11', '家具');
-INSERT INTO `ca_adverting_material` VALUES ('3', null, null, '家装床垫', 'http://123', '123', 'http://123', '123', null, '1', '2020-09-15 11:49:41', '2020-09-15 11:49:41', '家具');
 
 -- ----------------------------
 -- Table structure for ca_adverting_plan
 -- ----------------------------
-DROP TABLE IF EXISTS `ca_adverting_plan`;
 CREATE TABLE `ca_adverting_plan` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
@@ -70,14 +62,10 @@ CREATE TABLE `ca_adverting_plan` (
   `note` text COMMENT '说明 备注',
   `status` varchar(50) DEFAULT NULL COMMENT '广告计划状态（待审核、已审核、已下单、已拒绝）',
   `reason` text COMMENT '拒绝原因',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`,`plan_number`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
 
--- ----------------------------
--- Records of ca_adverting_plan
--- ----------------------------
-INSERT INTO `ca_adverting_plan` VALUES ('1', null, null, null, '1', '1', '1', '1', '1.00', null, null, '2020-09-14 11:39:50', '2020-09-14 11:39:53', '1', '1', '1', '2020-09-14 11:40:06', '2020-09-14 11:40:09', '2020-09-14 11:40:15', '1', 'TO_BE_AUDIT', '1');
-INSERT INTO `ca_adverting_plan` VALUES ('2', null, null, null, '1', '2', '123456', '123456', '1.00', null, null, '2020-09-15 18:30:42', '2020-09-15 18:30:44', '2', '1', '1', '2020-09-15 12:00:19', '2020-09-15 12:00:19', null, '1', 'ORDER_PLACED', '1');
 
 -- ----------------------------
 -- Table structure for ca_advertiser
@@ -99,7 +87,8 @@ CREATE TABLE `ca_advertiser` (
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `note` text COMMENT '说明 备注',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='广告主表';
 
 -- ----------------------------
@@ -128,8 +117,14 @@ CREATE TABLE `ca_cinema` (
   `note` text COMMENT '备注 说明',
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='影院表';
+  `line_name` varchar(60) NOT NULL COMMENT '影线名称',
+  `pcd_id` bigint(20) DEFAULT NULL COMMENT '所在省市的pcdid',
+  `district` varchar(20) DEFAULT NULL COMMENT '市区',
+  `city_level` varchar(20) DEFAULT '一线城市' COMMENT '城市级别',
+  `assistant_id` bigint(20) DEFAULT NULL COMMENT '商务id',
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Records of ca_cinema
@@ -146,7 +141,8 @@ CREATE TABLE `ca_cinema_line` (
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   `note` text COMMENT '说明 备注',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='影线表';
 
 -- ----------------------------
@@ -168,8 +164,9 @@ CREATE TABLE `ca_film` (
   `film_code` varchar(50) NOT NULL COMMENT '影片编号',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Records of ca_film
@@ -192,8 +189,9 @@ CREATE TABLE `ca_film_schedule` (
   `status` varchar(50) NOT NULL COMMENT '上映状态（未上映，上映中，已上映）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
 -- Records of ca_film_schedule
@@ -218,13 +216,10 @@ CREATE TABLE `ca_order_task` (
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '子订单结案文件名称',
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（待投放、投放中、投放结束、已结案、已结算 ）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`,`task_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
--- ----------------------------
--- Records of ca_order_task
--- ----------------------------
-INSERT INTO `ca_order_task` VALUES ('1', null, null, null, '76', null, null, null, null, null, null, null, null, '2020-09-14 11:17:17');
 
 -- ----------------------------
 -- Table structure for ca_order_task_history
@@ -250,12 +245,6 @@ CREATE TABLE `ca_order_task_history` (
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Records of ca_order_task_history
--- ----------------------------
-INSERT INTO `ca_order_task_history` VALUES ('1', '1', null, '2020-09-14 16:43:01', '2020-09-14 16:43:04', null, '1', null, null, null, null, null, null, null, null);
-INSERT INTO `ca_order_task_history` VALUES ('2', '1', null, '2020-09-14 16:43:16', '2020-09-14 16:43:19', null, '1', null, null, null, null, null, null, null, null);
-
--- ----------------------------
 -- Table structure for ca_order_task_schedule
 -- ----------------------------
 DROP TABLE IF EXISTS `ca_order_task_schedule`;
@@ -273,11 +262,6 @@ CREATE TABLE `ca_order_task_schedule` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 
--- ----------------------------
--- Records of ca_order_task_schedule
--- ----------------------------
-INSERT INTO `ca_order_task_schedule` VALUES ('1', '1', '1', '1', '2020-09-14 16:43:29', null, null, null, null, null);
-INSERT INTO `ca_order_task_schedule` VALUES ('2', '1', '1', '1', '2020-09-14 16:43:39', null, null, null, null, null);
 
 -- ----------------------------
 -- Table structure for ca_plan_cinema
@@ -346,15 +330,23 @@ CREATE TABLE `ca_planning_order` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `report_file_url` varchar(255) DEFAULT NULL COMMENT '订单结案文件url',
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '订单结案文件名称',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE (`org_id`,`order_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 
--- ----------------------------
--- Records of ca_planning_order
--- ----------------------------
-INSERT INTO `ca_planning_order` VALUES ('1', '1', null, '1', '12354789', null, '2020-09-15 10:45:53', null, '1', '1', '1', null, null, null);
-INSERT INTO `ca_planning_order` VALUES ('2', '1', null, '1', '12354789', null, '2020-09-15 10:45:55', '2020-09-15 10:45:58', '1', '1', '1', '2020-09-14 18:22:41', null, null);
-INSERT INTO `ca_planning_order` VALUES ('3', '1', null, '2', '12354789', null, '2020-09-15 08:00:00', '2020-09-15 08:00:00', '1', '2', '2', '2020-09-15 12:03:41', null, null);
+DROP TABLE IF EXISTS `ca_strategy`;
+CREATE TABLE `ca_strategy` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `city_level` varchar(255) DEFAULT NULL COMMENT '城市级别',
+  `box_office` varchar(255) DEFAULT NULL COMMENT '票房级别',
+  `time_slot` varchar(255) DEFAULT NULL COMMENT '广告位（时间段）',
+  `price` decimal(10,2) DEFAULT NULL COMMENT '单价',
+  `retail price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 -- ----------------------------
 -- Table structure for pcd
