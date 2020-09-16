@@ -164,7 +164,7 @@ public class PlanningOrderEndpoint {
                            @RequestParam(name = "name", required = false) String name,
                            @RequestParam(name = "orderNumber", required = false) String orderNumber,
                            @RequestParam(name = "fee", required = false) BigDecimal fee,
-                           @DateTimeFormat(pattern="yyyy-MM-dd")
+                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
                            @RequestParam(name = "applyTime", required = false) Date createTime[],
                            @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
                                @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,

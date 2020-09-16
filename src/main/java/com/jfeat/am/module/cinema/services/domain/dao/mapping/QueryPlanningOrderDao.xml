@@ -23,6 +23,7 @@
         <result column="advertiser_id" property="advertiserId" />
         <result column="assistant_id" property="assistantId" />
         <result column="create_time" property="createTime" />
+        <result column="assistant_name" property="assistantName" />
         <association property="advertingPlan" javaType="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan" column="plan_id">
             <id column="id" property="id" />
             <result column="org_id" property="orgId" />
@@ -45,7 +46,7 @@
             <result column="note" property="note" />
             <result column="status" property="status" />
             <result column="reason" property="reason" />
-            <result column="assistant_name" property="assistantName" />
+           <!-- <result column="assistant_name" property="assistantName" />-->
         </association>
         <association property="advertiser" javaType="com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser" column="advertiser_id">
             <id column="id" property="id" />
@@ -182,9 +183,9 @@
             AND ca_planning_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
         </if>
 
-        <if test="record.createTime != null and record.createTime>0 ">
+       <!-- <if test="record.createTime != null and record.createTime>0 ">
             AND ca_planning_order.create_time LIKE CONCAT('%',#{record.createTime},'%')
-        </if>
+        </if>-->
         <if test="startTime != null">
             <![CDATA[AND ca_planning_order.create_time >= DATE(#{startTime})]]>
         </if>
