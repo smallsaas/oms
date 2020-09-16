@@ -17,7 +17,7 @@ public class AdvertiserFilmQuery {
     @ApiModelProperty(value = "影片名称")
     String name;
 
-    @ApiModelProperty(value = "影片名称")
+    @ApiModelProperty(value = "影片类型")
     String type;
 
     @ApiModelProperty(value = "上映状态 (上映中、即将上映)")
