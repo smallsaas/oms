@@ -5,6 +5,7 @@ import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelServ
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,6 +41,12 @@ public class OrderTaskActionEndpoint {
     @GetMapping("/{id}/action/verifyReport")
     public Tip settleOrderTask(@PathVariable Long id) {
         return SuccessTip.create(orderTaskService.approveCinemaReportFile(id));
+    }
+
+    @ApiModelProperty(value = "商务人员撤结案文件，将状态改回待结案")
+    @GetMapping("/{id}/action/withdraw")
+    public Tip withdrawOrderTask (Long id) {
+        return SuccessTip.create(orderTaskService.withdrawReportFile(id));
     }
 
     @ApiOperation(value = "取消订单")

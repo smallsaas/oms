@@ -75,6 +75,17 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
+    public Boolean withdrawReportFile(Long id) {
+        // 更新子订单状态为待结算
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_SETTLED.getValue())
+                .eq(OrderTask::getId, id);
+        // TODO 记录日志
+        return getMasterMapper().update(null, luw) > 0;
+    }
+
+    @Override
     public Boolean cancelOrderTask(Long id) {
         // 可取消的子订单状态
         List<String> avaliableStatusList = Arrays.asList(
