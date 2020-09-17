@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.services.domain.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
@@ -38,11 +39,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     @Resource
     PlanningOrderOverModelService orderService;
 
-/*    @Resource
-    AdvertiserService advertiserService;
+    @Resource
+    AdvertiserQueryService advertiserQueryService;
 
     @Resource
-    PlanMaterialService planMaterialService;*/
+    PlanMaterialService planMaterialService;
 
     @Resource
     QueryPlanCinemaDao queryPlanCinemaDao;
@@ -59,10 +60,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
         // TODO 获取当前广告主
-/*
-        Long advertiserId = 1L;
-        Advertiser advertiser = Optional.ofNullable(advertiserService.retrieveMaster(advertiserId))
-                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+        Advertiser advertiser = advertiserQueryService.getByOrgId(JWTKit.getOrgId());
+        Long advertiserId = advertiser.getId();
         // 拷贝
         AdvertingPlan advertingPlan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
         // TODO 计划编号
@@ -79,7 +78,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
                 .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
                 .collect(Collectors.toList());
         planMaterialService.bulkAppendMasterList(planMaterials);
-*/
+
         return affect;
     }
 
