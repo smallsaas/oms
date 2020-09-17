@@ -225,7 +225,7 @@
             <![CDATA[AND ca_adverting_plan.apply_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_adverting_plan.apply_time <= DATE(#{endTime)]]>
+            <![CDATA[AND ca_adverting_plan.apply_time <= DATE(#{endTime})]]>
         </if>
         <!--
     <if test="search != null and search != ''">
