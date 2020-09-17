@@ -8,6 +8,7 @@
         <result column="city_level" property="cityLevel" />
         <result column="box_office" property="boxOffice" />
         <result column="time_slot" property="timeSlot" />
+        <result column="release_type" property="releaseType" />
         <result column="price" property="price" />
         <result column="retail_price" property="retailPrice" />
         <result column="create_time" property="createTime" />
@@ -16,7 +17,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, city_level, box_office, time_slot, price, retail_price, create_time, update_time
+        id, city_level, box_office, time_slot, release_type, price, retail_price, create_time, update_time
     </sql>
 
 </mapper>
