@@ -1,7 +1,10 @@
 package com.jfeat.am.module.cinema.services.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser;
+
+import java.util.Date;
 
 /**
  * Created by Code generator on 2020-09-10
@@ -9,22 +12,21 @@ import com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser;
 public class AdvertingPlanRecord extends AdvertingPlan{
 
     /**
-     * 广告主
+     * 广告主名字
      */
-    private Advertiser advertiser;
+    private String advertiserName;
 
     /**
-     * 店小二
+     * 销售助理
      */
     private String assistantName;
 
-    public Advertiser getAdvertiser() {
-        return advertiser;
-    }
 
-    public void setAdvertiser(Advertiser advertiser) {
-        this.advertiser = advertiser;
-    }
+    /**
+     * 广告投放区域
+     */
+    private String cinemaCity;
+
 
     public String getAssistantName() {
         return assistantName;
@@ -32,5 +34,22 @@ public class AdvertingPlanRecord extends AdvertingPlan{
 
     public void setAssistantName(String assistantName) {
         this.assistantName = assistantName;
+    }
+
+    public String getAdvertiserName() {
+        return advertiserName;
+    }
+
+    public void setAdvertiserName(String advertiserName) {
+        this.advertiserName = advertiserName;
+    }
+
+
+    public String getCinemaCity() {
+        return cinemaCity;
+    }
+
+    public void setCinemaCity(String cinemaCity) {
+        this.cinemaCity = cinemaCity;
     }
 }

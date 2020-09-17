@@ -14,10 +14,6 @@ public class AdvertingPlanModel extends AdvertingPlan{
      */
     private List<Cinema> cinemas;
 
-    /**
-     * 已选电影
-     */
-    private List<Film> films;
 
     /**
      * 已选素材
@@ -83,14 +79,6 @@ public class AdvertingPlanModel extends AdvertingPlan{
 
     public void setCinemas(List<Cinema> cinemas) {
         this.cinemas = cinemas;
-    }
-
-    public List<Film> getFilms() {
-        return films;
-    }
-
-    public void setFilms(List<Film> films) {
-        this.films = films;
     }
 
     public List<AdvertingMaterial> getMaterials() {
