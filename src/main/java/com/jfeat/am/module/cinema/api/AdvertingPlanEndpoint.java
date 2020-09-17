@@ -143,8 +143,8 @@ public class AdvertingPlanEndpoint {
                                        @RequestParam(name = "releaseEndTime", required = false) Date releaseEndTime,
                                    @RequestParam(name = "type", required = false) String type,
                                    @RequestParam(name = "duration", required = false) Integer duration,
-                                   @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                       @RequestParam(name = "applyTime", required = false) Date applyTime,
+                                   @DateTimeFormat(pattern = "yyyy-MM-dd")
+                                       @RequestParam(name = "applyTime", required = false) Date applyTime[],
                                    @RequestParam(name = "district", required = false) String district,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                                        @RequestParam(name = "createdTime", required = false) Date createTime,
@@ -183,13 +183,17 @@ public class AdvertingPlanEndpoint {
         record.setReleaseEndTime(releaseEndTime);
         record.setType(type);
         record.setDuration(duration);
-        record.setApplyTime(applyTime);
+//        record.setApplyTime(applyTime);
         record.setDistrict(district);
         record.setCreateTime(createTime);
         record.setUpdateTime(updateTime);
         record.setNote(note);
         record.setStatus(status);
-        page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, null, null));
+        if(applyTime!=null && applyTime.length==2) {
+            page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, applyTime[0], applyTime[1]));
+        }else {
+            page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, null, null));
+        }
 
         return SuccessTip.create(page);
     }
