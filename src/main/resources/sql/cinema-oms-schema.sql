@@ -68,31 +68,6 @@ CREATE TABLE `ca_adverting_plan` (
 
 
 -- ----------------------------
--- Table structure for ca_advertiser
--- ----------------------------
-DROP TABLE IF EXISTS `ca_advertiser`;
-CREATE TABLE `ca_advertiser` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `company_name` varchar(50) NOT NULL COMMENT '公司名',
-  `contact_name` varchar(20) NOT NULL COMMENT '联系人名字',
-  `contact_phone` varchar(20) NOT NULL COMMENT '联系人电话',
-  `contact_id` bigint(20) DEFAULT NULL COMMENT '联系人id  有id的话按id的信息来 为空按照上面的字段为主',
-  `balance` decimal(10,2) DEFAULT '0.00' COMMENT '金额',
-  `come_from` int(10) DEFAULT '0' COMMENT '来源 0-系统创建 1-用户注册',
-  `status` varchar(20) DEFAULT 'PENDING_APPROVAL' COMMENT '状态   PASS-已审核 PENDING_APPROVAL-待审核 REFUSE-已拒绝',
-  `address` varchar(255) DEFAULT NULL COMMENT '所在地区',
-  `assistant_id` bigint(20) DEFAULT NULL COMMENT '店小二id',
-  `org_id` bigint(20) NOT NULL,
-  `login_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '最近登录时间',
-  `created_time` datetime DEFAULT CURRENT_TIMESTAMP,
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  `note` text COMMENT '说明 备注',
-  PRIMARY KEY (`id`),
-  UNIQUE (`org_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='广告主表';
-
-
--- ----------------------------
 -- Table structure for ca_film
 -- ----------------------------
 DROP TABLE IF EXISTS `ca_film`;
