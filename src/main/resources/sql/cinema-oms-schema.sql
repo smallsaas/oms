@@ -18,6 +18,7 @@ SET FOREIGN_KEY_CHECKS=0;
 -- ----------------------------
 -- Table structure for ca_adverting_material
 -- ----------------------------
+DROP TABLE IF EXISTS `ca_adverting_material`;
 CREATE TABLE `ca_adverting_material` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
@@ -39,6 +40,7 @@ CREATE TABLE `ca_adverting_material` (
 -- ----------------------------
 -- Table structure for ca_adverting_plan
 -- ----------------------------
+DROP TABLE IF EXISTS `ca_adverting_plan`;
 CREATE TABLE `ca_adverting_plan` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
