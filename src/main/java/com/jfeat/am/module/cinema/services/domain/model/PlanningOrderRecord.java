@@ -13,7 +13,7 @@ public class PlanningOrderRecord extends PlanningOrder {
     /**
      * 广告名称
      */
-    private String name;
+    private String advertingName;
 
     /**
      * 广告计划编号
@@ -40,14 +40,6 @@ public class PlanningOrderRecord extends PlanningOrder {
      * 广告投放区域
      */
     private String cinemaCity;
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
 
     public String getDuration() {
         return duration;
@@ -87,5 +79,13 @@ public class PlanningOrderRecord extends PlanningOrder {
 
     public void setCinemaCity(String cinemaCity) {
         this.cinemaCity = cinemaCity;
+    }
+
+    public String getAdvertingName() {
+        return advertingName;
+    }
+
+    public void setAdvertingName(String advertingName) {
+        this.advertingName = advertingName;
     }
 }

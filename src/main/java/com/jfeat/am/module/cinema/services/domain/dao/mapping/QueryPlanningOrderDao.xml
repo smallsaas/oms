@@ -173,7 +173,7 @@
     <select id="findOrderPage" resultType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord" parameterType="com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord">
         SELECT
         <include refid="Base_Column_List"/>
-        ca_adverting_plan.name AS name,
+        ca_adverting_plan.name AS advertingName,
         ca_adverting_plan.apply_time AS applyTime,
         ca_adverting_plan.plan_number AS planNumber,
         ca_adverting_plan.duration AS duration,
@@ -211,8 +211,8 @@
         <if test="record.planId != null and record.planId>0 ">
             AND ca_planning_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
         </if>
-        <if test="record.name != null and record.name!= ''">
-            AND ca_adverting_plan.name LIKE CONCAT('%',#{record.name},'%')
+        <if test="record.advertingName != null and record.advertingName!= ''">
+            AND ca_adverting_plan.name LIKE CONCAT('%',#{record.advertingName},'%')
         </if>
         <if test="record.orderNumber != null and record.orderNumber!= ''">
             AND ca_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')

@@ -192,7 +192,7 @@ public class PlanningOrderEndpoint {
         }
         record.setOrgTag(orgTag);
         record.setPlanId(planId);
-        record.setName(name);
+        record.setAdvertingName(name);
         record.setOrderNumber(orderNumber);
         record.setFee(fee);
         record.setReleaseStartTime(releaseStartTime);
