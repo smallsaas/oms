@@ -96,6 +96,11 @@ public class PlanningOrder extends Model<PlanningOrder> {
     private String reportFileUrl;
 
     /**
+     * 总场次
+     */
+    private Integer round;
+
+    /**
      * 创建时间
      */
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

@@ -10,6 +10,7 @@
         <result column="plan_id" property="planId" />
         <result column="order_number" property="orderNumber" />
         <result column="fee" property="fee" />
+        <result column="round" property="round"/>
         <result column="release_start_time" property="releaseStartTime" />
         <result column="release_end_time" property="releaseEndTime" />
         <result column="report_file_url" property="reportFileUrl"/>
@@ -22,7 +23,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, plan_id, order_number, fee, report_file_url, report_file_name, release_start_time, release_end_time, status,advertiser_id, assistant_id,create_time
+        id, org_id, org_tag, plan_id, order_number, fee, round, report_file_url, report_file_name, release_start_time, release_end_time, status,advertiser_id, assistant_id,create_time
     </sql>
 
 </mapper>
