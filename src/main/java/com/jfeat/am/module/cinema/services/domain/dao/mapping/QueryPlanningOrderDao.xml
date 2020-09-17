@@ -153,7 +153,7 @@
        LEFT JOIN
        ca_cinema ON ca_cinema.id = ca_plan_cinema.cinema_id
        LEFT JOIN
-       ca_film ON ca_film.id = ca_adverting_plan.fim_id
+       ca_film ON ca_film.id = ca_adverting_plan.film_id
        LEFT JOIN
        t_sys_user ON t_sys_user.id = ca_planning_order.advertiser_id
 
