@@ -38,11 +38,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     @Resource
     PlanningOrderOverModelService orderService;
 
-    @Resource
+/*    @Resource
     AdvertiserService advertiserService;
 
     @Resource
-    PlanMaterialService planMaterialService;
+    PlanMaterialService planMaterialService;*/
 
     @Resource
     QueryPlanCinemaDao queryPlanCinemaDao;
@@ -59,6 +59,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
         // TODO 获取当前广告主
+/*
         Long advertiserId = 1L;
         Advertiser advertiser = Optional.ofNullable(advertiserService.retrieveMaster(advertiserId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
@@ -78,6 +79,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
                 .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
                 .collect(Collectors.toList());
         planMaterialService.bulkAppendMasterList(planMaterials);
+*/
         return affect;
     }
 
