@@ -43,7 +43,7 @@ CREATE TABLE `ca_adverting_plan` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
-  `fim_id` bigint(20) DEFAULT NULL COMMENT '影片id(可以为空)',
+  `film_id` bigint(20) DEFAULT NULL COMMENT '影片id(可以为空)',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
   `plan_number` varchar(50) NOT NULL COMMENT '计划编号',
