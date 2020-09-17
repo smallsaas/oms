@@ -279,21 +279,6 @@ CREATE TABLE `ca_plan_cinema` (
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ca_plan_film
--- ----------------------------
-DROP TABLE IF EXISTS `ca_plan_film`;
-CREATE TABLE `ca_plan_film` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
-  `film_id` bigint(20) NOT NULL COMMENT '影片id',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
--- ----------------------------
--- Records of ca_plan_film
--- ----------------------------
-
--- ----------------------------
 -- Table structure for ca_plan_material
 -- ----------------------------
 DROP TABLE IF EXISTS `ca_plan_material`;
@@ -301,9 +286,6 @@ CREATE TABLE `ca_plan_material` (
   `id` bigint(20) NOT NULL,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
-  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '创建时间',
-  `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -334,16 +316,16 @@ CREATE TABLE `ca_planning_order` (
   UNIQUE (`org_id`,`order_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `ca_strategy`;
-CREATE TABLE `ca_strategy` (
+DROP TABLE IF EXISTS `ca_billing_strategy`;
+CREATE TABLE `ca_billing_strategy` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `city_level` varchar(255) DEFAULT NULL COMMENT '城市级别',
   `box_office` varchar(255) DEFAULT NULL COMMENT '票房级别',
   `time_slot` varchar(255) DEFAULT NULL COMMENT '广告位（时间段）',
   `price` decimal(10,2) DEFAULT NULL COMMENT '单价',
-  `retail price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
+  `retail_price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT NULL  COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
