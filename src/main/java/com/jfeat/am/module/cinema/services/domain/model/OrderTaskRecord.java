@@ -11,4 +11,46 @@ import java.util.List;
  */
 public class OrderTaskRecord extends OrderTask{
 
+    /**
+     * 电影名称
+     */
+    private String filmName;
+
+    /**
+     * 影片封面
+     */
+    private String filmCover;
+
+    /**
+     * 电影院名称
+     */
+    private String cinemaName;
+
+
+
+    public String getFilmName() {
+        return filmName;
+    }
+
+    public void setFilmName(String filmName) {
+        this.filmName = filmName;
+    }
+
+    public String getFilmCover() {
+        return filmCover;
+    }
+
+    public void setFilmCover(String filmCover) {
+        this.filmCover = filmCover;
+    }
+
+    public String getCinemaName() {
+        return cinemaName;
+    }
+
+    public void setCinemaName(String cinemaName) {
+        this.cinemaName = cinemaName;
+    }
+
+
 }
