@@ -119,18 +119,19 @@ CREATE TABLE `ca_order_task` (
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `planning_order_id` bigint(20) NOT NULL COMMENT '总订单id',
-  `type` varchar(50) DEFAULT NULL COMMENT '广告类型(贴片， 按场次)',
-  `budget` decimal(10,2) NULL COMMENT '子订单预算',
+  `type` varchar(50) DEFAULT NULL COMMENT '广告投放类型(贴片， 按场次)',
   `film_id` bigint(20) DEFAULT NULL COMMENT '影片id(可以为空)',
   `film_start_date` datetime DEFAULT NULL COMMENT '排期播放开始日期',
   `film_end_date` datetime DEFAULT NULL COMMENT '排期播放结束日期',
   `cinema_id` bigint(20) DEFAULT NULL COMMENT '影院id',
+  `round` smallint(6) DEFAULT NULL COMMENT '场次',
   `report_file_url` varchar(255) DEFAULT NULL COMMENT '子订单结案文件url',
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '子订单结案文件名称',
   `status` varchar(50) DEFAULT NULL COMMENT '订单状态（待投放、投放中、投放结束、已结案、已结算 ）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `budget` decimal(10,2) DEFAULT NULL COMMENT '子订单预算',
   PRIMARY KEY (`id`),
-  UNIQUE (`org_id`,`task_number`)
+  UNIQUE KEY (`task_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 
