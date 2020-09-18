@@ -72,9 +72,10 @@ public class AdvertingPlanEndpoint {
     @GetMapping("/{id}")
     @ApiOperation(value = "查看 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip getAdvertingPlan(@PathVariable Long id) {
-        CRUDObject<AdvertingPlanModel> entity = advertingPlanService.retrieveMaster(id, null, null, null);
-        if (entity != null) {
-            return SuccessTip.create(entity.toJSONObject());
+//        CRUDObject<AdvertingPlanModel> entity = advertingPlanService.retrieveMaster(id, null, null, null);
+          AdvertingPlanModel advertingPlanModel = queryAdvertingPlanDao.queryMasterModel(id);
+        if (advertingPlanModel != null) {
+            return SuccessTip.create(/*entity.toJSONObject()*/advertingPlanModel);
         } else {
             return SuccessTip.create();
         }

@@ -1,5 +1,7 @@
 package com.jfeat.am.module.cinema.services.gen.crud.model;
 
+import com.jfeat.am.module.cinema.services.biz.vo.AdvertingCinemaVO;
+import com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 
 import java.util.List;
@@ -50,7 +52,7 @@ public class PlanningOrderModel extends PlanningOrder {
     /**
      * 广告主名字
      */
-    private String contactName;
+    private String advertiserName;
 
     /**
      * 广告主联系电话
@@ -65,12 +67,12 @@ public class PlanningOrderModel extends PlanningOrder {
     /**
      * 素材
      */
-    private List<AdvertingMaterial> materials;
+    private List<AdvertingMaterialVO> materials;
 
     /**
      * 电影院
      */
-//    private List<Cinema> cinemas;
+    private List<AdvertingCinemaVO> cinemas;
 
     /**
      * 店小二
@@ -93,39 +95,6 @@ public class PlanningOrderModel extends PlanningOrder {
      */
     private Integer round;
 
-
-    public List<AdvertingMaterial> getMaterials() {
-        return materials;
-    }
-
-    public void setMaterials(List<AdvertingMaterial> materials) {
-        this.materials = materials;
-    }
-
-    public String getAssistantName() {
-        return assistantName;
-    }
-
-    public void setAssistantName(String assistantName) {
-        this.assistantName = assistantName;
-    }
-
-    public Integer getCinemaCount() {
-        return cinemaCount;
-    }
-
-    public void setCinemaCount(Integer cinemaCount) {
-        this.cinemaCount = cinemaCount;
-    }
-
-
-    public Integer getRound() {
-        return round;
-    }
-
-    public void setRound(Integer round) {
-        this.round = round;
-    }
 
     public String getPlanNumber() {
         return planNumber;
@@ -183,12 +152,12 @@ public class PlanningOrderModel extends PlanningOrder {
         this.companyName = companyName;
     }
 
-    public String getContactName() {
-        return contactName;
+    public String getAdvertiserName() {
+        return advertiserName;
     }
 
-    public void setContactName(String contactName) {
-        this.contactName = contactName;
+    public void setAdvertiserName(String advertiserName) {
+        this.advertiserName = advertiserName;
     }
 
     public String getContactPhone() {
@@ -207,13 +176,29 @@ public class PlanningOrderModel extends PlanningOrder {
         this.address = address;
     }
 
-/*    public List<Cinema> getCinemas() {
+    public List<AdvertingMaterialVO> getMaterials() {
+        return materials;
+    }
+
+    public void setMaterials(List<AdvertingMaterialVO> materials) {
+        this.materials = materials;
+    }
+
+    public List<AdvertingCinemaVO> getCinemas() {
         return cinemas;
     }
 
-    public void setCinemas(List<Cinema> cinemas) {
+    public void setCinemas(List<AdvertingCinemaVO> cinemas) {
         this.cinemas = cinemas;
-    }*/
+    }
+
+    public String getAssistantName() {
+        return assistantName;
+    }
+
+    public void setAssistantName(String assistantName) {
+        this.assistantName = assistantName;
+    }
 
     public String getFilmName() {
         return filmName;
@@ -221,5 +206,23 @@ public class PlanningOrderModel extends PlanningOrder {
 
     public void setFilmName(String filmName) {
         this.filmName = filmName;
+    }
+
+    public Integer getCinemaCount() {
+        return cinemaCount;
+    }
+
+    public void setCinemaCount(Integer cinemaCount) {
+        this.cinemaCount = cinemaCount;
+    }
+
+    @Override
+    public Integer getRound() {
+        return round;
+    }
+
+    @Override
+    public void setRound(Integer round) {
+        this.round = round;
     }
 }
