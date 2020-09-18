@@ -1,7 +1,10 @@
 package com.jfeat.am.module.cinema.services.biz.enums;
 
+import com.jfeat.am.module.cinema.constant.CommonConstant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+
+import java.math.BigDecimal;
 
 /**
  * Created on 2020/9/16 6:17 下午.
@@ -12,8 +15,8 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum CinemaBoxOfficeEnum {
 
-    FIVE_MILLION("FIVE_MILLION","五百万"),
-    FIFTEEN_MILLION("FIFTEEN_MILLION", "小于一千五百万"),
+    EIGHT_MILLION("EIGHT_MILLION","小于等于八百万"),
+    MORE_THAN_EIGHT_MILLION("MORE_THAN_EIGHT_MILLION", "小于一千五百万 大于八百万"),
     MORE_THAN_FIFTEEN_MILLION("MORE_THAN_FIFTEEN_MILLION","超过一千五百万");
 
     String value;
@@ -26,5 +29,18 @@ public enum CinemaBoxOfficeEnum {
             }
         }
         return null;
+    }
+
+    public static CinemaBoxOfficeEnum getByValue(BigDecimal value) {
+        // 超过1500万
+        if (CommonConstant.FIFTEEN_MILLION.compareTo(value) <  0)  {
+            return MORE_THAN_FIFTEEN_MILLION;
+        }
+        // 超过800万
+        if (CommonConstant.EIGHT_MILLION.compareTo(value) < 0) {
+            return MORE_THAN_EIGHT_MILLION;
+        }
+        //
+        return EIGHT_MILLION;
     }
 }
