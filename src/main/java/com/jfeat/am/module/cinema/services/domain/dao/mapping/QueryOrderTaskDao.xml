@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status,
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -12,10 +12,7 @@
 
     <select id="queryMasterModel" resultType="OrderTaskModel">
        SELECT ca_order_task.*,
-       ca_cinema.name AS cinemaName
        FROM ca_order_task
-       LEFT JOIN
-       ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
 
        WHERE ca_order_task.id=#{id}
        GROUP BY ca_order_task.id
@@ -24,9 +21,16 @@
 
     <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
         SELECT
-        <include refid="Base_Column_List"/>
-
+        ca_order_task.*,
+      <!--  <include refid="Base_Column_List"/>-->
+        ca_cinema.name AS cinemaName,
+        ca_film.name AS filmName,
+        ca_film.cover AS filmCover
         FROM ca_order_task
+        LEFT JOIN
+        ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
+        LEFT JOIN
+        ca_film ON ca_film.id = ca_order_task.film_id
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
