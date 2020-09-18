@@ -10,6 +10,7 @@ import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -75,6 +76,11 @@ public class OrderTask extends Model<OrderTask> {
      * 订单状态（待投放、投放中、投放结束、已结案、已结算 ）
      */
     private String status;
+
+    /**
+     * 子订单预算
+     */
+    private BigDecimal budget;
 
     /**
      * 结案文件名称

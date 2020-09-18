@@ -120,6 +120,7 @@ CREATE TABLE `ca_order_task` (
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `planning_order_id` bigint(20) NOT NULL COMMENT '总订单id',
   `type` varchar(50) DEFAULT NULL COMMENT '广告类型(贴片， 按场次)',
+  `budget` decimal(10,2) NULL COMMENT '子订单预算',
   `film_id` bigint(20) DEFAULT NULL COMMENT '影片id(可以为空)',
   `film_start_date` datetime DEFAULT NULL COMMENT '排期播放开始日期',
   `film_end_date` datetime DEFAULT NULL COMMENT '排期播放结束日期',
