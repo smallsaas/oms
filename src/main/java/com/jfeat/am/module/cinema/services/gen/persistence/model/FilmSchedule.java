@@ -59,13 +59,13 @@ public class FilmSchedule extends Model<FilmSchedule> {
       /**
      * 播放开始时间
      */
-      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd")
       private Date filmStartTime;
 
       /**
      * 播放结束时间
      */
-      @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+      @JsonFormat(pattern="yyyy-MM-dd")
       private Date filmEndTime;
 
       /**
