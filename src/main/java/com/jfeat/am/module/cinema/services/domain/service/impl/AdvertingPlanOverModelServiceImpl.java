@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.services.domain.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.module.cinema.services.biz.bo.OrderTaskCreateBO;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
@@ -46,7 +47,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     PlanMaterialService planMaterialService;
 
     @Resource
-    QueryPlanCinemaDao queryPlanCinemaDao;
+    CinemaQueryService cinemaQueryService;
 
     @Resource
     OrderTaskOverModelService orderTaskService;
@@ -90,6 +91,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
         // TODO 广告投放类型
         String releaseType = advertingPlan.getReleaseType();
+        advertingPlan.getTimeSlot();
         // 获取计费策略
 
         // 创建订单
@@ -110,7 +112,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         updateMaster(advertingPlan);
 
         // 获取广告计划下影院
-        List<Cinema> cinemas = Optional.ofNullable(queryPlanCinemaDao.queryCinemaByPlanId(id))
+        List<Cinema> cinemas = Optional.ofNullable(cinemaQueryService.listCinemaByPlanId(id))
                 .orElseThrow(() -> new RuntimeException("广告计划下影院不能为空！"));
 
         // 创建子订单
@@ -147,6 +149,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
                 .eq(AdvertingPlan::getId, id);
         // TODO 记录日志
         return  getMasterMapper().update(null, luw) > 0;
+    }
+
+
+    private List<OrderTaskCreateBO> createOrderTask(AdvertingPlan advertingPlan) {
+
+        return null;
     }
 
 }
