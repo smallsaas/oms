@@ -31,18 +31,18 @@
             </if>
             <if test="query.type != null and query.name != ''">
             </if>
-            <if test="query.releaseStatus != null">
+            <if test="query.filmStatus != null">
                 <choose>
-                    <when test="query.releaseStatus == 'ON_SCREEN'">
+                    <when test="query.filmStatus == 'ON_SCREEN'">
                         <![CDATA[AND (MONTH(schedule.film_start_time) <= MONTH(CURDATE()) AND MONTH(schedule.film_end_time)> MONTH(CURDATE()))]]>
                     </when>
-                    <when test="query.releaseStatus == 'BE_SOON'">
+                    <when test="query.filmStatus == 'BE_SOON'">
                         <![CDATA[AND MONTH(schedule.film_start_time) > MONTH(CURDATE()) ]]>
                     </when>
                 </choose>
             </if>
         </where>
-
+        GROUP BY film.id
     </select>
 
 </mapper>
