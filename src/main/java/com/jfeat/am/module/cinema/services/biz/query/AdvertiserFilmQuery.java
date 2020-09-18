@@ -21,6 +21,6 @@ public class AdvertiserFilmQuery {
     String type;
 
     @ApiModelProperty(value = "上映状态 (上映中、即将上映)")
-    String releaseStatus;
+    String filmStatus;
 
 }
