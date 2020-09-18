@@ -1,0 +1,26 @@
+package com.jfeat.am.module.cinema.constant;
+
+import java.math.BigDecimal;
+
+/**
+ * Created on 2020/9/16 6:51 下午.
+ * 通用常量
+ * @author Wen Hao
+ */
+public interface CommonConstant {
+
+    /**
+     * 电影默认播放场次
+     */
+    Integer DEFAULT_ROUNDS = 5;
+
+    /**
+     * 800万票房
+     */
+    BigDecimal EIGHT_MILLION = new BigDecimal(800);
+
+    /**
+     * 1500万票房
+     */
+    BigDecimal FIFTEEN_MILLION = new BigDecimal(1500);
+}

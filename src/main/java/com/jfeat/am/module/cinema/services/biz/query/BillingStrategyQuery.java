@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.biz.query;
 
 import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
@@ -10,6 +11,7 @@ import lombok.experimental.FieldDefaults;
  * @author Wen Hao
  */
 @Data
+@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BillingStrategyQuery {
 

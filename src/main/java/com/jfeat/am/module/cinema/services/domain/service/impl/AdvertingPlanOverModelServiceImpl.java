@@ -1,22 +1,28 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
+import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +38,7 @@ import java.util.stream.Collectors;
  * @since 2017-10-16
  */
 
+@Slf4j
 @Service("AdvertingPlanOverModelService")
 public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceImpl implements AdvertingPlanOverModelService {
 
@@ -135,30 +142,54 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     }
 
 
+    /**
+     * 创建计划订单下的子订单，并计算预算
+     * @param advertingPlan - 计划
+     * @return
+     */
     private List<OrderTask> createOrderTask(AdvertingPlan advertingPlan) {
         Long planId = advertingPlan.getId();
         // 获取广告计划下影院
         List<Cinema> cinemas = Optional.ofNullable(cinemaQueryService.listCinemaByPlanId(planId))
                 .orElseThrow(() -> new RuntimeException("广告计划下影院不能为空！"));
-        // TODO 广告投放类型
-        String releaseType = advertingPlan.getReleaseType();
-        String timeSlot = advertingPlan.getTimeSlot();
-        // 获取计费策略
-        // releaseType, timeSlot, officeBox, cityLevel
-        // 预算 = 单价 * 场次 * 天数 * 影厅数
 
         List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {
+            /*----------------------计算子订单 -------------------------*/
+            BigDecimal budget = calculateOrderTaskBudget(advertingPlan, cinema);
+            /*--------------------------------------------------------*/
             OrderTask orderTask = new OrderTask();
             // TODO 子订单编号
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
-            // TODO 子订单预算
-            orderTask.setBudget(null);
+            orderTask.setBudget(budget);
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_CONFIRM.getValue());
             orderTaskList.add(orderTask);
         }
         return orderTaskList;
+    }
+
+    /**
+     * 计算子订单预算
+     * @return
+     */
+    private BigDecimal calculateOrderTaskBudget(AdvertingPlan advertingPlan, Cinema cinema) {
+        // TODO 通过城市级别、影院票房、广告位(时间段)、投放方式获取计费策略
+        BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), null,
+                advertingPlan.getTimeSlot(), advertingPlan.getReleaseType());
+        BillingStrategy strategy = billingStrategyService.queryAccurateBillingStrategy(query);
+        if (strategy == null) {
+            throw new BusinessException(BusinessCode.CodeBase, "计算预算异常！");
+        }
+        // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
+        BigDecimal price = strategy.getPrice();
+        BigDecimal roomNumber = new BigDecimal(cinema.getRoomNumber());
+        BigDecimal round = new BigDecimal(CommonConstant.DEFAULT_ROUNDS);
+        BigDecimal releaseDays = new BigDecimal(DateUtil.betweenDay(
+                advertingPlan.getReleaseStartTime(), advertingPlan.getReleaseEndTime(), true));
+        BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
+        log.debug("子订单预算计算值： {}", budget);
+        return budget;
     }
 
 }
