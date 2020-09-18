@@ -26,6 +26,11 @@ public class OrderTaskRecord extends OrderTask{
      */
     private String cinemaName;
 
+    /**
+     * 电影院详细地址
+     */
+    private String cinemaAddress;
+
 
 
     public String getFilmName() {
@@ -53,4 +58,11 @@ public class OrderTaskRecord extends OrderTask{
     }
 
 
+    public String getCinemaAddress() {
+        return cinemaAddress;
+    }
+
+    public void setCinemaAddress(String cinemaAddress) {
+        this.cinemaAddress = cinemaAddress;
+    }
 }
