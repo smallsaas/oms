@@ -5,6 +5,7 @@
     <!-- 通用查询映射结果 -->
     <resultMap id="BaseResultMap" type="com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy">
         <id column="id" property="id" />
+        <result column="name" property="name"/>
         <result column="city_level" property="cityLevel" />
         <result column="box_office" property="boxOffice" />
         <result column="time_slot" property="timeSlot" />
@@ -13,11 +14,12 @@
         <result column="retail_price" property="retailPrice" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
+        <result column="note" property="note"/>
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, city_level, box_office, time_slot, release_type, price, retail_price, create_time, update_time
+        id, name, city_level, box_office, time_slot, release_type, price, retail_price, create_time, update_time, note
     </sql>
 
 </mapper>

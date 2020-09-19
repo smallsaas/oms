@@ -216,6 +216,8 @@ CREATE TABLE `ca_billing_strategy` (
   `city_level` varchar(255) DEFAULT NULL COMMENT '城市级别',
   `box_office` varchar(255) DEFAULT NULL COMMENT '票房级别',
   `time_slot` varchar(255) DEFAULT NULL COMMENT '广告位（时间段）',
+  `release_type` varchar(255) DEFAULT NULL COMMENT '投放类型',
+  `note` varchar(255) DEFAULT NULL COMMENT '备注',
   `price` decimal(10,2) DEFAULT NULL COMMENT '单价',
   `retail_price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

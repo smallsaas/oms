@@ -52,6 +52,17 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
     }
 
     @Override
+    public Boolean advertiserConfirmOrder(Long id) {
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.VERIFIED.getValue())
+                .eq(PlanningOrder::getId, id);
+        // TODO 记录日志
+        return getMasterMapper().update(null,luw) > 0;
+    }
+
+
+
+    @Override
     public Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO) {
         PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
@@ -65,6 +76,20 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
         planningOrder.setReportFileName(reportFileUpDTO.getFileName());
         planningOrder.setReportFileUrl(reportFileUpDTO.getFileUrl());
         // TODO 记录日志
+        return updateMaster(planningOrder) > 0;
+    }
+
+    @Override
+    public Boolean testProvide(Long id) {
+        PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+
+        // 检查订单所有子订单是否为已结案状态
+        if (!checkOrderTasksVerified(id)) {
+            throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
+        }
+        // 更新订单状态为待确认
+        planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
         return updateMaster(planningOrder) > 0;
     }
 

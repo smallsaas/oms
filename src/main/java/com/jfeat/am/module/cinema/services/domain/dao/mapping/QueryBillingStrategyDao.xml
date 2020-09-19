@@ -2,7 +2,12 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryBillingStrategyDao">
     <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_billing_strategy.id, ca_billing_strategy.city_level AS cityLevel, ca_billing_strategy.box_office AS boxOffice, ca_billing_strategy.time_slot AS timeSlot, ca_billing_strategy.price, ca_billing_strategy.retail_price AS retailPrice, ca_billing_strategy.create_time AS createTime, ca_billing_strategy.update_time AS updateTime
+        ca_billing_strategy.id, ca_billing_strategy.city_level AS cityLevel, ca_billing_strategy.box_office AS
+        boxOffice, ca_billing_strategy.time_slot AS timeSlot, ca_billing_strategy.price,
+        ca_billing_strategy.retail_price AS retailPrice, ca_billing_strategy.create_time AS createTime,
+        ca_billing_strategy.update_time AS updateTime,
+        ca_billing_strategy.release_type AS releaseType,
+        ca_billing_strategy.note AS note
     </sql>
 
 

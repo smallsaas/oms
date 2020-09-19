@@ -44,7 +44,7 @@ public class AdvertisingPlanActionEndpoint {
     }
 
     @ApiOperation(value = "广告计划下创建订单")
-    @PostMapping("/{id}/action/createOrder")
+    @PostMapping("/{id}/action/confirm")
     public Tip advertisingPlanCreateOrder(@PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.createOrderByPlanId(id));
     }
