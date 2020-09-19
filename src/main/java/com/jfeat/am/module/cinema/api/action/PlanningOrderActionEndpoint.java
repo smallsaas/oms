@@ -31,6 +31,13 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.cancelPlanningOrder(id));
     }
 
+    @ApiOperation(value = "广告主确认订单")
+    @PostMapping("/{id}/action/confirm")
+    public Tip advertiserConfirm(@PathVariable Long id) {
+        return SuccessTip.create(orderService.advertiserConfirmOrder(id));
+    }
+
+
     @ApiOperation(value = "查看订单最终结案信息")
     @GetMapping("{id}/finalReportInfo")
     public Tip getReportFileInfo(@PathVariable Long id) {

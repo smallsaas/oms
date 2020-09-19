@@ -16,6 +16,21 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderService 
     Boolean cancelPlanningOrder(Long id);
 
     /**
+     * 广告主确认订单
+     * @param id    - 订单id
+     * @return
+     */
+    Boolean advertiserConfirmOrder(Long id);
+
+    /**
+     * 广告主拒绝订单
+     * @param id    - 订单id
+     * @return
+     */
+    Boolean advertiserRejectOrder(Long id);
+
+
+    /**
      * 助理上传总订单结案文件，并设置状态为待结算
      * @param id                - 订单id
      * @param reportFileUpDTO   - dto

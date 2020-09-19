@@ -52,6 +52,24 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
     }
 
     @Override
+    public Boolean advertiserConfirmOrder(Long id) {
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.VERIFIED.getValue())
+                .eq(PlanningOrder::getId, id);
+        // TODO 记录日志
+        return getMasterMapper().update(null,luw) > 0;
+    }
+
+    @Override
+    public Boolean advertiserRejectOrder(Long id) {
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.REJECTED.getValue())
+                .eq(PlanningOrder::getId, id);
+        // TODO 记录日志
+        return getMasterMapper().update(null,luw) > 0;
+    }
+
+    @Override
     public Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO) {
         PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
