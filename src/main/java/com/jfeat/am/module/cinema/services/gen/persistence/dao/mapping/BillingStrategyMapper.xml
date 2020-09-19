@@ -14,11 +14,12 @@
         <result column="retail_price" property="retailPrice" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
+        <result column="note" property="note"/>
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, name, city_level, box_office, time_slot, release_type, price, retail_price, create_time, update_time
+        id, name, city_level, box_office, time_slot, release_type, price, retail_price, create_time, update_time, note
     </sql>
 
 </mapper>

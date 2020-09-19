@@ -77,6 +77,11 @@ public class BillingStrategy extends Model<BillingStrategy> {
      */
     private Date updateTime;
 
+    /**
+     * 备注
+     */
+    private String note;
+
     public static final String ID = "id";
 
     public static final String CITY_LEVEL = "city_level";
