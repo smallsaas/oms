@@ -27,6 +27,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.BinaryOperator;
 import java.util.stream.Collectors;
 
 /**
@@ -97,13 +98,16 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
         // 构建订单下子订单
         List<OrderTask> orderTaskList = createOrderTask(advertingPlan);
+        // 计算总预算
+        BigDecimal totalBudget = orderTaskList.stream()
+                .map(OrderTask::getBudget).reduce(BigDecimal::add).get();
 
         // 创建订单
         PlanningOrder order = new PlanningOrder();
         // TODO 订单编号
         order.setOrderNumber(IdNumberUtil.generateIdNumber());
         order.setPlanId(advertingPlan.getId());
-        order.setFee(advertingPlan.getBudget());
+        order.setFee(totalBudget);
         order.setAdvertiserId(advertingPlan.getAdvertiserId());
         order.setAssistantId(advertingPlan.getAssistantId());
         order.setStatus(OrderStatusEnum.EXECUTING.getValue());
@@ -156,9 +160,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
 
         List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {
-            /*----------------------计算子订单 -------------------------*/
+            /*----------------------计算子订单预算 -------------------------*/
             BigDecimal budget = calculateOrderTaskBudget(advertingPlan, cinema);
-            /*--------------------------------------------------------*/
+            /*-----------------------------------------------------------*/
             OrderTask orderTask = new OrderTask();
             // TODO 子订单编号
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
@@ -184,10 +188,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         }
         // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
         BigDecimal price = strategy.getPrice();
-        BigDecimal roomNumber = new BigDecimal(cinema.getRoomNumber());
         BigDecimal round = new BigDecimal(CommonConstant.DEFAULT_ROUNDS);
         BigDecimal releaseDays = new BigDecimal(DateUtil.betweenDay(
                 advertingPlan.getReleaseStartTime(), advertingPlan.getReleaseEndTime(), true));
+        BigDecimal roomNumber = new BigDecimal(cinema.getRoomNumber());
+
+        log.debug("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
         BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
         log.debug("子订单预算计算值： {}", budget);
         return budget;
