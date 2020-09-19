@@ -34,7 +34,7 @@
         WHERE 1=1
         AND ca_adverting_material.del_flag = 0
         <if test="record.orgId > 0">
-            AND t_sys_user.org_id = ownedOrgIds.id
+            AND ca_adverting_material.org_id = ownedOrgIds.id
         </if>
         <if test="record.id != null and record.id>0 ">
             AND ca_adverting_material.id LIKE CONCAT('%',#{record.id},'%')
