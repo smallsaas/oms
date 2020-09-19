@@ -13,7 +13,7 @@ import lombok.Getter;
 public enum TimeSlotEnum {
 
     IN_ONE_MINUTE("IN_ONE_MINUTE", "一分钟内"),
-    AFTER_ONE_MINUTE("IN_ONE_MINUTE", "1-3分钟"),
+    AFTER_ONE_MINUTE("AFTER_ONE_MINUTE", "1-3分钟"),
     AFTER_THREE_MINUTES("AFTER_THREE_MINUTES", "3分钟后");
 
     String value;
