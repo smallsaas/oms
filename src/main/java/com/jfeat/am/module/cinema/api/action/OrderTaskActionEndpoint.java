@@ -32,13 +32,13 @@ public class OrderTaskActionEndpoint {
     }
 
     @ApiOperation(value = "影院方上传子订单结案")
-    @PostMapping("/{id}/action/uploadReport")
+    @PostMapping("/{id}/action/provide")
     public Tip completeOrderTask(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileDTO) {
         return SuccessTip.create(orderTaskService.cinemaUploadReportFile(id, reportFileDTO));
     }
 
     @ApiOperation(value = "商务人员确认子订单结案文件")
-    @GetMapping("/{id}/action/verifyReport")
+    @GetMapping("/{id}/action/verify")
     public Tip settleOrderTask(@PathVariable Long id) {
         return SuccessTip.create(orderTaskService.approveCinemaReportFile(id));
     }
