@@ -33,6 +33,11 @@ public class BillingStrategy extends Model<BillingStrategy> {
     private Long id;
 
     /**
+     * 策略名称
+     */
+    private String name;
+
+    /**
      * 城市级别
      */
     private String cityLevel;
