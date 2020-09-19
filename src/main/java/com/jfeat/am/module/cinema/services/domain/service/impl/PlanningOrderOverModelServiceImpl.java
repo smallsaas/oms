@@ -80,6 +80,20 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
     }
 
     @Override
+    public Boolean testProvide(Long id) {
+        PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+
+        // 检查订单所有子订单是否为已结案状态
+        if (!checkOrderTasksVerified(id)) {
+            throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
+        }
+        // 更新订单状态为待确认
+        planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
+        return updateMaster(planningOrder) > 0;
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean advertiserFinishOrder(Long id) {
         // 主订单更新状态为已结算
