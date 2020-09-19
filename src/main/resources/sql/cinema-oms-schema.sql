@@ -223,4 +223,10 @@ CREATE TABLE `ca_billing_strategy` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-
+DROP TABLE IF EXISTS `ca_plan_cinema`;
+CREATE TABLE `ca_plan_cinema` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
+  `cinema_id` bigint(20) NOT NULL COMMENT '影院id',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
