@@ -1,5 +1,7 @@
 package com.jfeat.am.module.cinema.services.gen.crud.model;
 
+import com.jfeat.am.module.cinema.services.biz.vo.AdvertingCinemaVO;
+import com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 
 import java.util.List;
@@ -12,24 +14,18 @@ public class AdvertingPlanModel extends AdvertingPlan{
     /**
      * 已选影院
      */
-    private List<Cinema> cinemas;
+    private List<AdvertingCinemaVO> cinemas;
 
 
     /**
      * 已选素材
      */
-    private List<AdvertingMaterial> materials;
-
-
-    /**
-     * 广告主
-     */
-    private Advertiser advertiser;
+    private List<AdvertingMaterialVO> materials;
 
     /**
      * 广告主名称
      */
-//    private String contactName;
+    private String advertiserName;
 
     /**
      * 广告主联系方式
@@ -57,6 +53,11 @@ public class AdvertingPlanModel extends AdvertingPlan{
     private String orderNumber;
 
     /**
+     * 指定电影名称
+     */
+    private String filmName;
+
+    /**
      * 覆盖院线
      */
     private Integer cinemaCount;
@@ -71,55 +72,29 @@ public class AdvertingPlanModel extends AdvertingPlan{
      */
     private Integer round;
 
-
-
-    public List<Cinema> getCinemas() {
+    public List<AdvertingCinemaVO> getCinemas() {
         return cinemas;
     }
 
-    public void setCinemas(List<Cinema> cinemas) {
+    public void setCinemas(List<AdvertingCinemaVO> cinemas) {
         this.cinemas = cinemas;
     }
 
-    public List<AdvertingMaterial> getMaterials() {
+    public List<AdvertingMaterialVO> getMaterials() {
         return materials;
     }
 
-    public void setMaterials(List<AdvertingMaterial> materials) {
+    public void setMaterials(List<AdvertingMaterialVO> materials) {
         this.materials = materials;
     }
 
-   /* public String getContactName() {
-        return contactName;
+    public String getAdvertiserName() {
+        return advertiserName;
     }
 
-    public void setContactName(String contactName) {
-        this.contactName = contactName;
+    public void setAdvertiserName(String advertiserName) {
+        this.advertiserName = advertiserName;
     }
-
-    public String getContactPhone() {
-        return contactPhone;
-    }
-
-    public void setContactPhone(String contactPhone) {
-        this.contactPhone = contactPhone;
-    }
-
-    public String getCompanyName() {
-        return companyName;
-    }
-
-    public void setCompanyName(String companyName) {
-        this.companyName = companyName;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }*/
 
     public String getAssistantName() {
         return assistantName;
@@ -135,6 +110,14 @@ public class AdvertingPlanModel extends AdvertingPlan{
 
     public void setOrderNumber(String orderNumber) {
         this.orderNumber = orderNumber;
+    }
+
+    public String getFilmName() {
+        return filmName;
+    }
+
+    public void setFilmName(String filmName) {
+        this.filmName = filmName;
     }
 
     public Integer getCinemaCount() {
@@ -159,13 +142,5 @@ public class AdvertingPlanModel extends AdvertingPlan{
 
     public void setRound(Integer round) {
         this.round = round;
-    }
-
-    public Advertiser getAdvertiser() {
-        return advertiser;
-    }
-
-    public void setAdvertiser(Advertiser advertiser) {
-        this.advertiser = advertiser;
     }
 }

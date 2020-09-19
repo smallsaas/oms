@@ -17,12 +17,12 @@ import com.jfeat.am.module.cinema.util.IdNumberUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +69,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         Advertiser advertiser = advertiserQueryService.getByOrgId(/*JWTKit.getOrgId()*/1L);
         Long advertiserId = advertiser.getId();
         // 拷贝
-        AdvertingPlan advertingPlan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
+        AdvertingPlan advertingPlan = new AdvertingPlan();
+        BeanUtils.copyProperties(advertisingPlanDTO, advertingPlan);
         // TODO 计划编号
         advertingPlan.setPlanNumber(IdNumberUtil.generateIdNumber());
         advertingPlan.setAdvertiserId(advertiserId);

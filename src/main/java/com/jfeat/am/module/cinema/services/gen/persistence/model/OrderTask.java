@@ -73,6 +73,11 @@ public class OrderTask extends Model<OrderTask> {
     private Integer round;
 
     /**
+     * 播放厅数
+     */
+//    private Integer roomNumber;
+
+    /**
      * 订单状态（待投放、投放中、投放结束、已结案、已结算 ）
      */
     private String status;
