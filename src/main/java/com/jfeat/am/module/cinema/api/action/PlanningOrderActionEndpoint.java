@@ -40,7 +40,7 @@ public class PlanningOrderActionEndpoint {
 
     @ApiOperation(value = "助理上传总订单结案报告文件")
     @PostMapping("/{id}/action/provide")
-    public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
+    public Tip uploadFinalReport(@PathVariable Long id, @RequestBody(required = false) ReportFileUploadDTO reportFileUpDTO) {
         // TODO 测试上传结案报告
         // return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
         return SuccessTip.create(orderService.testProvide(id));
