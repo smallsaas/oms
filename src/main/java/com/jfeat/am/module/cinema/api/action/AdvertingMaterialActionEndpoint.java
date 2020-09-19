@@ -5,6 +5,7 @@ import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialServi
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,7 @@ public class AdvertingMaterialActionEndpoint {
     @Resource
     AdvertingMaterialService advertingMaterialService;
 
-    // 商务人员上传广告素材云盘
+    @ApiOperation(value = "商务人员上传广告素材云盘")
     @PostMapping("/{id}/action/business/uploadResource")
     public Tip BusinessAssistantUpdateMaterialResource(@PathVariable Long id, @Validated @RequestBody BusinessMaterialUploadDTO businessMaterialUploadDTO) {
         return SuccessTip.create(advertingMaterialService

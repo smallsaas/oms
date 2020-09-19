@@ -37,7 +37,6 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.advertiserConfirmOrder(id));
     }
 
-
     @ApiOperation(value = "查看订单最终结案信息")
     @GetMapping("{id}/finalReportInfo")
     public Tip getReportFileInfo(@PathVariable Long id) {
@@ -45,13 +44,13 @@ public class PlanningOrderActionEndpoint {
     }
 
     @ApiOperation(value = "助理上传总订单结案报告文件")
-    @PostMapping("/{id}/action/uploadFinalReport")
+    @PostMapping("/{id}/action/deliver")
     public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
         return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
     }
 
     @ApiOperation(value = "结算订单")
-    @GetMapping("/{id}/action/approve")
+    @GetMapping("/{id}/action/settle")
     public Tip advertiserApproveReport(@PathVariable Long id) {
         return SuccessTip.create(orderService.advertiserFinishOrder(id));
     }
