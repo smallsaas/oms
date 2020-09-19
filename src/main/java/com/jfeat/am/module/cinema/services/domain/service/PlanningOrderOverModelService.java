@@ -22,12 +22,6 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderService 
      */
     Boolean advertiserConfirmOrder(Long id);
 
-    /**
-     * 广告主拒绝订单
-     * @param id    - 订单id
-     * @return
-     */
-    Boolean advertiserRejectOrder(Long id);
 
 
     /**

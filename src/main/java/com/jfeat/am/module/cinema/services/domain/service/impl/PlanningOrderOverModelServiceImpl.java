@@ -60,14 +60,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
         return getMasterMapper().update(null,luw) > 0;
     }
 
-    @Override
-    public Boolean advertiserRejectOrder(Long id) {
-        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
-                .set(PlanningOrder::getStatus, OrderStatusEnum.REJECTED.getValue())
-                .eq(PlanningOrder::getId, id);
-        // TODO 记录日志
-        return getMasterMapper().update(null,luw) > 0;
-    }
+
 
     @Override
     public Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO) {
