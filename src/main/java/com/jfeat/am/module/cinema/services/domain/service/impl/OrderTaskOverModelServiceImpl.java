@@ -47,7 +47,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean deliverOrderTask(Long id) {
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
+                .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_DELIVER.getValue())
                 .eq(OrderTask::getId, id);
 
         // TODO 记录日志
@@ -69,7 +70,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
-                .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
                 .eq(OrderTask::getId, id);
         // TODO 记录日志
         return getMasterMapper().update(null, luw) > 0;
@@ -79,7 +80,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     public Boolean withdrawReportFile(Long id) {
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
                 .eq(OrderTask::getId, id);
         // TODO 记录日志
@@ -92,7 +93,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         List<String> avaliableStatusList = Arrays.asList(
                 OrderTaskStatusEnum.TO_BE_DELIVER.getValue(),
                 /* OrderTaskStatusEnum.CONFIRMED.getValue(), */
-                OrderTaskStatusEnum.TO_BE_VERIFY.getValue());
+                OrderTaskStatusEnum.DELIVERED.getValue());
         // 更新子订单状态为已废除
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue())
