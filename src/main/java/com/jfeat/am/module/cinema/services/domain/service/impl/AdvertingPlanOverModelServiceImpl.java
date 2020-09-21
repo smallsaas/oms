@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
@@ -67,7 +68,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
         // TODO 获取当前广告主
-        Advertiser advertiser = advertiserQueryService.getByOrgId(/*JWTKit.getOrgId()*/1L);
+        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getOrgId()))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
         // 拷贝
         AdvertingPlan advertingPlan = new AdvertingPlan();
