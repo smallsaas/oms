@@ -122,8 +122,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         order.setAdvertiserId(advertingPlan.getAdvertiserId());
         order.setAssistantId(advertingPlan.getAssistantId());
         // TODO 根据时间控制状态
-        /*order.setStatus(OrderStatusEnum.EXECUTING.getValue());*/
-        order.setOrderNumber(OrderStatusEnum.TO_BE_VERIFY.getValue());
+        order.setStatus(OrderStatusEnum.EXECUTING.getValue());
+        /* order.setOrderNumber(OrderStatusEnum.TO_BE_VERIFY.getValue()); */
         order.setReleaseStartTime(advertingPlan.getReleaseStartTime());
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
         orderService.createMaster(order);

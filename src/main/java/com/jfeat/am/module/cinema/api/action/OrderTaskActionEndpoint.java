@@ -25,14 +25,14 @@ public class OrderTaskActionEndpoint {
     @Resource
     OrderTaskOverModelService orderTaskService;
 
-    @ApiOperation(value = "商务助理确认订单")
+    @ApiOperation(value = "商务助理下发订单")
     @GetMapping("/{id}/action/confirm")
     public Tip confirmOrderTask(@PathVariable Long id) {
         return SuccessTip.create(orderTaskService.confirmOrderTask(id));
     }
 
     @ApiOperation(value = "影院方上传子订单结案")
-    @PostMapping("/{id}/action/provide")
+    @PostMapping("/{id}/action/upload")
     public Tip completeOrderTask(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileDTO) {
         return SuccessTip.create(orderTaskService.cinemaUploadReportFile(id, reportFileDTO));
     }

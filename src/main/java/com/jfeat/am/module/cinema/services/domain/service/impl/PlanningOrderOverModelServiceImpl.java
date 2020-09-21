@@ -47,6 +47,8 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
                 .set(PlanningOrder::getStatus, OrderStatusEnum.ABOLISHED.getValue())
                 .eq(PlanningOrder::getId, id);
+        // TODO 判断子订单状态
+
         // TODO 记录日志
         return getMasterMapper().update(null,luw) > 0;
     }
@@ -68,11 +70,11 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
         // 检查订单所有子订单是否为已结案状态
-        if (!checkOrderTasksVerified(id)) {
+        /*if (!checkOrderTasksVerified(id)) {
             throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
-        }
+        }*/
         // 更新订单状态为待确认
-        planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
+        /*planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());*/
         planningOrder.setReportFileName(reportFileUpDTO.getFileName());
         planningOrder.setReportFileUrl(reportFileUpDTO.getFileUrl());
         // TODO 记录日志
@@ -80,7 +82,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
     }
 
     @Override
-    public Boolean testProvide(Long id) {
+    public Boolean provideOrder(Long id) {
         PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
@@ -90,6 +92,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
         }
         // 更新订单状态为待确认
         planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
+        // TODO 记录日志
         return updateMaster(planningOrder) > 0;
     }
 
@@ -103,7 +106,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderServiceI
                 .eq(PlanningOrder::getId, id);
         getMasterMapper().update(null, luw);
 
-        // 更新订单下所有子订单状态为已完成,并 检查子订单是否为已结案状态
+        // 更新订单下所有子订单状态为已完成,并检查子订单是否为已结案状态
         if (!checkOrderTasksVerified(id)) {
             throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
         }

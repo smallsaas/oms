@@ -31,11 +31,11 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderService 
     Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO);
 
     /**
-     * 测试上传结案
-     * @param id
+     * 提交订单结案
+     * @param id    - 订单id
      * @return
      */
-    Boolean testProvide(Long id);
+    Boolean provideOrder(Long id);
 
     /**
      * 结算订单

@@ -5,7 +5,6 @@ import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModel
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,20 +31,23 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.cancelPlanningOrder(id));
     }
 
-    @ApiOperation(value = "广告主确认订单")
+    @ApiOperation(value = "广告主确认订单结案")
     @PostMapping("/{id}/action/confirm")
     public Tip advertiserConfirm(@PathVariable Long id) {
         return SuccessTip.create(orderService.advertiserConfirmOrder(id));
     }
 
     @ApiOperation(value = "助理上传总订单结案报告文件")
-    @PostMapping("/{id}/action/provide")
-    public Tip uploadFinalReport(@PathVariable Long id, @RequestBody(required = false) ReportFileUploadDTO reportFileUpDTO) {
-        // TODO 测试上传结案报告
-        // return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
-        return SuccessTip.create(orderService.testProvide(id));
+    @PostMapping("/{id}/action/upload")
+    public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
+        return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
     }
 
+    @ApiOperation(value = "助理提交结案")
+    @PostMapping("/{id}/action/provide")
+    public Tip provideReport(@PathVariable Long id) {
+        return SuccessTip.create(orderService.provideOrder(id));
+    }
 
     @ApiOperation(value = "结算订单")
     @GetMapping("/{id}/action/settle")
