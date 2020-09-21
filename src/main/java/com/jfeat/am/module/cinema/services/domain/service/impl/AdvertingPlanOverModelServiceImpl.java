@@ -79,6 +79,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
         advertingPlan.setAdvertiserId(advertiserId);
         advertingPlan.setAssistantId(advertiser.getAssistantId());
         advertingPlan.setOrgId(advertiser.getOrgId());
+        advertingPlan.setStatus(PlanStatusEnum.TO_BE_REVIEWED.getValue());
         affect += createMaster(advertingPlan);
 
         // 计划和素材的关联
