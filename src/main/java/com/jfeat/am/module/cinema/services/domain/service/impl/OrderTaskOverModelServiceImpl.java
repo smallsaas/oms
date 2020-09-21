@@ -45,7 +45,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
-    public Boolean confirmOrderTask(Long id) {
+    public Boolean deliverOrderTask(Long id) {
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
                 .eq(OrderTask::getId, id);
@@ -90,7 +90,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     public Boolean cancelOrderTask(Long id) {
         // 可取消的子订单状态
         List<String> avaliableStatusList = Arrays.asList(
-                OrderTaskStatusEnum.TO_BE_CONFIRM.getValue(),
+                OrderTaskStatusEnum.TO_BE_DELIVER.getValue(),
                 /* OrderTaskStatusEnum.CONFIRMED.getValue(), */
                 OrderTaskStatusEnum.TO_BE_VERIFY.getValue());
         // 更新子订单状态为已废除

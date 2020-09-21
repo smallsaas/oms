@@ -181,7 +181,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
             orderTask.setBudget(budget);
             orderTask.setCinemaId(cinema.getId());
-            orderTask.setStatus(OrderTaskStatusEnum.TO_BE_CONFIRM.getValue());
+            orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
             orderTaskList.add(orderTask);
         }
         return orderTaskList;

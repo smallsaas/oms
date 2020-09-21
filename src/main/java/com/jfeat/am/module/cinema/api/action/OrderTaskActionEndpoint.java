@@ -26,9 +26,9 @@ public class OrderTaskActionEndpoint {
     OrderTaskOverModelService orderTaskService;
 
     @ApiOperation(value = "商务助理下发订单")
-    @GetMapping("/{id}/action/confirm")
-    public Tip confirmOrderTask(@PathVariable Long id) {
-        return SuccessTip.create(orderTaskService.confirmOrderTask(id));
+    @GetMapping("/{id}/action/deliver")
+    public Tip deliverOrderTask(@PathVariable Long id) {
+        return SuccessTip.create(orderTaskService.deliverOrderTask(id));
     }
 
     @ApiOperation(value = "影院方上传子订单结案")

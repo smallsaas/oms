@@ -12,7 +12,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum OrderTaskStatusEnum {
 
-    TO_BE_CONFIRM("TO_BE_CONFIRM", "待下发"),
+    TO_BE_DELIVER("TO_BE_DELIVER", "待下发"),
     /*------------ 此状态保留 ------------------*/
     /* CONFIRMED("CONFIRMED", "已下发-待投放"), */
     /*---------------------------------------*/
