@@ -34,7 +34,7 @@
             <if test="query.filmStatus != null">
                 <choose>
                     <when test="query.filmStatus == 'ON_SCREEN'">
-                        <![CDATA[AND (MONTH(schedule.film_start_time) <= MONTH(CURDATE()) AND MONTH(schedule.film_end_time)> MONTH(CURDATE()))]]>
+                        <![CDATA[AND (MONTH(schedule.film_start_time) <= MONTH(CURDATE()) AND MONTH(schedule.film_end_time) >= MONTH(CURDATE()))]]>
                     </when>
                     <when test="query.filmStatus == 'BE_SOON'">
                         <![CDATA[AND MONTH(schedule.film_start_time) > MONTH(CURDATE()) ]]>
