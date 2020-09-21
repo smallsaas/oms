@@ -167,6 +167,13 @@
         <if test="record.budget != null and record.budget>0 ">
             AND ca_adverting_plan.budget LIKE CONCAT('%',#{record.budget},'%')
         </if>
+        <if test="record.timeSlot != null and record.timeSlot!= ''">
+            AND ca_adverting_plan.time_slot LIKE CONCAT('%',#{record.timeSlot},'%')
+        </if>
+
+        <if test="record.releaseType != null and record.releaseType!= ''">
+            AND ca_adverting_plan.release_type LIKE CONCAT('%',#{record.releaseType},'%')
+        </if>
 
         <if test="record.releaseStartTime != null and record.releaseStartTime>0 ">
             AND ca_adverting_plan.release_start_time LIKE CONCAT('%',#{record.releaseStartTime},'%')

@@ -12,6 +12,6 @@ import com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel;
  * @since 2020-09-10
  * Master: ca_adverting_plan
    */
-public interface CRUDAdvertingPlanService  extends CRUDServiceOverModel<AdvertingPlan,AdvertingPlanModel> {
+public interface CRUDAdvertingPlanOverModelService extends CRUDServiceOverModel<AdvertingPlan,AdvertingPlanModel> {
 
 }

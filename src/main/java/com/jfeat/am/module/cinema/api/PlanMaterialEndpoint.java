@@ -134,9 +134,6 @@ public class PlanMaterialEndpoint {
         record.setId(id);
         record.setPlanId(planId);
         record.setMaterialId(materialId);
-        record.setCreateTime(createTime);
-        record.setUpdateTime(updateTime);
-        record.setNote(note);
         page.setRecords(queryPlanMaterialDao.findPlanMaterialPage(page, record, search, orderBy, null, null));
 
         return SuccessTip.create(page);

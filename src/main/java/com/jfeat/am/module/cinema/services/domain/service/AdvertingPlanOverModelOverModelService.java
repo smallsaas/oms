@@ -2,12 +2,12 @@ package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
-import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingPlanService;
+import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingPlanOverModelService;
 
 /**
  * Created by vincent on 2017/10/19.
  */
-public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanService {
+public interface AdvertingPlanOverModelOverModelService extends CRUDAdvertingPlanOverModelService {
 
     /**
      * 获取不同状态下广告计划数量

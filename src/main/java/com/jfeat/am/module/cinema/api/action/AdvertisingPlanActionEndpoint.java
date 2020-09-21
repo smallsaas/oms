@@ -1,7 +1,7 @@
 package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
-import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
@@ -23,7 +23,7 @@ import javax.annotation.Resource;
 public class AdvertisingPlanActionEndpoint {
 
     @Resource
-    AdvertingPlanOverModelService advertingPlanService;
+    AdvertingPlanOverModelOverModelService advertingPlanService;
 
     @ApiOperation(value = "获取不同状态下的广告计划数量")
     @GetMapping("/counts")

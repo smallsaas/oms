@@ -47,34 +47,12 @@ public class PlanMaterial extends Model<PlanMaterial> {
      */
     private Long materialId;
 
-    /**
-     * 创建时间
-     */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date createTime;
-
-    /**
-     * 更新时间
-     */
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private Date updateTime;
-
-    /**
-     * 备注
-     */
-    private String note;
-
     public static final String ID = "id";
 
     public static final String PLAN_ID = "plan_id";
 
     public static final String MATERIAL_ID = "material_id";
 
-    public static final String CREATE_TIME = "create_time";
-
-    public static final String UPDATE_TIME = "update_time";
-
-    public static final String NOTE = "note";
 
     @Override
     protected Serializable pkVal() {

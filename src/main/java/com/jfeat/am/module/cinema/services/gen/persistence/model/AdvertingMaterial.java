@@ -78,6 +78,12 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
     private Date updateTime;
 
     /**
+     * 其他路径
+     */
+    private String anotherResourceUrl;
+
+
+    /**
      * 璇存槑 澶囨敞
      */
     private String note;
@@ -100,6 +106,8 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
 
     public static final String NOTE = "note";
 
+    public static final String ANOTHER_RESOURCE_URL = "another_resource_url";
+
     @Override
     protected Serializable pkVal() {
         return this.id;
@@ -113,9 +121,14 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
                 ", orgTag='" + orgTag + '\'' +
                 ", name='" + name + '\'' +
                 ", fileUrl='" + fileUrl + '\'' +
+                ", advertiserResourceUrl='" + advertiserResourceUrl + '\'' +
+                ", advertiserResourcePassword='" + advertiserResourcePassword + '\'' +
+                ", assistantResourceUrl='" + assistantResourceUrl + '\'' +
+                ", assistantResourcePassword='" + assistantResourcePassword + '\'' +
                 ", delFlag='" + delFlag + '\'' +
                 ", createTime=" + createTime +
                 ", updateTime=" + updateTime +
+                ", anotherResourceUrl='" + anotherResourceUrl + '\'' +
                 ", note='" + note + '\'' +
                 '}';
     }

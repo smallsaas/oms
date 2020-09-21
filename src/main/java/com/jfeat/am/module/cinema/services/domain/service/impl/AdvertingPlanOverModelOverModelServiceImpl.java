@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -13,13 +14,12 @@ import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
-import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
+import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,13 +42,13 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @Service("AdvertingPlanOverModelService")
-public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceImpl implements AdvertingPlanOverModelService {
+public class AdvertingPlanOverModelOverModelServiceImpl extends CRUDAdvertingPlanOverModelServiceImpl implements AdvertingPlanOverModelOverModelService {
 
     @Resource
     QueryAdvertingPlanDao queryAdvertingPlanDao;
 
     @Resource
-    PlanningOrderOverModelService orderService;
+    PlanningOrderOverModelOverModelService orderService;
 
     @Resource
     AdvertiserQueryService advertiserQueryService;
@@ -80,8 +80,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
         // 拷贝
-        AdvertingPlan advertingPlan = new AdvertingPlan();
-        BeanUtils.copyProperties(advertisingPlanDTO, advertingPlan);
+        AdvertingPlan advertingPlan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
         // TODO 计划编号
         advertingPlan.setPlanNumber(IdNumberUtil.generateIdNumber());
         advertingPlan.setAdvertiserId(advertiserId);

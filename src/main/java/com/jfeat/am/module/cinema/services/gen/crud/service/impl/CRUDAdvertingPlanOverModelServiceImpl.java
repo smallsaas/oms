@@ -3,16 +3,10 @@ package com.jfeat.am.module.cinema.services.gen.crud.service.impl;
 
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.*;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.plus.FIELD;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanCinema;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanFilmMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanFilm;
-import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingPlanService;
+import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingPlanOverModelService;
 import org.springframework.stereotype.Service;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -33,7 +27,7 @@ import com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel;
  */
 
 @Service
-public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<AdvertingPlan, AdvertingPlanModel> implements CRUDAdvertingPlanService {
+public class CRUDAdvertingPlanOverModelServiceImpl extends CRUDServiceOverModelImpl<AdvertingPlan, AdvertingPlanModel> implements CRUDAdvertingPlanOverModelService {
 
 
     @Resource
@@ -55,8 +49,102 @@ public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<Adver
         return AdvertingPlanModel.class;
     }
 
+    @Resource
+    private CinemaMapper cinemaMapper;
+
+    private final static String cinemaFieldName = "ca_plan_cinema::plan_id:cinema_id";
+
+    private final static String cinemaKeyName = "cinemas";
+
+
+    // relation mapper (one many peer)
+    @Resource
+    private PlanCinemaMapper planCinemaMapper;
+
+
+
 
     @Resource
+    private AdvertingMaterialMapper advertingMaterialMapper;
+
+    private final static String advertingMaterialFieldName = "ca_plan_material::plan_id:material_id";
+
+    private final static String advertingMaterialKeyName = "advertingMaterials";
+
+
+    // relation mapper (one many peer)
+    @Resource
+    private PlanMaterialMapper planMaterialMapper;
+
+
+
+    @Override
+    protected String[] slaveFieldNames() {
+        return new String[]{
+                cinemaKeyName
+
+                ,advertingMaterialKeyName
+
+        };
+    }
+
+    @Override
+    protected FIELD onSlaveFieldItem(String field) {
+
+
+
+        if (field.compareTo(cinemaKeyName) == 0) {
+            FIELD _field = new FIELD();
+            _field.setItemKeyName(field);
+            _field.setItemFieldName(cinemaFieldName);
+            _field.setItemClassName(Cinema.class);
+            _field.setItemMapper(cinemaMapper);
+            // one many by peer
+            _field.setItemRelationMapper(planCinemaMapper);
+            _field.setItemRelationClassName(PlanCinema.class);
+
+            return _field;
+        }
+
+
+
+
+        else if (field.compareTo(advertingMaterialKeyName) == 0) {
+            FIELD _field = new FIELD();
+            _field.setItemKeyName(field);
+            _field.setItemFieldName(advertingMaterialFieldName);
+            _field.setItemClassName(AdvertingMaterial.class);
+            _field.setItemMapper(advertingMaterialMapper);
+            // one many by peer
+            _field.setItemRelationMapper(planMaterialMapper);
+            _field.setItemRelationClassName(PlanMaterial.class);
+
+            return _field;
+        }
+
+
+
+        throw new BusinessException(BusinessCode.BadRequest);
+    }
+
+
+    @Override
+    protected String[] childFieldNames() {
+        return new String[]{
+        };
+    }
+
+    @Override
+    protected FIELD onChildFieldItem(String field) {
+
+        throw new BusinessException(BusinessCode.BadRequest);
+    }
+
+
+
+
+
+    /*@Resource
     private PlanCinemaMapper planCinemaMapper;
     private final static String planCinemaFieldName = "plan_id";
 
@@ -131,7 +219,7 @@ public class CRUDAdvertingPlanServiceImpl extends CRUDServiceOverModelImpl<Adver
     protected FIELD onChildFieldItem(String field) {
 
         throw new BusinessException(BusinessCode.BadRequest);
-    }
+    }*/
 
 
 }
