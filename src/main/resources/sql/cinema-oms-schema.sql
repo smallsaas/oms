@@ -29,6 +29,7 @@ CREATE TABLE `ca_adverting_material` (
   `assistant_resource_url` varchar(255) DEFAULT NULL COMMENT '商务人员主云盘地址',
   `assistant_resource_password` varchar(255) DEFAULT NULL COMMENT '商务人员云盘密码',
   `file_url` varchar(255) DEFAULT NULL COMMENT '素材url',
+  `another_resource_url` varchar(255) DEFAULT NULL COMMENT '其他方式',
   `del_flag` char(1) DEFAULT 0 COMMENT '删除状态（0-未删除，1-已删除）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -223,6 +224,7 @@ CREATE TABLE `ca_billing_strategy` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT NULL  COMMENT '更新时间',
   PRIMARY KEY (`id`)
+  UNIQUE (`city_level`,`box_office`,`time_slot`,`release_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 DROP TABLE IF EXISTS `ca_plan_cinema`;
@@ -230,5 +232,16 @@ CREATE TABLE `ca_plan_cinema` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `cinema_id` bigint(20) NOT NULL COMMENT '影院id',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- ----------------------------
+-- Table structure for ca_order_material_relation
+-- ----------------------------
+DROP TABLE IF EXISTS `ca_order_material_relation`;
+CREATE TABLE `ca_order_material_relation` (
+  `id` bigint(20) NOT NULL,
+  `order_id` bigint(20) NOT NULL COMMENT '总订单id',
+  `material_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
