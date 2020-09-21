@@ -24,7 +24,7 @@
     <select id="listAtCinema" resultMap="BaseResultMap">
         SELECT film.*
         FROM ca_film AS film
-        LEFT JOIN ca_film_schedule AS schedule ON film.id = schedule.film_id
+        LEFT JOIN ca_film_schedule AS schedule ON film.name = schedule.film_name
         <where>
             <if test="query.name != null and query.name != ''">
                 AND film.name LIKE CONCAT('%',#{query.name},'%')
@@ -42,7 +42,7 @@
                 </choose>
             </if>
         </where>
-        GROUP BY film.id
+        GROUP BY film.name
     </select>
 
 </mapper>
