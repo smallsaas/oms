@@ -34,7 +34,7 @@ public class AdvertisingPlanDTO {
     /**
      * 投放类型(贴片， 按场次)
      */
-    @NotNull(message = "广告那些不能为空")
+    @NotNull(message = "广告投放类型不能为空")
     @ApiModelProperty(value = "广告类型(贴片， 按场次)")
     String releaseType;
 
