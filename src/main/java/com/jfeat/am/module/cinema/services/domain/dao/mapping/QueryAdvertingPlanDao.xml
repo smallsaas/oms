@@ -215,4 +215,23 @@
         GROUP BY ca_adverting_plan.id
         ORDER BY ca_adverting_plan.create_time DESC
     </select>
+
+    <resultMap id="planCountMap" type="com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO">
+        <result column="total" property="total"/>
+        <result column="to_be_reviewed" property="toBeReviewed"/>
+        <result column="review_approved" property="reviewApproved"/>
+        <result column="order_placed" property="orderPlaced"/>
+        <result column="abolished" property="abolished"/>
+    </resultMap>
+    <select id="queryPlanCountVO" resultMap="planCountMap">
+        SELECT
+        COUNT(*) AS total,
+        COUNT(status = 'TO_BE_REVIEWED' OR NULL) AS to_be_reviewed,
+        COUNT(status = 'REVIEW_APPROVED' OR NULL) AS review_approved,
+        COUNT(status = 'ORDER_PLACED' OR NULL) AS order_placed,
+        COUNT(status = 'ABOLISHED' OR NULL) AS abolished
+        FROM ca_adverting_plan
+    </select>
+
+
 </mapper>

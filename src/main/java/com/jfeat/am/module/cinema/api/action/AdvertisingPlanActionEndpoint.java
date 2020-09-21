@@ -25,6 +25,12 @@ public class AdvertisingPlanActionEndpoint {
     @Resource
     AdvertingPlanOverModelService advertingPlanService;
 
+    @ApiOperation(value = "获取不同状态下的广告计划数量")
+    @GetMapping("/counts")
+    public Tip getPlanCounts() {
+        return SuccessTip.create(advertingPlanService.getPlanCounts());
+    }
+
     @ApiOperation(value = "广告计划审核通过")
     @PostMapping("/{id}/action/approve")
     public Tip advertisingPlanApprove(@PathVariable Long id) {

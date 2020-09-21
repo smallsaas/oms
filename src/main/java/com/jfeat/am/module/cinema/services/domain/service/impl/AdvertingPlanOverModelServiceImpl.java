@@ -1,6 +1,5 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
-import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -11,6 +10,8 @@ import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
+import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
@@ -28,7 +29,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.BinaryOperator;
 import java.util.stream.Collectors;
 
 /**
@@ -43,6 +43,9 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service("AdvertingPlanOverModelService")
 public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceImpl implements AdvertingPlanOverModelService {
+
+    @Resource
+    QueryAdvertingPlanDao queryAdvertingPlanDao;
 
     @Resource
     PlanningOrderOverModelService orderService;
@@ -62,6 +65,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanServiceI
     @Resource
     BillingStrategyService billingStrategyService;
 
+
+    @Override
+    public PlanCountVO getPlanCounts() {
+        return queryAdvertingPlanDao.queryPlanCountVO();
+    }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
