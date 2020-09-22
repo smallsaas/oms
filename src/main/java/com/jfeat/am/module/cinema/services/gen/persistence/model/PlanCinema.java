@@ -20,7 +20,6 @@ import java.io.Serializable;
  * @since 2020-09-10
  */
 @Data
-@AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 @TableName("ca_plan_cinema")
 public class PlanCinema extends Model<PlanCinema> {
@@ -39,6 +38,13 @@ public class PlanCinema extends Model<PlanCinema> {
      * 影院id
      */
     private Long cinemaId;
+
+    public PlanCinema() {}
+
+    public PlanCinema(Long planId, Long cinemaId) {
+        this.planId = planId;
+        this.cinemaId = cinemaId;
+    }
 
 
     public static final String ID = "id";

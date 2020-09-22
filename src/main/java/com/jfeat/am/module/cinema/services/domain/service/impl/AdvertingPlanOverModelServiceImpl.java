@@ -98,7 +98,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 计划和影院的关联
         List<Long> cinemaIds = advertisingPlanDTO.getCinemaIds();
         List<PlanCinema> planCinemas = cinemaIds.stream()
-                .map(id -> new PlanCinema(null, planId, id))
+                .map(id -> new PlanCinema(planId, id))
                 .collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
 
