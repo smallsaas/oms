@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Film;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 
@@ -30,6 +31,11 @@ public class OrderTaskRecord extends OrderTask{
      * 电影院详细地址
      */
     private String cinemaAddress;
+
+    /**
+     * 店小二名称
+     */
+    private String assistantName;
 
 
 
@@ -64,5 +70,13 @@ public class OrderTaskRecord extends OrderTask{
 
     public void setCinemaAddress(String cinemaAddress) {
         this.cinemaAddress = cinemaAddress;
+    }
+
+    public String getAssistantName() {
+        return assistantName;
+    }
+
+    public void setAssistantName(String assistantName) {
+        this.assistantName = assistantName;
     }
 }

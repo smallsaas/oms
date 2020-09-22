@@ -99,6 +99,7 @@ public class OrderTaskEndpoint {
             CinemaModel queryCinemaModel = queryCinemaDao.queryMasterModel(orderTaskModel.getCinemaId());
             orderTaskModel.setCinemaName(queryCinemaModel.getName());
         }
+
         if (entity != null) {
             return SuccessTip.create(/*entity.toJSONObject()*/orderTaskModel);
         } else {

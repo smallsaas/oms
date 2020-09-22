@@ -26,12 +26,18 @@
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
         ca_film.name AS filmName,
-        ca_film.cover AS filmCover
+        ca_film.cover AS filmCover,
+        <!--商务-->
+        t_sys_user.name AS assistantName
         FROM ca_order_task
         LEFT JOIN
         ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
         LEFT JOIN
         ca_film ON ca_film.id = ca_order_task.film_id
+        LEFT JOIN
+        ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
+        LEFT JOIN
+        t_sys_user ON t_sys_user.id = ca_planning_order.assistant_id
         <if test="record.orgId > 0">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>

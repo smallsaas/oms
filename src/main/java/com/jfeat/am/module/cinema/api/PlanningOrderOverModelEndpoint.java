@@ -4,10 +4,8 @@ package com.jfeat.am.module.cinema.api;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertiserDao;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -59,11 +57,11 @@ import javax.annotation.Resource;
 
 @Api("Order")
 @RequestMapping("/api/crud/order/orders")
-public class PlanningOrderEndpoint {
+public class PlanningOrderOverModelEndpoint {
 
 
     @Resource
-    PlanningOrderOverModelService orderService;
+    PlanningOrderOverModelOverModelService planningOrderOverModelService;
 
     @Resource
     QueryPlanningOrderDao queryPlanningOrderDao;
@@ -80,18 +78,24 @@ public class PlanningOrderEndpoint {
     @GetMapping("/{id}")
     @ApiOperation(value = "查看 Order", response = PlanningOrderModel.class)
     public Tip getOrder(@PathVariable Long id) {
+        CRUDObject<PlanningOrderModel> entity = planningOrderOverModelService.retrieveMaster(id, null, null, null);
+        if (entity != null) {
+            return SuccessTip.create(entity.toJSONObject());
+        } else {
+            return SuccessTip.create();
+        }
 //        CRUDObject<PlanningOrderModel> entity = orderService.retrieveMaster(id, null, null, null);
 //        PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
-        PlanningOrderModel planningOrderModel = queryPlanningOrderDao.queryMasterModel(id);
+//        PlanningOrderModel planningOrderModel = queryPlanningOrderDao.queryMasterModel(id);
 //      planningOrderModel.setAdvertingPlan(queryPlanningOrderModel.getAdvertingPlan());
 //      planningOrderModel.setAdvertiser(queryPlanningOrderModel.getAdvertiser());
 //      planningOrderModel.setMaterials(queryPlanningOrderModel.getMaterials());
 //        planningOrderModel.setAssistantName(queryPlanningOrderModel.getAssistantName());
-        if (planningOrderModel != null) {
-            return SuccessTip.create(/*entity.toJSONObject()*/planningOrderModel);
-        } else {
-            return SuccessTip.create();
-        }
+//        if (planningOrderModel != null) {
+//            return SuccessTip.create(/*entity.toJSONObject()*/planningOrderModel);
+//        } else {
+//            return SuccessTip.create();
+//        }
     }
 
     @BusinessLog(name = "Order", value = "create Order")
@@ -102,7 +106,7 @@ public class PlanningOrderEndpoint {
 
         Integer affected = 0;
         try {
-            affected = orderService.createMaster(entity, null, null, null);
+            affected = planningOrderOverModelService.createMaster(entity, null, null, null);
 
         } catch (DuplicateKeyException e) {
             throw new BusinessException(BusinessCode.DuplicateKey);
@@ -117,7 +121,7 @@ public class PlanningOrderEndpoint {
     @ApiOperation(value = "修改 Order", response = PlanningOrderModel.class)
     public Tip updateOrder(@PathVariable Long id, @RequestBody PlanningOrderModel entity) {
         entity.setId(id);
-        return SuccessTip.create(orderService.updateMaster(entity, null, null, null));
+        return SuccessTip.create(planningOrderOverModelService.updateMaster(entity, null, null, null));
     }
 
     @BusinessLog(name = "Order", value = "delete Order")
@@ -125,7 +129,7 @@ public class PlanningOrderEndpoint {
     @DeleteMapping("/{id}")
     @ApiOperation("删除 Order")
     public Tip deleteOrder(@PathVariable Long id) {
-        return SuccessTip.create(orderService.deleteMaster(id));
+        return SuccessTip.create(planningOrderOverModelService.deleteMaster(id));
     }
 
     @Permission(OrderPermission.ORDER_VIEW)
@@ -155,7 +159,7 @@ public class PlanningOrderEndpoint {
                            @RequestParam(name = "orgId", required = false) Long orgId,
                            @RequestParam(name = "orgTag", required = false) String orgTag,
                            @RequestParam(name = "planId", required = false) Long planId,
-                           @RequestParam(name = "name", required = false) String name,
+                           @RequestParam(name = "advertingName", required = false) String advertingName,
                            @RequestParam(name = "orderNumber", required = false) String orderNumber,
                            @RequestParam(name = "fee", required = false) BigDecimal fee,
                            @DateTimeFormat(pattern="yyyy-MM-dd")
@@ -192,7 +196,7 @@ public class PlanningOrderEndpoint {
         }
         record.setOrgTag(orgTag);
         record.setPlanId(planId);
-        record.setAdvertingName(name);
+        record.setAdvertingName(advertingName);
         record.setOrderNumber(orderNumber);
         record.setFee(fee);
         record.setReleaseStartTime(releaseStartTime);

@@ -67,12 +67,12 @@ public class PlanningOrderModel extends PlanningOrder {
     /**
      * 素材
      */
-    private List<AdvertingMaterialVO> materials;
+//    private List<AdvertingMaterialVO> materials;
 
     /**
      * 电影院
      */
-    private List<AdvertingCinemaVO> cinemas;
+//    private List<AdvertingCinemaVO> cinemas;
 
     /**
      * 店小二
@@ -94,6 +94,10 @@ public class PlanningOrderModel extends PlanningOrder {
      * 场次
      */
     private Integer round;
+
+    private List<AdvertingMaterial> advertingMaterials;
+    private List<Cinema> cinemas;
+    private List<OrderTask> orderTasks;
 
 
     public String getPlanNumber() {
@@ -176,6 +180,7 @@ public class PlanningOrderModel extends PlanningOrder {
         this.address = address;
     }
 
+/*
     public List<AdvertingMaterialVO> getMaterials() {
         return materials;
     }
@@ -191,6 +196,7 @@ public class PlanningOrderModel extends PlanningOrder {
     public void setCinemas(List<AdvertingCinemaVO> cinemas) {
         this.cinemas = cinemas;
     }
+*/
 
     public String getAssistantName() {
         return assistantName;
@@ -224,5 +230,21 @@ public class PlanningOrderModel extends PlanningOrder {
     @Override
     public void setRound(Integer round) {
         this.round = round;
+    }
+
+    public List<AdvertingMaterial> getAdvertingMaterials() {
+        return advertingMaterials;
+    }
+
+    public void setAdvertingMaterials(List<AdvertingMaterial> advertingMaterials) {
+        this.advertingMaterials = advertingMaterials;
+    }
+
+    public List<Cinema> getCinemas() {
+        return cinemas;
+    }
+
+    public void setCinemas(List<Cinema> cinemas) {
+        this.cinemas = cinemas;
     }
 }

@@ -13,6 +13,6 @@ import com.jfeat.crud.plus.CRUDServiceOverModel;
  * @since 2020-09-10
  * Master: ca_order
  */
-public interface CRUDPlanningOrderService extends CRUDServiceOverModel<PlanningOrder, PlanningOrderModel> {
+public interface CRUDPlanningOrderOverModelService extends CRUDServiceOverModel<PlanningOrder, PlanningOrderModel> {
 
 }

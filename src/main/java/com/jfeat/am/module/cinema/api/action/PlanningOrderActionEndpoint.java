@@ -1,7 +1,7 @@
 package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
@@ -23,7 +23,7 @@ import javax.annotation.Resource;
 public class PlanningOrderActionEndpoint {
 
     @Resource
-    PlanningOrderOverModelService orderService;
+    PlanningOrderOverModelOverModelService orderService;
 
     @ApiOperation(value = "取消订单")
     @PostMapping("/{id}/action/cancel")
