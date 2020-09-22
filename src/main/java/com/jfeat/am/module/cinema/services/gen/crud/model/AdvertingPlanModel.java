@@ -16,6 +16,7 @@ public class AdvertingPlanModel extends AdvertingPlan{
      */
     private List<Cinema> cinemas;
 
+    private List<String> cities;
 
     /**
      * 已选素材
@@ -142,5 +143,13 @@ public class AdvertingPlanModel extends AdvertingPlan{
 
     public void setRound(Integer round) {
         this.round = round;
+    }
+
+    public List<String> getCities() {
+        return cities;
+    }
+
+    public void setCities(List<String> cities) {
+        this.cities = cities;
     }
 }

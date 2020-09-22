@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.jfeat.am.common.annotation.Permission;
@@ -10,6 +11,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.model.AdvertingPlanRecord;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -27,7 +29,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
-import java.util.Date;
+import java.util.*;
 
 
 /**
@@ -77,10 +79,29 @@ public class AdvertingPlanOverModelEndpoint {
     @ApiOperation(value = "查看 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip getAdvertingPlan(@PathVariable Long id) {
         CRUDObject<AdvertingPlanModel> entity = advertingPlanOverModelService.retrieveMaster(id, null, null, null);
+
         if(entity!=null) {
             AdvertingPlanModel query = advertingPlanOverModelService.queryMasterModel(queryAdvertingPlanDao, id);
             entity.merge(new CRUDObject().from(query));
-            return SuccessTip.create(entity.toJSONObject());
+
+            AdvertingPlanModel advertingPlanModel = entity.toJavaObject(AdvertingPlanModel.class);
+
+            List<Cinema> cinemas = advertingPlanModel.getCinemas();
+            List<String> cities = new ArrayList<String>();
+
+            if(cinemas!=null){
+                for(Cinema cinema : cinemas){
+                    cities.add(cinema.getCity());
+                }
+            }
+            Set<String> citySet = new HashSet<String>();
+            citySet.addAll(cities);
+            cities.clear();
+            for(String city : citySet){
+                cities.add(city);
+            }
+            advertingPlanModel.setCities(cities);
+            return SuccessTip.create(advertingPlanModel);
         } else {
             return SuccessTip.create();
         }
