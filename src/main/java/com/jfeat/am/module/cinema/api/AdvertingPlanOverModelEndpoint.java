@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.alibaba.fastjson.JSONObject;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -76,8 +77,14 @@ public class AdvertingPlanOverModelEndpoint {
     @ApiOperation(value = "查看 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip getAdvertingPlan(@PathVariable Long id) {
         CRUDObject<AdvertingPlanModel> entity = advertingPlanOverModelService.retrieveMaster(id, null, null, null);
-        if (entity != null) {
-            return SuccessTip.create(entity.toJSONObject());
+        AdvertingPlanModel entityModel = entity.toJavaObject(AdvertingPlanModel.class);
+
+        AdvertingPlanModel advertingPlanModel = queryAdvertingPlanDao.queryMasterModel(id);
+        advertingPlanModel.setCinemas(entityModel.getCinemas());
+        advertingPlanModel.setMaterials(entityModel.getMaterials());
+
+        if (advertingPlanModel != null) {
+            return SuccessTip.create(advertingPlanModel);
         } else {
             return SuccessTip.create();
         }
