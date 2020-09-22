@@ -1,6 +1,5 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
-import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -20,6 +19,7 @@ import com.jfeat.am.module.cinema.util.IdNumberUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -80,7 +80,8 @@ public class AdvertingPlanOverModelOverModelServiceImpl extends CRUDAdvertingPla
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
         // 拷贝
-        AdvertingPlan advertingPlan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
+        AdvertingPlan advertingPlan = new AdvertingPlan();
+        BeanUtils.copyProperties(advertisingPlanDTO, advertingPlan);
         // TODO 计划编号
         advertingPlan.setPlanNumber(IdNumberUtil.generateIdNumber());
         advertingPlan.setAdvertiserId(advertiserId);
