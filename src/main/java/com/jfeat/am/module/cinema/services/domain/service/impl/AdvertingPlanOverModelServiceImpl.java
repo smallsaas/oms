@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
+import com.jfeat.am.module.cinema.services.biz.enums.CinemaBoxOfficeEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
@@ -194,7 +195,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
      */
     private BigDecimal calculateOrderTaskBudget(AdvertingPlan advertingPlan, Cinema cinema) {
         // TODO 通过城市级别、影院票房、广告位(时间段)、投放方式获取计费策略
-        BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), null,
+        BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), CinemaBoxOfficeEnum.getByValue(cinema.getTicket()).getValue(),
                 advertingPlan.getTimeSlot(), advertingPlan.getReleaseType());
         BillingStrategy strategy = billingStrategyService.queryAccurateBillingStrategy(query);
         if (strategy == null) {
