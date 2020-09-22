@@ -14,13 +14,13 @@ public class AdvertingPlanModel extends AdvertingPlan{
     /**
      * 已选影院
      */
-    private List<AdvertingCinemaVO> cinemas;
+    private List<Cinema> cinemas;
 
 
     /**
      * 已选素材
      */
-    private List<AdvertingMaterialVO> materials;
+    private List<AdvertingMaterial> materials;
 
     /**
      * 广告主名称
@@ -72,19 +72,19 @@ public class AdvertingPlanModel extends AdvertingPlan{
      */
     private Integer round;
 
-    public List<AdvertingCinemaVO> getCinemas() {
+    public List<Cinema> getCinemas() {
         return cinemas;
     }
 
-    public void setCinemas(List<AdvertingCinemaVO> cinemas) {
+    public void setCinemas(List<Cinema> cinemas) {
         this.cinemas = cinemas;
     }
 
-    public List<AdvertingMaterialVO> getMaterials() {
+    public List<AdvertingMaterial> getMaterials() {
         return materials;
     }
 
-    public void setMaterials(List<AdvertingMaterialVO> materials) {
+    public void setMaterials(List<AdvertingMaterial> materials) {
         this.materials = materials;
     }
 
