@@ -6,6 +6,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertiserDao;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -79,23 +80,13 @@ public class PlanningOrderOverModelEndpoint {
     @ApiOperation(value = "查看 Order", response = PlanningOrderModel.class)
     public Tip getOrder(@PathVariable Long id) {
         CRUDObject<PlanningOrderModel> entity = planningOrderOverModelService.retrieveMaster(id, null, null, null);
-        if (entity != null) {
+        if(entity!=null){
+            PlanningOrderModel query = planningOrderOverModelService.queryMasterModel(queryPlanningOrderDao,id);
+            entity.merge(new CRUDObject().from(query));
             return SuccessTip.create(entity.toJSONObject());
         } else {
             return SuccessTip.create();
         }
-//        CRUDObject<PlanningOrderModel> entity = orderService.retrieveMaster(id, null, null, null);
-//        PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
-//        PlanningOrderModel planningOrderModel = queryPlanningOrderDao.queryMasterModel(id);
-//      planningOrderModel.setAdvertingPlan(queryPlanningOrderModel.getAdvertingPlan());
-//      planningOrderModel.setAdvertiser(queryPlanningOrderModel.getAdvertiser());
-//      planningOrderModel.setMaterials(queryPlanningOrderModel.getMaterials());
-//        planningOrderModel.setAssistantName(queryPlanningOrderModel.getAssistantName());
-//        if (planningOrderModel != null) {
-//            return SuccessTip.create(/*entity.toJSONObject()*/planningOrderModel);
-//        } else {
-//            return SuccessTip.create();
-//        }
     }
 
     @BusinessLog(name = "Order", value = "create Order")

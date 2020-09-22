@@ -59,7 +59,7 @@
     </sql>
 
     <select id="queryMasterModel" resultMap="AdvertingPlanModelMap">
-       SELECT ca_adverting_plan.*,
+       SELECT /*ca_adverting_plan.*,*/
        <!--广告素材-->
       /* ca_adverting_material.id AS material_id,
        ca_adverting_material.name AS material_name,

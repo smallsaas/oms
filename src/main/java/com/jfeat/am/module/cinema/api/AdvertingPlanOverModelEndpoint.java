@@ -77,24 +77,13 @@ public class AdvertingPlanOverModelEndpoint {
     @ApiOperation(value = "查看 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip getAdvertingPlan(@PathVariable Long id) {
         CRUDObject<AdvertingPlanModel> entity = advertingPlanOverModelService.retrieveMaster(id, null, null, null);
-        AdvertingPlanModel entityModel = entity.toJavaObject(AdvertingPlanModel.class);
-
-        AdvertingPlanModel advertingPlanModel = queryAdvertingPlanDao.queryMasterModel(id);
-        advertingPlanModel.setCinemas(entityModel.getCinemas());
-        advertingPlanModel.setMaterials(entityModel.getMaterials());
-
-        if (advertingPlanModel != null) {
-            return SuccessTip.create(advertingPlanModel);
+        if(entity!=null) {
+            AdvertingPlanModel query = advertingPlanOverModelService.queryMasterModel(queryAdvertingPlanDao, id);
+            entity.merge(new CRUDObject().from(query));
+            return SuccessTip.create(entity.toJSONObject());
         } else {
             return SuccessTip.create();
         }
-//        CRUDObject<AdvertingPlanModel> entity = advertingPlanService.retrieveMaster(id, null, null, null);
-//          AdvertingPlanModel advertingPlanModel = queryAdvertingPlanDao.queryMasterModel(id);
-//        if (advertingPlanModel != null) {
-//            return SuccessTip.create(/*entity.toJSONObject()*/advertingPlanModel);
-//        } else {
-//            return SuccessTip.create();
-//        }
     }
 
     @BusinessLog(name = "AdvertingPlan", value = "update AdvertingPlan")
