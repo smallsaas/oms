@@ -32,6 +32,9 @@ public enum CinemaBoxOfficeEnum {
     }
 
     public static CinemaBoxOfficeEnum getByValue(BigDecimal value) {
+        if (value == null) {
+            return null;
+        }
         // 超过1500万
         if (CommonConstant.FIFTEEN_MILLION.compareTo(value) <  0)  {
             return MORE_THAN_FIFTEEN_MILLION;
