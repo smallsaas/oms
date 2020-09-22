@@ -4,6 +4,7 @@ package com.jfeat.am.module.cinema.api;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryCinemaDao;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.CinemaModel;
+import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -94,14 +95,16 @@ public class OrderTaskEndpoint {
     @ApiOperation(value = "查看 OrderTask", response = OrderTaskModel.class)
     public Tip getOrderTask(@PathVariable Long id) {
         CRUDObject<OrderTaskModel> entity = orderTaskService.retrieveMaster(id, null, null, null);
-        OrderTaskModel orderTaskModel = entity.toJavaObject(OrderTaskModel.class);
+/*        OrderTaskModel orderTaskModel = entity.toJavaObject(OrderTaskModel.class);
         if(orderTaskModel.getCinemaId()!=null) {
             CinemaModel queryCinemaModel = queryCinemaDao.queryMasterModel(orderTaskModel.getCinemaId());
             orderTaskModel.setCinemaName(queryCinemaModel.getName());
-        }
+        }*/
 
         if (entity != null) {
-            return SuccessTip.create(/*entity.toJSONObject()*/orderTaskModel);
+            OrderTaskModel query = orderTaskService.queryMasterModel(queryOrderTaskDao,id);
+            entity.merge(new CRUDObject().from(query));
+            return SuccessTip.create(entity.toJSONObject());
         } else {
             return SuccessTip.create();
         }

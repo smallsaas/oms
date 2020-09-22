@@ -10,19 +10,103 @@
          t_sys_org.right_num >= children.left_num and t_sys_org.id=#{record.orgId} order by t_sys_org.node_level ASC
     </sql>
 
-    <select id="queryMasterModel" resultType="OrderTaskModel">
-       SELECT ca_order_task.*,
+    <resultMap id="ModelResultMap" type="com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel">
+    <id column="id" property="id" />
+    <result column="org_id" property="orgId" />
+    <result column="org_tag" property="orgTag" />
+    <result column="planning_order_id" property="planningOrderId" />
+    <result column="task_number" property="taskNumber" />
+    <result column="cinema_id" property="cinemaId" />
+    <result column="film_id" property="filmId"/>
+    <result column="budget" property="budget"/>
+    <result column="round" property="round"/>
+    <result column="room_number" property="roomNumber"/>
+    <result column="film_start_date" property="filmStartDate"/>
+    <result column="film_end_date" property="filmEndDate"/>
+    <result column="report_file_name" property="reportFileName"/>
+    <result column="report_file_url" property="reportFileUrl"/>
+    <result column="status" property="status" />
+    <result column="create_time" property="createTime" />
+
+    <!--广告计划-->
+    <result column="plan_number" property="planNumber" />
+    <result column="name" property="advertingName" />
+    <result column="type" property="type" />
+    <result column="release_type" property="releaseType"/>
+    <result column="duration" property="duration" />
+    <result column="time_slot" property="timeSlot" />
+
+    <!--广告主信息-->
+    <!--<result column="company_name" property="companyName" />
+    <result column="advertiser_name" property="advertiserName" />
+    <result column="contact_phone" property="contactPhone" />
+    <result column="address" property="address" />-->
+    <!--销售助理-->
+    <!--<result column="assistant_name" property="assistantName" />-->
+    <!--电影院-->
+    <result column="cinema_name" property="cinemaName" />
+    <result column="cinema_addreaa" property="cinemaAddreaa" />
+    <!--电影-->
+    <result column="film_name" property="filmName" />
+    <result column="film_cover" property="filmCover" />
+     <!--<collection property="materials" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
+         <id column="material_id" property="materialId" />
+         <result column="material_name" property="materialName" />
+         <result column="file_url" property="fileUrl" />
+         <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
+         <result column="advertiser_resource_password" property="advertiserResourcePassword"/>
+         <result column="assistant_resource_url" property="assistantResourceUrl"/>
+         <result column="assistant_resource_password" property="assistantResourcePassword"/>
+         <result column="del_flag" property="delFlag" />
+     </collection>-->
+</resultMap>
+
+    <select id="queryMasterModel" resultMap="ModelResultMap">
+       SELECT <!--ca_order_task.*,-->
+        <!--广告计划-->
+        ca_adverting_plan.plan_number,
+        ca_adverting_plan.name,
+        ca_adverting_plan.type,
+        ca_adverting_plan.release_type,
+        ca_adverting_plan.duration,
+        ca_adverting_plan.time_slot,
+        <!--广告素材-->
+        <!-- ca_adverting_material.id AS material_id,
+        ca_adverting_material.name AS material_name,
+        ca_adverting_material.file_url,
+        ca_adverting_material.advertiser_resource_url,
+        ca_adverting_material.advertiser_resource_password,
+        ca_adverting_material.assistant_resource_url,
+        ca_adverting_material.assistant_resource_password,
+        ca_adverting_material.del_flag,-->
+         <!--子订单关联电影院-->
+        ca_cinema.name AS cinema_name,
+        ca_cinema.address AS cinema_addrea,
+        <!--子订单关联电影-->
+        ca_film.name AS film_name,
+        ca_film.cover AS film_cover
        FROM ca_order_task
-
+       LEFT JOIN
+       ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
+       LEFT JOIN
+       ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+       LEFT JOIN
+       ca_order_material_relation ON ca_order_material_relation.order_id = ca_planning_order.id
+       LEFT JOIN
+       ca_adverting_material ON ca_adverting_material.id = ca_order_material_relation.material_id
+       LEFT JOIN
+       ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
+       LEFT JOIN
+       ca_film ON ca_film.id = ca_order_task.film_id
        WHERE ca_order_task.id=#{id}
-       GROUP BY ca_order_task.id
-    </select>
+        GROUP BY ca_order_task.id
+     </select>
 
 
-    <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
-        SELECT
-        ca_order_task.*,
-      <!--  <include refid="Base_Column_List"/>-->
+     <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
+         SELECT
+         ca_order_task.*,
+       <!--  <include refid="Base_Column_List"/>-->
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
         ca_film.name AS filmName,

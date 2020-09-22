@@ -13,6 +13,7 @@
         <result column="film_id" property="filmId"/>
         <result column="budget" property="budget"/>
         <result column="round" property="round"/>
+        <result column="room_number" property="roomNumber"/>
         <result column="film_start_date" property="filmStartDate"/>
         <result column="film_end_date" property="filmEndDate"/>
         <result column="report_file_name" property="reportFileName"/>
@@ -24,7 +25,7 @@
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
         id, org_id, org_tag, planning_order_id, task_number, report_file_url, report_file_name
-        cinema_id, budget, round, film_start_date, film_end_date, status,create_time
+        cinema_id, budget, round,room_number, film_start_date, film_end_date, status,create_time
     </sql>
 
 </mapper>
