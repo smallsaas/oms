@@ -48,7 +48,7 @@ public class AdvertingPlanOverModelOverModelServiceImpl extends CRUDAdvertingPla
     QueryAdvertingPlanDao queryAdvertingPlanDao;
 
     @Resource
-    PlanningOrderOverModelOverModelService orderService;
+    PlanningOrderOverModelService orderService;
 
     @Resource
     AdvertiserQueryService advertiserQueryService;

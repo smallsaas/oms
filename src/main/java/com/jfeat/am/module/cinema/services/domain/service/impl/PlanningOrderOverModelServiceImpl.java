@@ -6,7 +6,7 @@ import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
@@ -34,7 +34,7 @@ import java.util.function.Predicate;
 
 @Slf4j
 @Service("planningOrderService")
-public class PlanningOrderOverModelOverModelServiceImpl extends CRUDPlanningOrderOverModelServiceImpl implements PlanningOrderOverModelOverModelService {
+public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverModelServiceImpl implements PlanningOrderOverModelService {
 
     @Resource
     OrderTaskOverModelService orderTaskService;

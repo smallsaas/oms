@@ -4,7 +4,7 @@ package com.jfeat.am.module.cinema.api;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertiserDao;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -61,7 +61,7 @@ public class PlanningOrderOverModelEndpoint {
 
 
     @Resource
-    PlanningOrderOverModelOverModelService planningOrderOverModelService;
+    PlanningOrderOverModelService planningOrderOverModelService;
 
     @Resource
     QueryPlanningOrderDao queryPlanningOrderDao;

@@ -39,10 +39,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import java.util.Date;
-// ca_film
-// serviceOnly
-// false
-// ${cfg.slave1}
 
 /**
  * <p>

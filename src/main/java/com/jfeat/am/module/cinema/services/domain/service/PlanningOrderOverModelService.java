@@ -6,7 +6,7 @@ import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderOve
 /**
  * Created by vincent on 2017/10/19.
  */
-public interface PlanningOrderOverModelOverModelService extends CRUDPlanningOrderOverModelService {
+public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverModelService {
 
     /**
      * 取消订单
