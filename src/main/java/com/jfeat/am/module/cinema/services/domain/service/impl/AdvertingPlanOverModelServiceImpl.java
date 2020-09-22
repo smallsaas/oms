@@ -198,6 +198,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             orderTask.setBudget(budget);
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
+            orderTask.setFilmId(advertingPlan.getFilmId());
+            orderTask.setRound(CommonConstant.DEFAULT_ROUNDS);
+            orderTask.setFilmStartDate(advertingPlan.getReleaseStartTime());
+            orderTask.setFilmEndDate(advertingPlan.getReleaseEndTime());
             orderTaskList.add(orderTask);
         }
         return orderTaskList;
@@ -208,10 +212,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
      * @return
      */
     private BigDecimal calculateOrderTaskBudget(AdvertingPlan advertingPlan, Cinema cinema) {
-        // TODO 通过城市级别、影院票房、广告位(时间段)、投放方式获取计费策略
         //票房级别
         String ticketLevel = Optional.ofNullable(CinemaBoxOfficeEnum.getByValue(cinema.getTicket()))
                 .map(CinemaBoxOfficeEnum::getValue).orElse(null);
+        // TODO 通过城市级别、影院票房、广告位(时间段)、投放方式获取计费策略
         BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), ticketLevel,
                 advertingPlan.getTimeSlot(), advertingPlan.getReleaseType());
         BillingStrategy strategy = billingStrategyService.queryAccurateBillingStrategy(query);
