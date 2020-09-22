@@ -97,7 +97,7 @@ public class PlanningOrderModel extends PlanningOrder {
 
     private List<AdvertingMaterial> advertingMaterials;
 //    private List<Cinema> cinemas;
-    private List<OrderTask> orderTasks;
+//    private List<OrderTask> orderTasks;
 
 
     public String getPlanNumber() {
@@ -246,11 +246,11 @@ public class PlanningOrderModel extends PlanningOrder {
         this.cinemas = cinemas;
     }*/
 
-    public List<OrderTask> getOrderTasks() {
+ /*   public List<OrderTask> getOrderTasks() {
         return orderTasks;
     }
 
     public void setOrderTasks(List<OrderTask> orderTasks) {
         this.orderTasks = orderTasks;
-    }
+    }*/
 }

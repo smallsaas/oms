@@ -59,21 +59,22 @@
     </sql>
 
     <select id="queryMasterModel" resultMap="AdvertingPlanModelMap">
-       SELECT /*ca_adverting_plan.*,*/
+       SELECT <!--ca_adverting_plan.*,-->
        <!--广告素材-->
-      /* ca_adverting_material.id AS material_id,
-       ca_adverting_material.name AS material_name,
-       ca_adverting_material.file_url,
-       ca_adverting_material.advertiser_resource_url,
-       ca_adverting_material.advertiser_resource_password,
-       ca_adverting_material.assistant_resource_url,
-       ca_adverting_material.assistant_resource_password,
-       ca_adverting_material.del_flag,*/
-        <!--广告计划关联电影-->
-      /* ca_cinema.id AS cinema_id,
-       ca_cinema.name AS cinema_name,
-       ca_cinema.city,*/
-        <!--总订单编号-->
+        <!--
+        ca_adverting_material.id AS material_id,
+        ca_adverting_material.name AS material_name,
+        ca_adverting_material.file_url,
+        ca_adverting_material.advertiser_resource_url,
+        ca_adverting_material.advertiser_resource_password,
+        ca_adverting_material.assistant_resource_url,
+        ca_adverting_material.assistant_resource_password,
+        ca_adverting_material.del_flag,-->
+         <!--广告计划关联电影-->
+        <!--ca_cinema.id AS cinema_id,
+        ca_cinema.name AS cinema_name,
+        ca_cinema.city,-->
+         <!--总订单编号-->
        ca_planning_order.order_number,
         <!--销售助理-->
        t_sys_user.name AS assistant_name,
@@ -82,14 +83,14 @@
         <!--电影名称-->
        ca_film.name AS film_name
        FROM ca_adverting_plan
-       /*LEFT JOIN
+       <!--LEFT JOIN
        ca_plan_cinema ON ca_plan_cinema.plan_id = ca_adverting_plan.id
        LEFT JOIN
        ca_cinema ON ca_cinema.id = ca_plan_cinema.cinema_id
        LEFT JOIN
        ca_plan_material ON ca_plan_material.plan_id = ca_adverting_plan.id
        LEFT JOIN
-       ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id  AND ca_adverting_material.del_flag =0*/
+       ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id  AND ca_adverting_material.del_flag =0-->
        LEFT JOIN
        ca_planning_order ON ca_planning_order.plan_id = ca_adverting_plan.id
        LEFT JOIN
