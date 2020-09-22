@@ -27,7 +27,7 @@ public class PlanOperateLog extends Model<PlanOperateLog> {
 
     private static final long serialVersionUID = 1L;
 
-    public PlanOperateLog() {};
+    public PlanOperateLog() {}
 
     public PlanOperateLog(Long planId, Long operator, String status, String note) {
         this.planId = planId;
