@@ -7,7 +7,7 @@ import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingPlanOve
 /**
  * Created by vincent on 2017/10/19.
  */
-public interface AdvertingPlanOverModelOverModelService extends CRUDAdvertingPlanOverModelService {
+public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanOverModelService {
 
     /**
      * 获取不同状态下广告计划数量

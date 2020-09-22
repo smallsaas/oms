@@ -7,7 +7,7 @@ import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.am.module.cinema.api.permission.AdvertingPlanPermission;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.model.AdvertingPlanRecord;
-import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -45,7 +45,7 @@ public class AdvertingPlanOverModelEndpoint {
 
 
     @Resource
-    AdvertingPlanOverModelOverModelService advertingPlanOverModelService;
+    AdvertingPlanOverModelService advertingPlanOverModelService;
 //    AdvertingPlanOverModelService advertingPlanService;
 
     @Resource

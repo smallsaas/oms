@@ -42,7 +42,7 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @Service("AdvertingPlanOverModelService")
-public class AdvertingPlanOverModelOverModelServiceImpl extends CRUDAdvertingPlanOverModelServiceImpl implements AdvertingPlanOverModelOverModelService {
+public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverModelServiceImpl implements AdvertingPlanOverModelService {
 
     @Resource
     QueryAdvertingPlanDao queryAdvertingPlanDao;
