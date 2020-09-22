@@ -110,7 +110,8 @@ public class AdvertingPlanOverModelOverModelServiceImpl extends CRUDAdvertingPla
         List<OrderTask> orderTaskList = createOrderTask(advertingPlan);
         // 计算总预算
         BigDecimal totalBudget = orderTaskList.stream()
-                .map(OrderTask::getBudget).reduce(BigDecimal::add).get();
+                .map(OrderTask::getBudget).reduce(BigDecimal::add)
+                .orElseThrow(() -> new BusinessException(BusinessCode.CodeBase, "计算预算异常！"));
 
         // 创建订单
         PlanningOrder order = new PlanningOrder();
@@ -205,9 +206,9 @@ public class AdvertingPlanOverModelOverModelServiceImpl extends CRUDAdvertingPla
                 advertingPlan.getReleaseStartTime(), advertingPlan.getReleaseEndTime(), true));
         BigDecimal roomNumber = new BigDecimal(cinema.getRoomNumber());
 
-        log.debug("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
+        log.info("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
         BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
-        log.debug("子订单预算计算值： {}", budget);
+        log.info("子订单预算计算值： {}", budget);
         return budget;
     }
 
