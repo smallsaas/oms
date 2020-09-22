@@ -91,10 +91,12 @@
         <if test="endTime != null">
             <![CDATA[AND ca_adverting_material.end_time <= DATE(#{endTime)]]>
         </if>
-        <!--
     <if test="search != null and search != ''">
-        OR ca_adverting_material.name LIKE CONCAT('%',#{search},'%')
+        AND (ca_adverting_material.name LIKE CONCAT('%',#{search},'%')
+             OR ca_adverting_material.advertiser_resource_url LIKE CONCAT('%',#{search},'%')
+             OR ca_adverting_material.assistant_resource_url LIKE CONCAT('%',#{search},'%')
+             OR ca_adverting_material.another_resource_url LIKE CONCAT('%',#{search},'%')
+             )
     </if>
-    -->
     </select>
 </mapper>
