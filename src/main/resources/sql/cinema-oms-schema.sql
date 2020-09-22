@@ -246,4 +246,16 @@ CREATE TABLE `ca_order_material_relation` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+DROP TABLE IF EXISTS `ca_plan_operate_log`;
+CREATE TABLE `ca_plan_operate_log` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `plan_id` bigint(20) DEFAULT NULL COMMENT '计划id',
+  `operator` bigint(20) DEFAULT NULL COMMENT '操作人',
+  `status` varchar(255) DEFAULT NULL COMMENT '状态',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `note` varchar(255) DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
