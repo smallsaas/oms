@@ -1,10 +1,12 @@
 package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.domain.service.OrderOperateLogService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +26,9 @@ public class PlanningOrderActionEndpoint {
 
     @Resource
     PlanningOrderOverModelService orderService;
+
+    @Resource
+    OrderOperateLogService orderOperateLogService;
 
     @ApiOperation(value = "取消订单")
     @PostMapping("/{id}/action/cancel")
@@ -53,6 +58,12 @@ public class PlanningOrderActionEndpoint {
     @GetMapping("/{id}/action/settle")
     public Tip advertiserApproveReport(@PathVariable Long id) {
         return SuccessTip.create(orderService.advertiserFinishOrder(id));
+    }
+
+    @ApiModelProperty(value = "获取主订单状态操作日志")
+    @GetMapping("/{id}/operateLog")
+    public Tip getOperateLog(@PathVariable Long id) {
+        return SuccessTip.create(orderOperateLogService.listOperateLogByOrderId(id));
     }
 
 }
