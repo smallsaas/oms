@@ -69,17 +69,20 @@
         <if test="record.cinemaId != null and record.cinemaId>0 ">
             AND ca_order_task.cinema_id LIKE CONCAT('%',#{record.cinemaId},'%')
         </if>
+        <if test="record.cinemaName != null and record.cinemaName!= ''">
+            AND ca_cinema.name LIKE CONCAT('%',#{record.cinemaName},'%')
+        </if>
         <if test="record.status != null and record.status!= ''">
             AND ca_order_task.status LIKE CONCAT('%',#{record.status},'%')
         </if>
-        <if test="record.createTime != null  ">
+      <!--  <if test="record.createTime != null  ">
         AND ca_order_task.create_time LIKE CONCAT('%',#{record.createTime},'%')
-    </if>
+    </if>-->
         <if test="startTime != null">
-            <![CDATA[AND ca_order_task.start_time >= DATE(#{startTime})]]>
+            <![CDATA[AND ca_order_task.create_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_order_task.end_time <= DATE(#{endTime)]]>
+            <![CDATA[AND ca_order_task.create_time <= DATE(#{endTime})]]>
         </if>
         <!--
     <if test="search != null and search != ''">
