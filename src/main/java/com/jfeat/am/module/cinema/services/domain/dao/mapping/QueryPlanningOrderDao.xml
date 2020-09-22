@@ -40,7 +40,7 @@
 
         <result column="assistant_name" property="assistantName" />
         <result column="film_name" property="filmName" />
-        <collection property="materials" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
+        <!--<collection property="materials" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
             <id column="material_id" property="materialId" />
             <result column="material_name" property="materialName" />
             <result column="file_url" property="fileUrl" />
@@ -54,7 +54,7 @@
             <id column="cinema_id" property="cinemaId" />
             <result column="cinema_name" property="cinemaName" />
             <result column="city" property="city" />
-        </collection>
+        </collection>-->
     </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">

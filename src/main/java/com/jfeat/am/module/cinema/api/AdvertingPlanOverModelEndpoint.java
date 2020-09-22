@@ -7,7 +7,7 @@ import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.am.module.cinema.api.permission.AdvertingPlanPermission;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.model.AdvertingPlanRecord;
-import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -41,11 +41,12 @@ import java.util.Date;
 
 @Api("AdvertingPlan")
 @RequestMapping("/api/crud/advertingPlan/advertingPlans")
-public class AdvertingPlanEndpoint {
+public class AdvertingPlanOverModelEndpoint {
 
 
     @Resource
-    AdvertingPlanOverModelService advertingPlanService;
+    AdvertingPlanOverModelOverModelService advertingPlanOverModelService;
+//    AdvertingPlanOverModelService advertingPlanService;
 
     @Resource
     QueryAdvertingPlanDao queryAdvertingPlanDao;
@@ -58,7 +59,9 @@ public class AdvertingPlanEndpoint {
 
         Integer affected = 0;
         try {
-            affected = advertingPlanService.createMaster(entity, null, null, null);
+            affected = advertingPlanOverModelService.createMaster(entity, null, null, null);
+
+//            affected = advertingPlanService.createMaster(entity, null, null, null);
 
         } catch (DuplicateKeyException e) {
             throw new BusinessException(BusinessCode.DuplicateKey);
@@ -72,13 +75,19 @@ public class AdvertingPlanEndpoint {
     @GetMapping("/{id}")
     @ApiOperation(value = "查看 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip getAdvertingPlan(@PathVariable Long id) {
-//        CRUDObject<AdvertingPlanModel> entity = advertingPlanService.retrieveMaster(id, null, null, null);
-          AdvertingPlanModel advertingPlanModel = queryAdvertingPlanDao.queryMasterModel(id);
-        if (advertingPlanModel != null) {
-            return SuccessTip.create(/*entity.toJSONObject()*/advertingPlanModel);
+        CRUDObject<AdvertingPlanModel> entity = advertingPlanOverModelService.retrieveMaster(id, null, null, null);
+        if (entity != null) {
+            return SuccessTip.create(entity.toJSONObject());
         } else {
             return SuccessTip.create();
         }
+//        CRUDObject<AdvertingPlanModel> entity = advertingPlanService.retrieveMaster(id, null, null, null);
+//          AdvertingPlanModel advertingPlanModel = queryAdvertingPlanDao.queryMasterModel(id);
+//        if (advertingPlanModel != null) {
+//            return SuccessTip.create(/*entity.toJSONObject()*/advertingPlanModel);
+//        } else {
+//            return SuccessTip.create();
+//        }
     }
 
     @BusinessLog(name = "AdvertingPlan", value = "update AdvertingPlan")
@@ -87,7 +96,8 @@ public class AdvertingPlanEndpoint {
     @ApiOperation(value = "修改 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip updateAdvertingPlan(@PathVariable Long id, @RequestBody AdvertingPlanModel entity) {
         entity.setId(id);
-        return SuccessTip.create(advertingPlanService.updateMaster(entity, null, null, null));
+        return SuccessTip.create(advertingPlanOverModelService.updateMaster(entity, null, null, null));
+//        return SuccessTip.create(advertingPlanService.updateMaster(entity, null, null, null));
     }
 
     @BusinessLog(name = "AdvertingPlan", value = "delete AdvertingPlan")
@@ -95,7 +105,8 @@ public class AdvertingPlanEndpoint {
     @DeleteMapping("/{id}")
     @ApiOperation("删除 AdvertingPlan")
     public Tip deleteAdvertingPlan(@PathVariable Long id) {
-        return SuccessTip.create(advertingPlanService.deleteMaster(id));
+        return SuccessTip.create(advertingPlanOverModelService.deleteMaster(id));
+//        return SuccessTip.create(advertingPlanService.deleteMaster(id));
     }
 
     @Permission(AdvertingPlanPermission.ADVERTINGPLAN_VIEW)
@@ -108,11 +119,14 @@ public class AdvertingPlanEndpoint {
             @ApiImplicitParam(name = "id", dataType = "Long"),
             @ApiImplicitParam(name = "orgId", dataType = "Long"),
             @ApiImplicitParam(name = "orgTag", dataType = "String"),
+            @ApiImplicitParam(name = "filmId", dataType = "Long"),
             @ApiImplicitParam(name = "advertiserId", dataType = "Long"),
             @ApiImplicitParam(name = "assistantId", dataType = "Long"),
             @ApiImplicitParam(name = "planNumber", dataType = "String"),
             @ApiImplicitParam(name = "name", dataType = "String"),
             @ApiImplicitParam(name = "budget", dataType = "BigDecimal"),
+            @ApiImplicitParam(name = "timeSlot", dataType = "String"),
+            @ApiImplicitParam(name = "releaseType", dataType = "String"),
             @ApiImplicitParam(name = "releaseStartTime", dataType = "Date"),
             @ApiImplicitParam(name = "releaseEndTime", dataType = "Date"),
             @ApiImplicitParam(name = "type", dataType = "String"),
@@ -120,6 +134,7 @@ public class AdvertingPlanEndpoint {
             @ApiImplicitParam(name = "district", dataType = "String"),
             @ApiImplicitParam(name = "createdTime", dataType = "Date"),
             @ApiImplicitParam(name = "updateTime", dataType = "Date"),
+            @ApiImplicitParam(name = "applyTime", dataType = "Date"),
             @ApiImplicitParam(name = "note", dataType = "String"),
             @ApiImplicitParam(name = "status", dataType = "String"),
             @ApiImplicitParam(name = "reason", dataType = "String"),
@@ -133,11 +148,14 @@ public class AdvertingPlanEndpoint {
                                    @RequestParam(name = "id", required = false) Long id,
                                    @RequestParam(name = "orgId", required = false) Long orgId,
                                    @RequestParam(name = "orgTag", required = false) String orgTag,
+                                   @RequestParam(name = "filmId", required = false) Long filmId,
                                    @RequestParam(name = "advertiserId", required = false) Long advertiserId,
                                    @RequestParam(name = "assistantId", required = false) Long assistantId,
                                    @RequestParam(name = "planNumber", required = false) String planNumber,
                                    @RequestParam(name = "name", required = false) String name,
                                    @RequestParam(name = "budget", required = false) BigDecimal budget,
+                                   @RequestParam(name = "timeSlot", required = false) String timeSlot,
+                                   @RequestParam(name = "releaseType", required = false) String releaseType,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
                                        @RequestParam(name = "releaseStartTime", required = false) Date releaseStartTime,
                                    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -175,11 +193,14 @@ public class AdvertingPlanEndpoint {
             record.setOrgId(JWTKit.getOrgId());
         }
         record.setOrgTag(orgTag);
+        record.setFilmId(filmId);
         record.setAdvertiserId(advertiserId);
         record.setAssistantId(assistantId);
         record.setPlanNumber(planNumber);
         record.setName(name);
         record.setBudget(budget);
+        record.setTimeSlot(timeSlot);
+        record.setReleaseType(releaseType);
         record.setReleaseStartTime(releaseStartTime);
         record.setReleaseEndTime(releaseEndTime);
         record.setType(type);
