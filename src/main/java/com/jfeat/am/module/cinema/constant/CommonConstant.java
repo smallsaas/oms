@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.constant;
 
 import java.math.BigDecimal;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Created on 2020/9/16 6:51 下午.
@@ -23,4 +24,9 @@ public interface CommonConstant {
      * 1500万票房
      */
     BigDecimal FIFTEEN_MILLION = new BigDecimal(1500);
+
+    /**
+     * 时间格式化
+     */
+    DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 }

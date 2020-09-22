@@ -2,9 +2,11 @@ package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanOperateLogService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +26,9 @@ public class AdvertisingPlanActionEndpoint {
 
     @Resource
     AdvertingPlanOverModelService advertingPlanService;
+
+    @Resource
+    PlanOperateLogService planOperateLogService;
 
     @ApiOperation(value = "获取不同状态下的广告计划数量")
     @GetMapping("/counts")
@@ -53,6 +58,12 @@ public class AdvertisingPlanActionEndpoint {
     @PostMapping("/{id}/action/confirm")
     public Tip advertisingPlanCreateOrder(@PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.createOrderByPlanId(id));
+    }
+
+    @ApiModelProperty(value = "广告计划操作日志")
+    @GetMapping("/{id}/operateLog")
+    public Tip getPlanOperateLog(@PathVariable Long id) {
+        return SuccessTip.create(planOperateLogService.listOperateLogByPlanId(id));
     }
 
 

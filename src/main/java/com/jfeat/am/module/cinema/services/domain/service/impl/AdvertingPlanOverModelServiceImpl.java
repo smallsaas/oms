@@ -69,6 +69,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     BillingStrategyService billingStrategyService;
 
+    @Resource
+    PlanOperateLogService planOperateLogService;
+
 
     @Override
     public PlanCountVO getPlanCounts() {
@@ -109,6 +112,14 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .collect(Collectors.toList());
         planMaterialService.bulkAppendMasterList(planMaterials);
 
+        // 状态转换日志
+        LocalDateTime now = LocalDateTime.now();
+        // TODO 销售助理名称
+        String note = planOperateLogService.getCreateNote("张三", now);
+        PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
+                PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
+        planOperateLogService.createMaster(log);
+
         return affect;
     }
 
@@ -116,6 +127,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Transactional(rollbackFor = Exception.class)
     public Integer createOrderByPlanId(Long id) {
         Integer affect = 0;
+        LocalDateTime now = LocalDateTime.now();
         AdvertingPlan advertingPlan = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
         // 构建订单下子订单
@@ -147,6 +159,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 更新广告计划状态为已下单
         advertingPlan.setStatus(PlanStatusEnum.ORDER_PLACED.getValue());
         updateMaster(advertingPlan);
+        // 记录计划状态操作日志
+        String note = planOperateLogService.getOrderNote(now);
+        PlanOperateLog log = new PlanOperateLog(id, advertingPlan.getAdvertiserId(),
+                PlanStatusEnum.ORDER_PLACED.getValue(), note);
+        planOperateLogService.createMaster(log);
 
         // 创建子订单
         orderTaskList.forEach(v -> v.setPlanningOrderId(order.getId()));
@@ -155,14 +172,25 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public Boolean advertisingPlanApprove(Long id) {
         LocalDateTime now = LocalDateTime.now();
+        AdvertingPlan advertingPlan = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划！"));
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
                 .set(AdvertingPlan::getStatus, PlanStatusEnum.REVIEW_APPROVED.getValue())
                 .set(AdvertingPlan::getApplyTime, now)
                 .eq(AdvertingPlan::getId, id);
-        // TODO 记录日志
-        return getMasterMapper().update(null, luw) > 0;
+        if(getMasterMapper().update(null, luw) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase,"审核通过异常！");
+        }
+
+        // 记录计划状态操作日志
+        String note = planOperateLogService.getReviewPassNote(now);
+        PlanOperateLog log = new PlanOperateLog(id, advertingPlan.getAssistantId(),
+                PlanStatusEnum.REVIEW_APPROVED.getValue(), note);
+        planOperateLogService.createMaster(log);
+        return true;
     }
 
     @Override
