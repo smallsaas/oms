@@ -246,9 +246,4 @@ CREATE TABLE `ca_order_material_relation` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-CREATE TABLE `ca_order_cinema_relation` (
-  `id` bigint(20) NOT NULL,
-  `order_id` bigint(20) NOT NULL COMMENT '总订单id',
-  `cinema_id` bigint(20) DEFAULT NULL COMMENT '广告素材id',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
