@@ -123,7 +123,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 计算总预算
         BigDecimal totalBudget = orderTaskList.stream()
                 .map(OrderTask::getBudget).reduce(BigDecimal::add)
-                .orElseThrow(() -> new BusinessException(BusinessCode.CodeBase, "计算预算异常！"));
+                // TODO 计算总预算异常则设为0
+                .orElseGet(() -> {
+                    log.info("计算总预算异常！ planId: {}", id);
+                    return new BigDecimal(0);
+                });
 
         // 创建订单
         PlanningOrder order = new PlanningOrder();
@@ -209,7 +213,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 advertingPlan.getTimeSlot(), advertingPlan.getReleaseType());
         BillingStrategy strategy = billingStrategyService.queryAccurateBillingStrategy(query);
         if (strategy == null) {
-            throw new BusinessException(BusinessCode.CodeBase, "计算预算异常！");
+            // TODO 计费异常设置预算为0
+            log.info("计算预算异常！planId: {} cinemaId: {}", advertingPlan.getId(), cinema.getId());
+            return new BigDecimal(0);
+            // throw new BusinessException(BusinessCode.CodeBase, "计算预算异常！");
         }
         // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
         BigDecimal price = strategy.getPrice();
