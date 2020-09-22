@@ -150,10 +150,13 @@ public class OrderTaskEndpoint {
                                @RequestParam(name = "orgTag", required = false) String orgTag,
                                @RequestParam(name = "orderId", required = false) Long orderId,
                                @RequestParam(name = "taskNumber", required = false) String taskNumber,
+                               @RequestParam(name = "cinemaName", required = false) String cinemaName,
                                @RequestParam(name = "cinemaId", required = false) Long cinemaId,
                                @RequestParam(name = "status", required = false) String status,
-                               @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
-                                   @RequestParam(name = "createdTime", required = false) Date createdTime,
+    //                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    //                               @RequestParam(name = "createdTime", required = false) Date createdTime,
+                               @DateTimeFormat(pattern="yyyy-MM-dd")
+                               @RequestParam(name = "createTime", required = false) Date createTime[],
                                @RequestParam(name = "orderBy", required = false) String orderBy,
                                @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
@@ -180,8 +183,14 @@ public class OrderTaskEndpoint {
         record.setTaskNumber(taskNumber);
         record.setCinemaId(cinemaId);
         record.setStatus(status);
-        record.setCreateTime(createdTime);
-        page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy, null, null));
+        record.setCinemaName(cinemaName);
+//        record.setCreateTime(createdTime);
+        if(createTime!=null && createTime.length==2) {
+            page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy,  createTime[0],  createTime[1]));
+        }else{
+            page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy, null, null));
+
+        }
 
         return SuccessTip.create(page);
     }
