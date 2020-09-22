@@ -72,6 +72,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     PlanOperateLogService planOperateLogService;
 
+    @Resource
+    OrderOperateLogService orderOperateLogService;
+
 
     @Override
     public PlanCountVO getPlanCounts() {
@@ -155,6 +158,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         order.setReleaseStartTime(advertingPlan.getReleaseStartTime());
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
         orderService.createMaster(order);
+
+        // 记录订单状态日志
+        String orderNote = orderOperateLogService.getCreateOperateNote(now);
+        OrderOperateLog orderLog = new OrderOperateLog(order.getId(), advertingPlan.getAssistantId(),
+                OrderStatusEnum.EXECUTING.getValue(), orderNote);
+        orderOperateLogService.createMaster(orderLog);
 
         // 更新广告计划状态为已下单
         advertingPlan.setStatus(PlanStatusEnum.ORDER_PLACED.getValue());

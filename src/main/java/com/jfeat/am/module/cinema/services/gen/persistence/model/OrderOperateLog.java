@@ -27,6 +27,15 @@ public class OrderOperateLog extends Model<OrderOperateLog> {
 
     private static final long serialVersionUID = 1L;
 
+    public OrderOperateLog() {}
+
+    public OrderOperateLog(Long orderId, Long operator, String status, String note) {
+        this.orderId = orderId;
+        this.operator = operator;
+        this.status = status;
+        this.note = note;
+    }
+
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
