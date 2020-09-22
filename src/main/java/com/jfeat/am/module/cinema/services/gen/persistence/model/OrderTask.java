@@ -56,10 +56,10 @@ public class OrderTask extends Model<OrderTask> {
      */
     private Long filmId;
 
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd")
     private Date filmStartDate;
 
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern="yyyy-MM-dd")
     private Date filmEndDate;
 
     /**
