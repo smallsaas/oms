@@ -23,7 +23,7 @@
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
         id, org_id, org_tag, name, file_url,advertiser_resource_url,
-        advertiser_resource_password,assistant_resource_url,assistant_resource_password,another_resource_url
+        advertiser_resource_password,assistant_resource_url,assistant_resource_password,another_resource_url,
         del_flag, create_time, update_time, note
     </sql>
     <select id="findMaterialByPlanId"

@@ -247,4 +247,12 @@ public class PlanningOrderModel extends PlanningOrder {
     public void setCinemas(List<Cinema> cinemas) {
         this.cinemas = cinemas;
     }
+
+    public List<OrderTask> getOrderTasks() {
+        return orderTasks;
+    }
+
+    public void setOrderTasks(List<OrderTask> orderTasks) {
+        this.orderTasks = orderTasks;
+    }
 }

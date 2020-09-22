@@ -56,7 +56,7 @@ public class CRUDPlanningOrderOverModelServiceImpl extends CRUDServiceOverModelI
 
     private final static String orderTaskFieldName = "planning_order_id";
 
-    private final static String orderTaskKeyName = "items";
+    private final static String orderTaskKeyName = "orderTasks";
 
 
     @Resource
@@ -70,6 +70,7 @@ public class CRUDPlanningOrderOverModelServiceImpl extends CRUDServiceOverModelI
     // relation mapper (one many peer)
     @Resource
     private OrderMaterialRelationMapper orderMaterialRelationMapper;
+
 
 
     /*@Resource
@@ -105,7 +106,7 @@ public class CRUDPlanningOrderOverModelServiceImpl extends CRUDServiceOverModelI
             _field.setItemMapper(orderTaskMapper);
 
             return _field;
-        }else if (field.compareTo(advertingMaterialKeyName) == 0) {
+        } if (field.compareTo(advertingMaterialKeyName) == 0) {
             FIELD _field = new FIELD();
             _field.setItemKeyName(field);
             _field.setItemFieldName(advertingMaterialFieldName);
@@ -116,20 +117,7 @@ public class CRUDPlanningOrderOverModelServiceImpl extends CRUDServiceOverModelI
             _field.setItemRelationClassName(OrderMaterialRelation.class);
 
             return _field;
-        }/* else if(field.compareTo(cinemaKeyName) == 0) {
-            FIELD _field = new FIELD();
-            _field.setItemKeyName(field);
-            _field.setItemFieldName(cinemaFieldName);
-            _field.setItemClassName(Cinema.class);
-            _field.setItemMapper(cinemaMapper);
-            // one many by peer
-            _field.setItemRelationMapper(orderCinemaRelationMapper);
-            _field.setItemRelationClassName(OrderCinemaRelation.class);
-
-            return _field;
-        }*/
-
-
+        }
         throw new BusinessException(BusinessCode.BadRequest);
     }
 
