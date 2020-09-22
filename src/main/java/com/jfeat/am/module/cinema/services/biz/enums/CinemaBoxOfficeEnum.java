@@ -1,6 +1,6 @@
 package com.jfeat.am.module.cinema.services.biz.enums;
 
-//import com.jfeat.am.module.cinema.constant.CommonConstant;
+import com.jfeat.am.module.cinema.constant.CommonConstant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -33,13 +33,13 @@ public enum CinemaBoxOfficeEnum {
 
     public static CinemaBoxOfficeEnum getByValue(BigDecimal value) {
         // 超过1500万
-   /*     if (CommonConstant.FIFTEEN_MILLION.compareTo(value) <  0)  {
+        if (CommonConstant.FIFTEEN_MILLION.compareTo(value) <  0)  {
             return MORE_THAN_FIFTEEN_MILLION;
         }
         // 超过800万
         if (CommonConstant.EIGHT_MILLION.compareTo(value) < 0) {
             return MORE_THAN_EIGHT_MILLION;
-        }*/
+        }
         //
         return EIGHT_MILLION;
     }
