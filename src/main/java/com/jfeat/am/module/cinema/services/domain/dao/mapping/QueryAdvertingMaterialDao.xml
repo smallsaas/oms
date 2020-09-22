@@ -4,7 +4,7 @@
     <sql id="Base_Column_List">
     ca_adverting_material.id, ca_adverting_material.org_id AS orgId, ca_adverting_material.org_tag AS orgTag, ca_adverting_material.name,
     ca_adverting_material.advertiser_resource_url AS advertiserResourceUrl,ca_adverting_material.advertiser_resource_password AS advertiserResourcePassword,ca_adverting_material.assistant_resource_url AS assistantResourceUrl,ca_adverting_material.assistant_resource_password AS assistantResourcePassword,
-    ca_adverting_material.another_resource_url AS anotherResourceUrl ca_adverting_material.file_url AS fileUrl, ca_adverting_material.del_flag AS delFlag, ca_adverting_material.create_time AS createTime, ca_adverting_material.update_time AS updateTime, ca_adverting_material.note,
+    ca_adverting_material.another_resource_url AS anotherResourceUrl, ca_adverting_material.file_url AS fileUrl, ca_adverting_material.del_flag AS delFlag, ca_adverting_material.create_time AS createTime, ca_adverting_material.update_time AS updateTime, ca_adverting_material.note,
     </sql>
 
     <sql id="QueryOwnedOrgIds">
