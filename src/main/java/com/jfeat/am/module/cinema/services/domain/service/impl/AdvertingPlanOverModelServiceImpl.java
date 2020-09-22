@@ -209,7 +209,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
      */
     private BigDecimal calculateOrderTaskBudget(AdvertingPlan advertingPlan, Cinema cinema) {
         // TODO 通过城市级别、影院票房、广告位(时间段)、投放方式获取计费策略
-        BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), CinemaBoxOfficeEnum.getByValue(cinema.getTicket()).getValue(),
+        //票房级别
+        String ticketLevel = Optional.ofNullable(CinemaBoxOfficeEnum.getByValue(cinema.getTicket()))
+                .map(CinemaBoxOfficeEnum::getValue).orElse(null);
+        BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), ticketLevel,
                 advertingPlan.getTimeSlot(), advertingPlan.getReleaseType());
         BillingStrategy strategy = billingStrategyService.queryAccurateBillingStrategy(query);
         if (strategy == null) {
