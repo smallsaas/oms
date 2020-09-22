@@ -59,7 +59,7 @@
     </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
-       SELECT /*ca_planning_order.*,*/
+       SELECT <!--ca_planning_order.*,-->
         <!--广告计划-->
        ca_adverting_plan.plan_number,
        ca_adverting_plan.name,
@@ -72,15 +72,15 @@
        ca_advertiser.contact_name AS advertiser_name,
        ca_advertiser.contact_phone,
        ca_advertiser.address,
-        <!--广告素材-->
-  /*     ca_adverting_material.id AS material_id,
+        <!--广告素材
+        ca_adverting_material.id AS material_id,
        ca_adverting_material.name AS material_name,
        ca_adverting_material.file_url,
        ca_adverting_material.advertiser_resource_url,
        ca_adverting_material.advertiser_resource_password,
        ca_adverting_material.assistant_resource_url,
        ca_adverting_material.assistant_resource_password,
-       ca_adverting_material.del_flag,*/
+       ca_adverting_material.del_flag,-->
         <!--广告计划关联电影院-->
        ca_cinema.id AS cinema_id,
        ca_cinema.name AS cinema_name,
@@ -92,10 +92,10 @@
        FROM ca_planning_order
        LEFT JOIN
        ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
-       /*LEFT JOIN
+       <!--LEFT JOIN
        ca_plan_material ON ca_plan_material.plan_id = ca_adverting_plan.id
        LEFT JOIN
-       ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id  AND ca_adverting_material.del_flag =0*/
+       ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id  AND ca_adverting_material.del_flag =0-->
        LEFT JOIN
        ca_advertiser ON ca_advertiser.id = ca_planning_order.advertiser_id
        LEFT JOIN
@@ -114,7 +114,6 @@
    <!-- <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
         SELECT ca_planning_order.*,
         FROM ca_planning_order
-
        WHERE ca_planning_order.id=#{id}
        GROUP BY ca_planning_order.id
     </select>-->
