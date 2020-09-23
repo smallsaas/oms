@@ -88,6 +88,10 @@ public class PlanningOrderModel extends PlanningOrder {
      * 电影名称
      */
     private String filmName;
+    /**
+     * 电影封面
+     */
+    private String cover;
 
     /**
      * 覆盖院线
@@ -249,6 +253,14 @@ public class PlanningOrderModel extends PlanningOrder {
 
     public void setCities(List<String> cities) {
         this.cities = cities;
+    }
+
+    public String getCover() {
+        return cover;
+    }
+
+    public void setCover(String cover) {
+        this.cover = cover;
     }
 
     /*    public List<Cinema> getCinemas() {

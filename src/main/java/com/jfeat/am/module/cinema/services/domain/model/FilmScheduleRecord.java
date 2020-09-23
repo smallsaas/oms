@@ -10,13 +10,13 @@ public class FilmScheduleRecord extends FilmSchedule{
     /**
      * 影片封面
      */
-    private String filmCover;
+    private String cover;
 
-    public String getFilmCover() {
-        return filmCover;
+    public String getCover() {
+        return cover;
     }
 
-    public void setFilmCover(String filmCover) {
-        this.filmCover = filmCover;
+    public void setCover(String cover) {
+        this.cover = cover;
     }
 }
