@@ -49,7 +49,7 @@ public class OrderTaskActionEndpoint {
 
     @ApiModelProperty(value = "商务人员撤回结案文件，将状态改回待结案")
     @GetMapping("/{id}/action/withdraw")
-    public Tip withdrawOrderTask (Long id) {
+    public Tip withdrawOrderTask (@PathVariable Long id) {
         return SuccessTip.create(orderTaskService.withdrawReportFile(id));
     }
 

@@ -113,7 +113,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         LocalDateTime now = LocalDateTime.now();
         OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
-        log.info("orderTask info : {}", orderTask.toString());
+        log.info("orderTask info : {}", orderTask);
+
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
