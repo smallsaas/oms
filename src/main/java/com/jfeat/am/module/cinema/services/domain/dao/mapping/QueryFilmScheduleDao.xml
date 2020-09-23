@@ -22,7 +22,7 @@
         SELECT
         <!--<include refid="Base_Column_List"/>-->
         ca_film_schedule.*,
-        ca_film.cover AS filmCover
+        ca_film.cover AS cover
         FROM ca_film_schedule
         LEFT JOIN
         ca_film ON ca_film.name = ca_film_schedule.film_name

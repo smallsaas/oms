@@ -41,6 +41,7 @@
         <result column="assistant_name" property="assistantName" />
         <!--电影名称-->
         <result column="film_name" property="filmName" />
+        <result column="cover" property="cover" />
        <!-- <collection property="materials" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
             <id column="material_id" property="materialId" />
             <result column="material_name" property="materialName" />
@@ -88,7 +89,8 @@
         <!--销售助理-->
        t_sys_user.name AS assistant_name,
         <!--电影名称-->
-       ca_film.name AS film_name
+       ca_film.name AS film_name,
+       ca_film.cover
        FROM ca_planning_order
        LEFT JOIN
        ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id

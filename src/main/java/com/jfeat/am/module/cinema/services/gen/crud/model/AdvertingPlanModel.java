@@ -60,7 +60,7 @@ public class AdvertingPlanModel extends AdvertingPlan{
     /**
      * 指定电影封面
      */
-    private String filmCover;
+    private String cover;
 
     /**
      * 覆盖院线
@@ -157,11 +157,11 @@ public class AdvertingPlanModel extends AdvertingPlan{
         this.cities = cities;
     }
 
-    public String getFilmCover() {
-        return filmCover;
+    public String getCover() {
+        return cover;
     }
 
-    public void setFilmCover(String filmCover) {
-        this.filmCover = filmCover;
+    public void setCover(String cover) {
+        this.cover = cover;
     }
 }

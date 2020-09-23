@@ -72,7 +72,7 @@ public class OrderTaskModel extends OrderTask{
     /**
      * 影片封面
      */
-    private String filmCover;
+    private String cover;
 
 
 
@@ -173,12 +173,12 @@ public class OrderTaskModel extends OrderTask{
         this.filmName = filmName;
     }
 
-    public String getFilmCover() {
-        return filmCover;
+    public String getCover() {
+        return cover;
     }
 
-    public void setFilmCover(String filmCover) {
-        this.filmCover = filmCover;
+    public void setCover(String cover) {
+        this.cover = cover;
     }
 
 }

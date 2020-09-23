@@ -45,10 +45,10 @@
     <!--<result column="assistant_name" property="assistantName" />-->
     <!--电影院-->
     <result column="cinema_name" property="cinemaName" />
-    <result column="cinema_addreaa" property="cinemaAddreaa" />
+    <result column="cinema_address" property="cinemaAddress" />
     <!--电影-->
     <result column="film_name" property="filmName" />
-    <result column="film_cover" property="filmCover" />
+    <result column="cover" property="cover" />
      <collection property="advertingMaterialVOS" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
          <id column="material_id" property="materialId" />
          <result column="material_name" property="materialName" />
@@ -81,10 +81,10 @@
         ca_adverting_material.del_flag,
          <!--子订单关联电影院-->
         ca_cinema.name AS cinema_name,
-        ca_cinema.address AS cinema_addrea,
+        ca_cinema.address AS cinema_address,
         <!--子订单关联电影-->
         ca_film.name AS film_name,
-        ca_film.cover AS film_cover
+        ca_film.cover
        FROM ca_order_task
        LEFT JOIN
        ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
