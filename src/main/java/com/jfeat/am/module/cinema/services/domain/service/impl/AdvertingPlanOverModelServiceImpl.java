@@ -235,7 +235,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             // TODO 子订单编号
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
             orderTask.setBudget(budget);
-            orderTask.setOrgId(advertingPlan.getOrgId());
+            orderTask.setOrgId(cinema.getOrgId());
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
             orderTask.setFilmId(advertingPlan.getFilmId());
