@@ -33,20 +33,19 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public List<OrderTask> listExecutingTaskByOrderId(Long orderId) {
-        LambdaQueryWrapper<OrderTask> lqw = Wrappers.<OrderTask>lambdaQuery()
-                .eq(OrderTask::getPlanningOrderId, orderId);
         // 过滤作废状态
-        Predicate<OrderTask> filterAbolished = task ->
-                ! Objects.equals(task.getStatus(), OrderTaskStatusEnum.ABOLISHED.getValue());
-        return getMasterMapper().selectList(lqw).stream()
-                .filter(filterAbolished).collect(Collectors.toList());
+        LambdaQueryWrapper<OrderTask> lqw = Wrappers.<OrderTask>lambdaQuery()
+                .eq(OrderTask::getPlanningOrderId, orderId)
+                .ne(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue());
+        return getMasterMapper().selectList(lqw);
     }
 
     @Override
     public Integer finishOrderTaskByOrderId(Long orderId) {
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.FINISHED.getValue())
-                .eq(OrderTask::getPlanningOrderId, orderId);
+                .eq(OrderTask::getPlanningOrderId, orderId)
+                .ne(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue());
         return orderTaskMapper.update(null, luw);
     }
 
