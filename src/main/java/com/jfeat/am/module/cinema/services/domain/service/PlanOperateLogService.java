@@ -40,6 +40,13 @@ public interface PlanOperateLogService extends CRUDPlanOperateLogService {
         return String.format(template, formatTime);
     }
 
+    default String getReviewRejectNote(LocalDateTime time) {
+        String template = "广告计划审核不通过\n" +
+                "审核时间：%s";
+        String formatTime = time.format(CommonConstant.TIME_FORMAT);
+        return String.format(template, formatTime);
+    }
+
     /**
      * 下订单是日志内容
      * @param time 时间
@@ -50,5 +57,7 @@ public interface PlanOperateLogService extends CRUDPlanOperateLogService {
         String formatTime = time.format(CommonConstant.TIME_FORMAT);
         return String.format(template, formatTime);
     }
+
+
 
 }

@@ -1,6 +1,5 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
-import cn.hutool.core.date.DateUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -10,7 +9,6 @@ import com.jfeat.am.module.cinema.services.biz.enums.CinemaBoxOfficeEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
-import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
@@ -206,12 +204,20 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
     @Override
     public Boolean advertisingPlanReject(Long id, String reason) {
+        LocalDateTime now = LocalDateTime.now();
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
                 .set(AdvertingPlan::getStatus, PlanStatusEnum.ABOLISHED.getValue())
                 .set(AdvertingPlan::getReason, reason)
                 .eq(AdvertingPlan::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "审核计划异常！");
+        }
         // TODO 记录日志
-        return  getMasterMapper().update(null, luw) > 0;
+        String note = planOperateLogService.getReviewRejectNote(now);
+        PlanOperateLog log = new PlanOperateLog(id, null,
+                PlanStatusEnum.REVIEW_APPROVED.getValue(), note);
+        planOperateLogService.createMaster(log);
+        return true;
     }
 
 
