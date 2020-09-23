@@ -49,7 +49,7 @@
     <!--电影-->
     <result column="film_name" property="filmName" />
     <result column="film_cover" property="filmCover" />
-     <!--<collection property="materials" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
+     <collection property="advertingMaterialVOS" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
          <id column="material_id" property="materialId" />
          <result column="material_name" property="materialName" />
          <result column="file_url" property="fileUrl" />
@@ -58,7 +58,7 @@
          <result column="assistant_resource_url" property="assistantResourceUrl"/>
          <result column="assistant_resource_password" property="assistantResourcePassword"/>
          <result column="del_flag" property="delFlag" />
-     </collection>-->
+     </collection>
 </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
@@ -71,14 +71,14 @@
         ca_adverting_plan.duration,
         ca_adverting_plan.time_slot,
         <!--广告素材-->
-        <!-- ca_adverting_material.id AS material_id,
+        ca_adverting_material.id AS material_id,
         ca_adverting_material.name AS material_name,
         ca_adverting_material.file_url,
         ca_adverting_material.advertiser_resource_url,
         ca_adverting_material.advertiser_resource_password,
         ca_adverting_material.assistant_resource_url,
         ca_adverting_material.assistant_resource_password,
-        ca_adverting_material.del_flag,-->
+        ca_adverting_material.del_flag,
          <!--子订单关联电影院-->
         ca_cinema.name AS cinema_name,
         ca_cinema.address AS cinema_addrea,
