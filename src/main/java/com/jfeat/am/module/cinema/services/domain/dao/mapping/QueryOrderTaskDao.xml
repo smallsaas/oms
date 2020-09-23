@@ -2,67 +2,73 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao">
     <sql id="Base_Column_List">
-       ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status,
+        ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag,
+        ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS
+        cinemaId, ca_order_task.status, ca_order_task.advertiser_id AS advertiserId, ca_order_task.assistant_id AS
+        assistantId,
     </sql>
 
     <sql id="QueryOwnedOrgIds">
-         SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
-         t_sys_org.right_num >= children.left_num and t_sys_org.id=#{record.orgId} order by t_sys_org.node_level ASC
+        SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
+        t_sys_org.right_num >= children.left_num and t_sys_org.id=#{record.orgId} order by t_sys_org.node_level ASC
     </sql>
 
     <resultMap id="ModelResultMap" type="com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel">
-    <id column="id" property="id" />
-    <result column="org_id" property="orgId" />
-    <result column="org_tag" property="orgTag" />
-    <result column="planning_order_id" property="planningOrderId" />
-    <result column="task_number" property="taskNumber" />
-    <result column="cinema_id" property="cinemaId" />
-    <result column="film_id" property="filmId"/>
-    <result column="budget" property="budget"/>
-    <result column="round" property="round"/>
-    <result column="room_number" property="roomNumber"/>
-    <result column="film_start_date" property="filmStartDate"/>
-    <result column="film_end_date" property="filmEndDate"/>
-    <result column="report_file_name" property="reportFileName"/>
-    <result column="report_file_url" property="reportFileUrl"/>
-    <result column="status" property="status" />
-    <result column="create_time" property="createTime" />
+        <id column="id" property="id"/>
+        <result column="org_id" property="orgId"/>
+        <result column="org_tag" property="orgTag"/>
+        <result column="advertiser_id" property="advertiserId"/>
+        <result column="assistant_id" property="assistantId"/>
+        <result column="planning_order_id" property="planningOrderId"/>
+        <result column="task_number" property="taskNumber"/>
+        <result column="cinema_id" property="cinemaId"/>
+        <result column="film_id" property="filmId"/>
+        <result column="budget" property="budget"/>
+        <result column="round" property="round"/>
+        <result column="room_number" property="roomNumber"/>
+        <result column="film_start_date" property="filmStartDate"/>
+        <result column="film_end_date" property="filmEndDate"/>
+        <result column="report_file_name" property="reportFileName"/>
+        <result column="report_file_url" property="reportFileUrl"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
 
-    <!--广告计划-->
-    <result column="plan_number" property="planNumber" />
-    <result column="name" property="advertingName" />
-    <result column="type" property="type" />
-    <result column="release_type" property="releaseType"/>
-    <result column="duration" property="duration" />
-    <result column="time_slot" property="timeSlot" />
+        <!--广告计划-->
+        <result column="plan_number" property="planNumber"/>
+        <result column="name" property="advertingName"/>
+        <result column="type" property="type"/>
+        <result column="release_type" property="releaseType"/>
+        <result column="duration" property="duration"/>
+        <result column="time_slot" property="timeSlot"/>
 
-    <!--广告主信息-->
-    <!--<result column="company_name" property="companyName" />
-    <result column="advertiser_name" property="advertiserName" />
-    <result column="contact_phone" property="contactPhone" />
-    <result column="address" property="address" />-->
-    <!--销售助理-->
-    <!--<result column="assistant_name" property="assistantName" />-->
-    <!--电影院-->
-    <result column="cinema_name" property="cinemaName" />
-    <result column="cinema_address" property="cinemaAddress" />
-    <!--电影-->
-    <result column="film_name" property="filmName" />
-    <result column="cover" property="cover" />
-     <collection property="advertingMaterialVOS" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
-         <id column="material_id" property="materialId" />
-         <result column="material_name" property="materialName" />
-         <result column="file_url" property="fileUrl" />
-         <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
-         <result column="advertiser_resource_password" property="advertiserResourcePassword"/>
-         <result column="assistant_resource_url" property="assistantResourceUrl"/>
-         <result column="assistant_resource_password" property="assistantResourcePassword"/>
-         <result column="del_flag" property="delFlag" />
-     </collection>
-</resultMap>
+        <!--广告主信息-->
+        <!--<result column="company_name" property="companyName" />
+        <result column="advertiser_name" property="advertiserName" />
+        <result column="contact_phone" property="contactPhone" />
+        <result column="address" property="address" />-->
+        <!--销售助理-->
+        <!--<result column="assistant_name" property="assistantName" />-->
+        <!--电影院-->
+        <result column="cinema_name" property="cinemaName"/>
+        <result column="cinema_address" property="cinemaAddress"/>
+        <!--电影-->
+        <result column="film_name" property="filmName"/>
+        <result column="cover" property="cover"/>
+        <collection property="advertingMaterialVOS" javaType="java.util.List"
+                    ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
+            <id column="material_id" property="materialId"/>
+            <result column="material_name" property="materialName"/>
+            <result column="file_url" property="fileUrl"/>
+            <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
+            <result column="advertiser_resource_password" property="advertiserResourcePassword"/>
+            <result column="assistant_resource_url" property="assistantResourceUrl"/>
+            <result column="assistant_resource_password" property="assistantResourcePassword"/>
+            <result column="del_flag" property="delFlag"/>
+        </collection>
+    </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
-       SELECT ca_order_task.id,
+        SELECT ca_order_task.id,
         <!--广告计划-->
         ca_adverting_plan.plan_number,
         ca_adverting_plan.name,
@@ -79,34 +85,34 @@
         ca_adverting_material.assistant_resource_url,
         ca_adverting_material.assistant_resource_password,
         ca_adverting_material.del_flag,
-         <!--子订单关联电影院-->
+        <!--子订单关联电影院-->
         ca_cinema.name AS cinema_name,
         ca_cinema.address AS cinema_address,
         <!--子订单关联电影-->
         ca_film.name AS film_name,
         ca_film.cover
-       FROM ca_order_task
-       LEFT JOIN
-       ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
-       LEFT JOIN
-       ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
-       LEFT JOIN
-       ca_order_material_relation ON ca_order_material_relation.order_id = ca_planning_order.id
-       LEFT JOIN
-       ca_adverting_material ON ca_adverting_material.id = ca_order_material_relation.material_id
-       LEFT JOIN
-       ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
-       LEFT JOIN
-       ca_film ON ca_film.id = ca_order_task.film_id
-       WHERE ca_order_task.id=#{id}
-       /* GROUP BY ca_order_task.id*/
-     </select>
+        FROM ca_order_task
+        LEFT JOIN
+        ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
+        LEFT JOIN
+        ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+        LEFT JOIN
+        ca_order_material_relation ON ca_order_material_relation.order_id = ca_planning_order.id
+        LEFT JOIN
+        ca_adverting_material ON ca_adverting_material.id = ca_order_material_relation.material_id
+        LEFT JOIN
+        ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
+        LEFT JOIN
+        ca_film ON ca_film.id = ca_order_task.film_id
+        WHERE ca_order_task.id=#{id}
+        /* GROUP BY ca_order_task.id*/
+    </select>
 
 
-     <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
-         SELECT
-         ca_order_task.*,
-       <!--  <include refid="Base_Column_List"/>-->
+    <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
+        SELECT
+        ca_order_task.*,
+        <!--  <include refid="Base_Column_List"/>-->
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
         ca_film.name AS filmName,
@@ -159,9 +165,9 @@
         <if test="record.status != null and record.status!= ''">
             AND ca_order_task.status LIKE CONCAT('%',#{record.status},'%')
         </if>
-      <!--  <if test="record.createTime != null  ">
-        AND ca_order_task.create_time LIKE CONCAT('%',#{record.createTime},'%')
-    </if>-->
+        <!--  <if test="record.createTime != null  ">
+          AND ca_order_task.create_time LIKE CONCAT('%',#{record.createTime},'%')
+      </if>-->
         <if test="startTime != null">
             <![CDATA[AND ca_order_task.create_time >= DATE(#{startTime})]]>
         </if>
