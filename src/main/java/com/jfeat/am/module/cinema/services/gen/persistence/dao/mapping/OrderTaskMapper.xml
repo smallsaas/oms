@@ -13,6 +13,7 @@
         <result column="task_number" property="taskNumber" />
         <result column="cinema_id" property="cinemaId" />
         <result column="film_id" property="filmId"/>
+        <result column="release_type" property="releaseType"/>
         <result column="budget" property="budget"/>
         <result column="round" property="round"/>
         <result column="room_number" property="roomNumber"/>

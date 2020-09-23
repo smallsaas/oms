@@ -66,6 +66,11 @@ public class OrderTask extends Model<OrderTask> {
      */
     private Long filmId;
 
+    /**
+     * 投放类型，贴片、按场次
+     */
+    private String releaseType;
+
     @JsonFormat(pattern="yyyy-MM-dd")
     private Date filmStartDate;
 
