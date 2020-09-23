@@ -236,6 +236,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
             orderTask.setAdvertiserId(advertingPlan.getAdvertiserId());
             orderTask.setAssistantId(cinema.getAssistantId());
+            orderTask.setTimeSlot(advertingPlan.getTimeSlot());
             orderTask.setBudget(budget);
             orderTask.setOrgId(cinema.getOrgId());
             orderTask.setCinemaId(cinema.getId());
