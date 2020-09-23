@@ -15,7 +15,7 @@ public class OrderTaskRecord extends OrderTask{
     /**
      * 总订单编号
      */
-    private String planNumber;
+    private String orderNumber;
 
     /**
      * 电影名称
@@ -42,12 +42,12 @@ public class OrderTaskRecord extends OrderTask{
      */
     private String assistantName;
 
-    public String getPlanNumber() {
-        return planNumber;
+    public String getOrderNumber() {
+        return orderNumber;
     }
 
-    public void setPlanNumber(String planNumber) {
-        this.planNumber = planNumber;
+    public void setOrderNumber(String orderNumber) {
+        this.orderNumber = orderNumber;
     }
 
     public String getFilmName() {
