@@ -30,6 +30,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.util.*;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 
 /**
@@ -86,20 +88,11 @@ public class AdvertingPlanOverModelEndpoint {
 
             AdvertingPlanModel advertingPlanModel = entity.toJavaObject(AdvertingPlanModel.class);
 
-            List<Cinema> cinemas = advertingPlanModel.getCinemas();
-            List<String> cities = new ArrayList<String>();
+            //投放地区去重
+            List<Cinema> cinemas = Optional.ofNullable(advertingPlanModel.getCinemas())
+                    .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取影院信息异常!"));
+            List<String> cities = cinemas.stream().map(Cinema::getCity).distinct().collect(Collectors.toList());
 
-            if(cinemas!=null){
-                for(Cinema cinema : cinemas){
-                    cities.add(cinema.getCity());
-                }
-            }
-            Set<String> citySet = new HashSet<String>();
-            citySet.addAll(cities);
-            cities.clear();
-            for(String city : citySet){
-                cities.add(city);
-            }
             advertingPlanModel.setCities(cities);
             return SuccessTip.create(advertingPlanModel);
         } else {
