@@ -13,11 +13,11 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
 
 
     /**
-     * 查询主订单下的所有子订单
+     * 查询主订单下的所有子订单 (过滤作废状态)
      * @param orderId - 主订单id
      * @return
      */
-    List<OrderTask> listOrderTaskByOrderId(Long orderId);
+    List<OrderTask> listExecutingTaskByOrderId(Long orderId);
 
     /**
      * 完成订单下所有子订单

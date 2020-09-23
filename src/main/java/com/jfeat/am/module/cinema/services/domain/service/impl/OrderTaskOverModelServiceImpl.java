@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -30,10 +32,14 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
 
     @Override
-    public List<OrderTask> listOrderTaskByOrderId(Long orderId) {
+    public List<OrderTask> listExecutingTaskByOrderId(Long orderId) {
         LambdaQueryWrapper<OrderTask> lqw = Wrappers.<OrderTask>lambdaQuery()
                 .eq(OrderTask::getPlanningOrderId, orderId);
-        return getMasterMapper().selectList(lqw);
+        // 过滤作废状态
+        Predicate<OrderTask> filterAbolished = task ->
+                ! Objects.equals(task.getStatus(), OrderTaskStatusEnum.ABOLISHED.getValue());
+        return getMasterMapper().selectList(lqw).stream()
+                .filter(filterAbolished).collect(Collectors.toList());
     }
 
     @Override
