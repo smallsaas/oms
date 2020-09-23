@@ -138,7 +138,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         List<String> avaliableStatusList = Arrays.asList(
                 OrderTaskStatusEnum.TO_BE_DELIVER.getValue(),
                 /* OrderTaskStatusEnum.CONFIRMED.getValue(), */
-                OrderTaskStatusEnum.TO_BE_VERIFY.getValue());
+                OrderTaskStatusEnum.DELIVERED.getValue());
         // 更新子订单状态为已废除
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue())
