@@ -42,6 +42,16 @@ public class OrderTask extends Model<OrderTask> {
     private String orgTag;
 
     /**
+     * 广告主id
+     */
+    private Long advertiserId;
+
+    /**
+     * 店小二id
+     */
+    private Long assistantId;
+
+    /**
      * 总订单id
      */
     private Long planningOrderId;

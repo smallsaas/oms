@@ -21,14 +21,13 @@ public interface PlanOperateLogService extends CRUDPlanOperateLogService {
 
     /**
      * 创建广告计划时日志内容
-     * @param assistantName 助理名称
      * @param time 时间
      */
-    default String getCreateNote(String assistantName, LocalDateTime time) {
-        String template = "等待销售助理\"%s\"审核\n" +
+    default String getCreateNote(LocalDateTime time) {
+        String template = "等待销售助理审核\n" +
                 "申请时间：%s";
         String formatTime = time.format(CommonConstant.TIME_FORMAT);
-        return String.format(template, assistantName, formatTime);
+        return String.format(template, formatTime);
     }
 
     /**
