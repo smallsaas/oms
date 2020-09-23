@@ -75,6 +75,11 @@ public class PlanningOrderModel extends PlanningOrder {
     private List<AdvertingCinemaVO> cinemas;
 
     /**
+     * 投放地区
+     */
+    private List<String> cities;
+
+    /**
      * 店小二
      */
     private String assistantName;
@@ -238,7 +243,15 @@ public class PlanningOrderModel extends PlanningOrder {
         this.advertingMaterials = advertingMaterials;
     }
 
-/*    public List<Cinema> getCinemas() {
+    public List<String> getCities() {
+        return cities;
+    }
+
+    public void setCities(List<String> cities) {
+        this.cities = cities;
+    }
+
+    /*    public List<Cinema> getCinemas() {
         return cinemas;
     }
 

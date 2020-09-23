@@ -180,4 +180,5 @@ public class OrderTaskModel extends OrderTask{
     public void setFilmCover(String filmCover) {
         this.filmCover = filmCover;
     }
+
 }
