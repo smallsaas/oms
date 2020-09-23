@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
-import com.jfeat.am.module.cinema.services.biz.enums.CinemaBoxOfficeEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
@@ -28,6 +27,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 /**
@@ -134,14 +134,16 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
         // 构建订单下子订单
         List<OrderTask> orderTaskList = createOrderTask(advertingPlan);
+
+        Supplier<BigDecimal> budgetElse = () -> {
+            // TODO 计算总预算异常则设为0
+            log.info("计算总预算异常！ planId: {}", id);
+            return new BigDecimal(0);
+        };
         // 计算总预算
         BigDecimal totalBudget = orderTaskList.stream()
                 .map(OrderTask::getBudget).reduce(BigDecimal::add)
-                // TODO 计算总预算异常则设为0
-                .orElseGet(() -> {
-                    log.info("计算总预算异常！ planId: {}", id);
-                    return new BigDecimal(0);
-                });
+                .orElseGet(budgetElse);
 
         // 创建订单
         PlanningOrder order = new PlanningOrder();
@@ -212,10 +214,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "审核计划异常！");
         }
-        // TODO 记录日志
+        // 记录日志
         String note = planOperateLogService.getReviewRejectNote(now);
         PlanOperateLog log = new PlanOperateLog(id, null,
-                PlanStatusEnum.REVIEW_APPROVED.getValue(), note);
+                PlanStatusEnum.ABOLISHED.getValue(), note);
         planOperateLogService.createMaster(log);
         return true;
     }
