@@ -8,11 +8,12 @@ import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.OrderOperateLogService;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderOperateLog;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +25,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -43,10 +46,10 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     OrderTaskOverModelService orderTaskService;
 
     @Resource
-    OrderTaskMapper orderTaskMapper;
+    OrderOperateLogService orderOperateLogService;
 
     @Resource
-    OrderOperateLogService orderOperateLogService;
+    TaskOperateLogService taskOperateLogService;
 
     @Override
     public Boolean cancelPlanningOrder(Long id) {
@@ -131,10 +134,11 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
                 .eq(PlanningOrder::getId, id);
         getMasterMapper().update(null, luw);
 
-        // 更新订单下所有子订单状态为已完成,并检查子订单是否为已结案状态
+        // 检查子订单是否为已结案状态
         if (!checkOrderTasksVerified(id)) {
             throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
         }
+        // 更新订单下所有子订单状态为已完成
         Integer affect = orderTaskService.finishOrderTaskByOrderId(id);
         log.info("update order task count : {}", affect);
         // 记录日志
@@ -142,6 +146,17 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         OrderOperateLog log = new OrderOperateLog(id, planningOrder.getAdvertiserId(),
                 OrderStatusEnum.FINISHED.getValue(), note);
         orderOperateLogService.createMaster(log);
+
+        // 记录子订单日志
+        List<OrderTask> orderTaskList = orderTaskService.listExecutingTaskByOrderId(id);
+        Function<OrderTask, TaskOperateLog> logConvert = task -> {
+            String taskNote = taskOperateLogService.getFinishOperateNote(now);
+            return new TaskOperateLog(task.getId(), null,
+                    OrderTaskStatusEnum.FINISHED.getValue(), taskNote);
+        };
+        List<TaskOperateLog> taskOperateLogs = orderTaskList.stream()
+                .map(logConvert).collect(Collectors.toList());
+        taskOperateLogService.bulkAppendMasterList(taskOperateLogs);
 
         return affect > 0;
     }

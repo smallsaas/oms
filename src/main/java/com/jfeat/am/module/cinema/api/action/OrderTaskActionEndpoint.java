@@ -2,6 +2,7 @@ package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
 import com.jfeat.crud.base.tips.SuccessTip;
 import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
@@ -24,6 +25,9 @@ public class OrderTaskActionEndpoint {
 
     @Resource
     OrderTaskOverModelService orderTaskService;
+
+    @Resource
+    TaskOperateLogService taskOperateLogService;
 
     @ApiOperation(value = "商务助理下发订单")
     @GetMapping("/{id}/action/deliver")
@@ -53,5 +57,11 @@ public class OrderTaskActionEndpoint {
     @GetMapping("/{id}/action/cancel")
     public Tip cancelOrderTask(@PathVariable Long id) {
         return SuccessTip.create(orderTaskService.cancelOrderTask(id));
+    }
+
+    @ApiModelProperty(value = "获取子订单状态记录日志")
+    @GetMapping("/{id}/operateLog")
+    public Tip getOperateLog(@PathVariable Long id) {
+        return SuccessTip.create(taskOperateLogService.listOperateLogByTaskId(id));
     }
 }

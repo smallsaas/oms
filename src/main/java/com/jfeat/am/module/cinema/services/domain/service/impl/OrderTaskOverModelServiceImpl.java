@@ -6,17 +6,20 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -27,9 +30,12 @@ import java.util.stream.Collectors;
  * @since 2017-10-16
  */
 
+@Slf4j
 @Service("orderTaskService")
 public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl implements OrderTaskOverModelService {
 
+    @Resource
+    TaskOperateLogService taskOperateLogService;
 
     @Override
     public List<OrderTask> listExecutingTaskByOrderId(Long orderId) {
@@ -51,13 +57,24 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public Boolean deliverOrderTask(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        // 更新状态
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_DELIVER.getValue())
                 .eq(OrderTask::getId, id);
-
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase,"下发订单异常！");
+        }
         // TODO 记录日志
-        return getMasterMapper().update(null, luw) > 0;
+        String note = taskOperateLogService.getDeliverOperateNote(now);
+        TaskOperateLog log = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.DELIVERED.getValue(), note);
+        taskOperateLogService.createMaster(log);
+
+        return true;
     }
 
     @Override
@@ -72,24 +89,47 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public Boolean approveCinemaReportFile(Long id) {
+        LocalDateTime now = LocalDateTime.now();
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
                 .eq(OrderTask::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "确认订单异常！");
+        }
+
         // TODO 记录日志
-        return getMasterMapper().update(null, luw) > 0;
+        String note = taskOperateLogService.getVerifyOperateNote(now);
+        TaskOperateLog log = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.VERIFIED.getValue(), note);
+        taskOperateLogService.createMaster(log);
+
+        return true;
     }
 
     @Override
     public Boolean withdrawReportFile(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        log.info("orderTask info : {}", orderTask.toString());
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
                 .eq(OrderTask::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "订单结案异常！");
+        }
+
         // TODO 记录日志
-        return getMasterMapper().update(null, luw) > 0;
+        String note = taskOperateLogService.getVerifyOperateNote(now);
+        TaskOperateLog log = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.VERIFIED.getValue(), note);
+        taskOperateLogService.createMaster(log);
+
+        return true;
     }
 
     @Override
@@ -98,7 +138,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         List<String> avaliableStatusList = Arrays.asList(
                 OrderTaskStatusEnum.TO_BE_DELIVER.getValue(),
                 /* OrderTaskStatusEnum.CONFIRMED.getValue(), */
-                OrderTaskStatusEnum.DELIVERED.getValue());
+                OrderTaskStatusEnum.TO_BE_VERIFY.getValue());
         // 更新子订单状态为已废除
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue())
