@@ -119,7 +119,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 状态转换日志
         LocalDateTime now = LocalDateTime.now();
         // TODO 销售助理名称
-        String note = planOperateLogService.getCreateNote("张三", now);
+        String note = planOperateLogService.getCreateNote(now);
         PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
         planOperateLogService.createMaster(log);
