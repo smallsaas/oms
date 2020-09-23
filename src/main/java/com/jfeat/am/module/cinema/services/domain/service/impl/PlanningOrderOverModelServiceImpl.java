@@ -152,13 +152,10 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
      * @return
      */
     private Boolean checkOrderTasksVerified(Long orderId) {
-        List<OrderTask> orderTaskList = orderTaskService.listOrderTaskByOrderId(orderId);
-        // 过滤作废状态
-        Predicate<OrderTask> filterAbolished = task ->
-                ! Objects.equals(task.getStatus(), OrderTaskStatusEnum.ABOLISHED.getValue());
+        List<OrderTask> orderTaskList = orderTaskService.listExecutingTaskByOrderId(orderId);
         // 是否已结案
         Predicate<OrderTask> verify = task ->
                 Objects.equals(task.getStatus(), OrderTaskStatusEnum.VERIFIED.getValue());
-        return orderTaskList.stream().filter(filterAbolished).allMatch(verify);
+        return orderTaskList.stream().allMatch(verify);
     }
 }
