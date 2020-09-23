@@ -228,16 +228,13 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {
-            /*----------------------计算子订单预算 -------------------------*/
-            BigDecimal budget = calculateOrderTaskBudget(advertingPlan, cinema);
-            /*-----------------------------------------------------------*/
             OrderTask orderTask = new OrderTask();
             // TODO 子订单编号
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
             orderTask.setAdvertiserId(advertingPlan.getAdvertiserId());
             orderTask.setAssistantId(cinema.getAssistantId());
             orderTask.setTimeSlot(advertingPlan.getTimeSlot());
-            orderTask.setBudget(budget);
+            orderTask.setReleaseType(advertingPlan.getReleaseType());
             orderTask.setOrgId(cinema.getOrgId());
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
@@ -245,40 +242,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             orderTask.setRound(CommonConstant.DEFAULT_ROUNDS);
             orderTask.setFilmStartDate(advertingPlan.getReleaseStartTime());
             orderTask.setFilmEndDate(advertingPlan.getReleaseEndTime());
+            /*----------------------计算子订单预算 -------------------------*/
+            orderTask.setBudget(billingStrategyService.calculateOrderTaskBudget(orderTask));
+            /*-----------------------------------------------------------*/
             orderTaskList.add(orderTask);
         }
         return orderTaskList;
-    }
-
-    /**
-     * 计算子订单预算
-     * @return
-     */
-    private BigDecimal calculateOrderTaskBudget(AdvertingPlan advertingPlan, Cinema cinema) {
-        //票房级别
-        String ticketLevel = Optional.ofNullable(CinemaBoxOfficeEnum.getByValue(cinema.getTicket()))
-                .map(CinemaBoxOfficeEnum::getValue).orElse(null);
-        // TODO 通过城市级别、影院票房、广告位(时间段)、投放方式获取计费策略
-        BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), ticketLevel,
-                advertingPlan.getTimeSlot(), advertingPlan.getReleaseType());
-        BillingStrategy strategy = billingStrategyService.queryAccurateBillingStrategy(query);
-        if (strategy == null) {
-            // TODO 计费异常设置预算为0
-            log.info("计算预算异常！planId: {} cinemaId: {}", advertingPlan.getId(), cinema.getId());
-            return new BigDecimal(0);
-            // throw new BusinessException(BusinessCode.CodeBase, "计算预算异常！");
-        }
-        // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
-        BigDecimal price = strategy.getPrice();
-        BigDecimal round = new BigDecimal(CommonConstant.DEFAULT_ROUNDS);
-        BigDecimal releaseDays = new BigDecimal(DateUtil.betweenDay(
-                advertingPlan.getReleaseStartTime(), advertingPlan.getReleaseEndTime(), true));
-        BigDecimal roomNumber = new BigDecimal(cinema.getRoomNumber());
-
-        log.info("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
-        BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
-        log.info("子订单预算计算值： {}", budget);
-        return budget;
     }
 
 }
