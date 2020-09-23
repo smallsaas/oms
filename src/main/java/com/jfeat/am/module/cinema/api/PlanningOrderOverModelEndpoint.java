@@ -1,11 +1,13 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.biz.vo.AdvertingCinemaVO;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertiserDao;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -36,6 +38,9 @@ import com.jfeat.am.common.annotation.Permission;
 
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 import org.springframework.web.bind.annotation.RestController;
@@ -83,7 +88,12 @@ public class PlanningOrderOverModelEndpoint {
         if(entity!=null){
             PlanningOrderModel query = planningOrderOverModelService.queryMasterModel(queryPlanningOrderDao,id);
             entity.merge(new CRUDObject().from(query));
-            return SuccessTip.create(entity.toJSONObject());
+            PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
+            List<AdvertingCinemaVO> cinemas = Optional.ofNullable(planningOrderModel.getCinemas())
+                    .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取影院信息异常!"));
+            List<String> cities = cinemas.stream().map(AdvertingCinemaVO::getCity).distinct().collect(Collectors.toList());
+            planningOrderModel.setCities(cities);
+            return SuccessTip.create(planningOrderModel);
         } else {
             return SuccessTip.create();
         }

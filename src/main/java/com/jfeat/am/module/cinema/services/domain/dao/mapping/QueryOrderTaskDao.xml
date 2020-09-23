@@ -62,7 +62,7 @@
 </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
-       SELECT <!--ca_order_task.*,-->
+       SELECT ca_order_task.id,
         <!--广告计划-->
         ca_adverting_plan.plan_number,
         ca_adverting_plan.name,
@@ -99,7 +99,7 @@
        LEFT JOIN
        ca_film ON ca_film.id = ca_order_task.film_id
        WHERE ca_order_task.id=#{id}
-        GROUP BY ca_order_task.id
+       /* GROUP BY ca_order_task.id*/
      </select>
 
 

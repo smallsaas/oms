@@ -51,7 +51,7 @@
             <result column="assistant_resource_password" property="assistantResourcePassword"/>
             <result column="del_flag" property="delFlag" />
         </collection>-->
-        <collection property="cinemas" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingCinemaVO" column="id">
+        <collection property="cinemas" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingCinemaVO" column="id">
             <id column="cinema_id" property="cinemaId" />
             <result column="cinema_name" property="cinemaName" />
             <result column="city" property="city" />
@@ -59,7 +59,7 @@
     </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
-       SELECT <!--ca_planning_order.*,-->
+       SELECT ca_planning_order.id,
         <!--广告计划-->
        ca_adverting_plan.plan_number,
        ca_adverting_plan.name,
@@ -108,7 +108,7 @@
        t_sys_user ON t_sys_user.id = ca_planning_order.advertiser_id
 
        WHERE ca_planning_order.id=#{id}
-       GROUP BY ca_planning_order.id
+       /*GROUP BY ca_planning_order.id*/
     </select>
 
    <!-- <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">

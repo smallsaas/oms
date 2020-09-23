@@ -36,6 +36,7 @@
         <result column="advertiser_name" property="advertiserName" />
         <!--电影名称-->
         <result column="film_name" property="filmName" />
+        <result column="film_cover" property="filmCover" />
         <!--<collection property="materials" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="plan_id">
             <id column="material_id" property="materialId" />
             <result column="material_name" property="materialName" />
@@ -81,7 +82,8 @@
         <!--广告主-->
        ca_advertiser.contact_name AS advertiser_name,
         <!--电影名称-->
-       ca_film.name AS film_name
+       ca_film.name AS film_name,
+       ca_film.cover As film_cover
        FROM ca_adverting_plan
        <!--LEFT JOIN
        ca_plan_cinema ON ca_plan_cinema.plan_id = ca_adverting_plan.id
