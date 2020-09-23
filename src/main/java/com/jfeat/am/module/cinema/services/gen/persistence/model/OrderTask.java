@@ -83,6 +83,11 @@ public class OrderTask extends Model<OrderTask> {
     private Integer round;
 
     /**
+     * 广告位
+     */
+    private String timeSlot;
+
+    /**
      * 播放厅数
      */
     private Integer roomNumber;
