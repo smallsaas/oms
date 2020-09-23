@@ -13,6 +13,11 @@ import java.util.List;
 public class OrderTaskRecord extends OrderTask{
 
     /**
+     * 总订单编号
+     */
+    private String planNumber;
+
+    /**
      * 电影名称
      */
     private String filmName;
@@ -37,7 +42,13 @@ public class OrderTaskRecord extends OrderTask{
      */
     private String assistantName;
 
+    public String getPlanNumber() {
+        return planNumber;
+    }
 
+    public void setPlanNumber(String planNumber) {
+        this.planNumber = planNumber;
+    }
 
     public String getFilmName() {
         return filmName;

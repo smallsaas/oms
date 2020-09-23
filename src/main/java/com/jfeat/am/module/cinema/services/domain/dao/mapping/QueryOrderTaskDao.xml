@@ -107,6 +107,8 @@
          SELECT
          ca_order_task.*,
        <!--  <include refid="Base_Column_List"/>-->
+         <!--总订单编号-->
+        ca_planning_order.plan_number AS planNumber,
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
         ca_film.name AS filmName,
