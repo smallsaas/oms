@@ -3,6 +3,9 @@ package com.jfeat.am.module.cinema.services.domain.service;
 import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDBillingStrategyService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
+
+import java.math.BigDecimal;
 
 /**
  * Created by vincent on 2017/10/19.
@@ -16,4 +19,12 @@ public interface BillingStrategyService extends CRUDBillingStrategyService {
      * @return
      */
     BillingStrategy queryAccurateBillingStrategy(BillingStrategyQuery query);
+
+    /**
+     * 计算子订单预算
+     * @param orderTask 子订单
+     * @return
+     */
+    BigDecimal calculateOrderTaskBudget(OrderTask orderTask);
+
 }

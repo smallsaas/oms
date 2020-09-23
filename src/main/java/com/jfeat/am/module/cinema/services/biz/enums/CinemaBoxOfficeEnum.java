@@ -31,19 +31,19 @@ public enum CinemaBoxOfficeEnum {
         return null;
     }
 
-    public static CinemaBoxOfficeEnum getByValue(BigDecimal value) {
+    public static String getByValue(BigDecimal value) {
         if (value == null) {
             return null;
         }
         // 超过1500万
         if (CommonConstant.FIFTEEN_MILLION.compareTo(value) <  0)  {
-            return MORE_THAN_FIFTEEN_MILLION;
+            return MORE_THAN_FIFTEEN_MILLION.getValue();
         }
         // 超过800万
         if (CommonConstant.EIGHT_MILLION.compareTo(value) < 0) {
-            return MORE_THAN_EIGHT_MILLION;
+            return MORE_THAN_EIGHT_MILLION.getValue();
         }
         //
-        return EIGHT_MILLION;
+        return EIGHT_MILLION.getValue();
     }
 }
