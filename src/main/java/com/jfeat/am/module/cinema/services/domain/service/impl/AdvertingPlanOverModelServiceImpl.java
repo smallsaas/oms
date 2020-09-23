@@ -86,9 +86,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
         // TODO 获取当前广告主
-        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getOrgId()))
+        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getTenantOrgId()))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
+
         // 拷贝
         AdvertingPlan advertingPlan = new AdvertingPlan();
         BeanUtils.copyProperties(advertisingPlanDTO, advertingPlan);
@@ -149,6 +150,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // TODO 订单编号
         order.setOrderNumber(IdNumberUtil.generateIdNumber());
         order.setPlanId(advertingPlan.getId());
+        order.setOrgId(advertingPlan.getOrgId());
         order.setFee(totalBudget);
         order.setAdvertiserId(advertingPlan.getAdvertiserId());
         order.setAssistantId(advertingPlan.getAssistantId());
@@ -233,6 +235,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             // TODO 子订单编号
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
             orderTask.setBudget(budget);
+            orderTask.setOrgId(advertingPlan.getOrgId());
             orderTask.setCinemaId(cinema.getId());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
             orderTask.setFilmId(advertingPlan.getFilmId());
