@@ -1,8 +1,7 @@
 package com.jfeat.am.module.cinema.services.gen.crud.model;
 
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTaskHistory;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTaskSchedule;
+import com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 
 import java.util.Date;
 import java.util.List;
@@ -15,10 +14,67 @@ public class OrderTaskModel extends OrderTask{
     private List<OrderTaskHistory> orderTaskHistorys;
 
     private List<OrderTaskSchedule> orderTaskSchedules;
+
+    //  广告计划
+    /**
+     * 计划单号
+     */
+    private String planNumber;
+
+    /**
+     * 广告名称
+     */
+    private String advertingName;
+
+    /**
+     * 广告类型
+     */
+    private String type;
+
+    /**
+     * 广告投放类型
+     */
+    private String releaseType;
+
+    /**
+     * 广告时长
+     */
+    private String duration;
+
+    /**
+     * 广告播放时间段
+     */
+    private String timeSlot;
+
+    //广告素材
+    /**
+     * 素材
+     */
+    private List<AdvertingMaterialVO> advertingMaterialVOS;
+
+    //影院信息
     /**
      * 影院名称
      */
     private String cinemaName;
+
+    /**
+     * 影院详细地址
+     */
+    private String cinemaAddress;
+
+    //影片信息
+    /**
+     * 影片名称
+     */
+    private String filmName;
+
+    /**
+     * 影片封面
+     */
+    private String filmCover;
+
+
 
 
     public String getCinemaName() {
@@ -45,5 +101,83 @@ public class OrderTaskModel extends OrderTask{
         this.orderTaskSchedules = orderTaskSchedules;
     }
 
+    public String getPlanNumber() {
+        return planNumber;
+    }
 
+    public void setPlanNumber(String planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public String getAdvertingName() {
+        return advertingName;
+    }
+
+    public void setAdvertingName(String advertingName) {
+        this.advertingName = advertingName;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getReleaseType() {
+        return releaseType;
+    }
+
+    public void setReleaseType(String releaseType) {
+        this.releaseType = releaseType;
+    }
+
+    public String getDuration() {
+        return duration;
+    }
+
+    public void setDuration(String duration) {
+        this.duration = duration;
+    }
+
+    public String getTimeSlot() {
+        return timeSlot;
+    }
+
+    public void setTimeSlot(String timeSlot) {
+        this.timeSlot = timeSlot;
+    }
+
+    public List<AdvertingMaterialVO> getAdvertingMaterialVOS() {
+        return advertingMaterialVOS;
+    }
+
+    public void setAdvertingMaterialVOS(List<AdvertingMaterialVO> advertingMaterialVOS) {
+        this.advertingMaterialVOS = advertingMaterialVOS;
+    }
+
+    public String getCinemaAddress() {
+        return cinemaAddress;
+    }
+
+    public void setCinemaAddress(String cinemaAddress) {
+        this.cinemaAddress = cinemaAddress;
+    }
+
+    public String getFilmName() {
+        return filmName;
+    }
+
+    public void setFilmName(String filmName) {
+        this.filmName = filmName;
+    }
+
+    public String getFilmCover() {
+        return filmCover;
+    }
+
+    public void setFilmCover(String filmCover) {
+        this.filmCover = filmCover;
+    }
 }

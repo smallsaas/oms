@@ -75,7 +75,7 @@ public class OrderTask extends Model<OrderTask> {
     /**
      * 播放厅数
      */
-//    private Integer roomNumber;
+    private Integer roomNumber;
 
     /**
      * 订单状态（待投放、投放中、投放结束、已结案、已结算 ）
