@@ -53,6 +53,7 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
      * @param id - 子订单id
      * @return
      */
+    @Deprecated
     Boolean withdrawReportFile(Long id);
 
     /**

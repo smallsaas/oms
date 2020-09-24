@@ -31,12 +31,13 @@ public interface TaskOperateLogService extends CRUDTaskOperateLogService {
         return String.format(template, formatTime);
     }
 
-    default String getProviderOperateNote(LocalDateTime time) {
-        String template = "影院提交结案\n" +
-                "提交时间：%s";
+    default String getProviderOperateNote(String fileName, LocalDateTime time) {
+        String template = "影院上传结案文件：%s\n" +
+                "上传时间：%s";
         String formatTime = time.format(CommonConstant.TIME_FORMAT);
-        return String.format(template, formatTime);
+        return String.format(template, fileName, formatTime);
     }
+
 
     default String getVerifyOperateNote(LocalDateTime time) {
         String template = "商务确认结案\n" +

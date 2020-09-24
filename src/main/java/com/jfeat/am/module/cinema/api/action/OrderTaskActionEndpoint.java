@@ -36,7 +36,7 @@ public class OrderTaskActionEndpoint {
     }
 
     @ApiOperation(value = "影院方上传子订单结案")
-    @PostMapping("/{id}/action/upload")
+    @PostMapping("/{id}/action/provide")
     public Tip completeOrderTask(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileDTO) {
         return SuccessTip.create(orderTaskService.cinemaUploadReportFile(id, reportFileDTO));
     }
@@ -47,7 +47,7 @@ public class OrderTaskActionEndpoint {
         return SuccessTip.create(orderTaskService.approveCinemaReportFile(id));
     }
 
-    @ApiModelProperty(value = "商务人员撤回结案文件，将状态改回待结案")
+    // @ApiModelProperty(value = "商务人员撤回结案文件，将状态改回待结案")
     @GetMapping("/{id}/action/withdraw")
     public Tip withdrawOrderTask (@PathVariable Long id) {
         return SuccessTip.create(orderTaskService.withdrawReportFile(id));
