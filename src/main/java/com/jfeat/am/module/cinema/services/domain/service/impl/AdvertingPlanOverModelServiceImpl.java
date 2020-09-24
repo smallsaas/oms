@@ -27,6 +27,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -73,6 +74,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     OrderOperateLogService orderOperateLogService;
 
+    @Resource
+    TaskOperateLogService taskOperateLogService;
 
     @Override
     public PlanCountVO getPlanCounts() {
@@ -83,12 +86,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Transactional(rollbackFor = Exception.class)
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
+        LocalDateTime now = LocalDateTime.now();
         // TODO 获取当前广告主
         Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getTenantOrgId()))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
 
-        // 拷贝
         AdvertingPlan advertingPlan = new AdvertingPlan();
         BeanUtils.copyProperties(advertisingPlanDTO, advertingPlan);
         // TODO 计划编号
@@ -103,8 +106,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 计划和影院的关联
         List<Long> cinemaIds = advertisingPlanDTO.getCinemaIds();
         List<PlanCinema> planCinemas = cinemaIds.stream()
-                .map(id -> new PlanCinema(planId, id))
-                .collect(Collectors.toList());
+                .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
 
         // 计划和素材的关联
@@ -115,8 +117,6 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         planMaterialService.bulkAppendMasterList(planMaterials);
 
         // 状态转换日志
-        LocalDateTime now = LocalDateTime.now();
-        // TODO 销售助理名称
         String note = planOperateLogService.getCreateNote(now);
         PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
@@ -179,6 +179,15 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 创建子订单
         orderTaskList.forEach(v -> v.setPlanningOrderId(order.getId()));
         affect += orderTaskService.bulkAppendMasterList(orderTaskList);
+
+        // 记录子订单状态日志
+        String taskNote = taskOperateLogService.getCreateOperateNote(now);
+        Function<OrderTask, TaskOperateLog> convert = t -> new TaskOperateLog(t.getId(), null,
+                OrderTaskStatusEnum.TO_BE_DELIVER.getValue(), taskNote);
+        List<TaskOperateLog> taskLogList = orderTaskList.stream()
+                .map(convert).collect(Collectors.toList());
+        taskOperateLogService.bulkAppendMasterList(taskLogList);
+
         return affect;
     }
 
