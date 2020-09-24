@@ -7,4 +7,16 @@ public class OrderTaskPermission {
     public static final String ORDERTASK_NEW = "ordertask.new";
     public static final String ORDERTASK_EDIT = "ordertask.edit";
     public static final String ORDERTASK_DELETE = "ordertask.delete";
+
+    // 下发子订单
+    public static final String ORDERTASK_DELIVER = "ordertask.deliver";
+
+    // 取消子订单
+    public static final String ORDERTASK_CANCEL = "ordertask.cancel";
+
+    // 上传子订单结案文件
+    public static final String ORDERTASK_PROVIDE = "ordertask.provide";
+
+    // 确认子订单结案
+    public static final String ORDERTASK_VERIFY = "ordertask.verify";
 }
