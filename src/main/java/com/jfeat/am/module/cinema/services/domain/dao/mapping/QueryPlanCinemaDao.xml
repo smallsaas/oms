@@ -66,26 +66,9 @@
         <result column="update_time" property="updateTime" />
     </resultMap>
 
-    <select id="queryCinemaByPlanId" resultMap="cinemaMap">
+    <select id="queryCinemaByPlanId" resultType="com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema">
         SELECT
-        C.id,
-        C.name,
-        C.province,
-        C.city,
-        C.area,
-        C.line_id,
-        C.qualification_number,
-        C.room_number,
-        C.seat_number,
-        C.contact_name,
-        C.contact,
-        C.business_area,
-        C.address,
-        C.org_id,
-        C.note,
-        C.create_time,
-        C.update_time
-
+        C.*
         FROM ca_cinema C
         LEFT JOIN ca_plan_cinema PC ON C.id = PC.cinema_id
         WHERE PC.plan_id = #{planId}
