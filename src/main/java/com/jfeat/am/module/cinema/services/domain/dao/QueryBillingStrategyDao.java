@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.dao;
 
+import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.domain.model.BillingStrategyRecord;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -26,4 +27,9 @@ public interface QueryBillingStrategyDao extends QueryMasterDao<BillingStrategy>
      * Query entity model for details
      */
     BillingStrategyModel queryMasterModel(@Param("id") Long id);
+
+    /**
+     *  匹配计费策略,模糊搜索，为空则跳过
+     */
+    BillingStrategy queryBillingStrategy(@Param("query")BillingStrategyQuery query);
 }

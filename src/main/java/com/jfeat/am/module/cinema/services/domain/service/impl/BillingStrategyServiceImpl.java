@@ -1,11 +1,10 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import cn.hutool.core.date.DateUtil;
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.enums.CinemaBoxOfficeEnum;
 import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryBillingStrategyDao;
 import com.jfeat.am.module.cinema.services.domain.service.BillingStrategyService;
 import com.jfeat.am.module.cinema.services.domain.service.CinemaQueryService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDBillingStrategyServiceImpl;
@@ -34,14 +33,12 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
     @Resource
     CinemaQueryService cinemaQueryService;
 
+    @Resource
+    QueryBillingStrategyDao queryBillingStrategyDao;
+
     @Override
-    public BillingStrategy queryAccurateBillingStrategy(BillingStrategyQuery query) {
-        LambdaQueryWrapper<BillingStrategy> lqw = Wrappers.<BillingStrategy>lambdaQuery()
-                .eq(BillingStrategy::getCityLevel, query.getCityLevel())
-                .eq(BillingStrategy::getBoxOffice, query.getBoxOffice())
-                .eq(BillingStrategy::getTimeSlot, query.getTimeSlot())
-                .eq(BillingStrategy::getReleaseType, query.getReleaseType());
-        return getMasterMapper().selectOne(lqw);
+    public BillingStrategy queryBillingStrategy(BillingStrategyQuery query) {
+        return queryBillingStrategyDao.queryBillingStrategy(query);
     }
 
     @Override
@@ -52,7 +49,7 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
         String ticketLevel = CinemaBoxOfficeEnum.getByValue(cinema.getTicket());
         BillingStrategyQuery query = new BillingStrategyQuery(cinema.getCityLevel(), ticketLevel,
                 orderTask.getTimeSlot(), orderTask.getReleaseType());
-        BillingStrategy strategy = queryAccurateBillingStrategy(query);
+        BillingStrategy strategy = queryBillingStrategy(query);
         if (strategy == null) {
             // TODO 计费异常设置预算为0
             log.info("计算预算异常！orderTaskId: {} cinemaId: {}", orderTask.getId(), cinema.getId());

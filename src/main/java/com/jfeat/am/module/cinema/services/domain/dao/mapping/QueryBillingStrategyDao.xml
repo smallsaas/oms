@@ -67,4 +67,18 @@
     </if>
     -->
     </select>
+    <select id="queryBillingStrategy" resultType="com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy">
+        SELECT
+        t.*
+        FROM ca_billing_strategy t
+        <where>
+            AND (t.city_level = #{query.cityLevel} OR ISNULL(t.city_level))
+
+            AND (t.box_office = #{query.boxOffice} OR ISNULL(t.box_office))
+
+            AND (t.time_slot = #{query.timeSlot} OR ISNULL(t.time_slot))
+
+            AND (t.release_type = #{query.releaseType} OR ISNULL(t.release_type))
+        </where>
+    </select>
 </mapper>

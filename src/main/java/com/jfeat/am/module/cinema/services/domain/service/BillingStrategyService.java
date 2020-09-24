@@ -14,11 +14,11 @@ public interface BillingStrategyService extends CRUDBillingStrategyService {
 
 
     /**
-     * 精确获取计费策略
+     * 模糊匹配计费策略
      * @param query - 查询参数
      * @return
      */
-    BillingStrategy queryAccurateBillingStrategy(BillingStrategyQuery query);
+    BillingStrategy queryBillingStrategy(BillingStrategyQuery query);
 
     /**
      * 计算子订单预算
