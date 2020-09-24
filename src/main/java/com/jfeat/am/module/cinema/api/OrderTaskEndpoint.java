@@ -154,6 +154,7 @@ public class OrderTaskEndpoint {
                                @RequestParam(name = "orderId", required = false) Long orderId,
                                @RequestParam(name = "taskNumber", required = false) String taskNumber,
                                @RequestParam(name = "cinemaName", required = false) String cinemaName,
+                               @RequestParam(name = "orderNumber", required = false) String orderNumber,
                                @RequestParam(name = "cinemaId", required = false) Long cinemaId,
                                @RequestParam(name = "status", required = false) String status,
     //                           @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
@@ -187,6 +188,7 @@ public class OrderTaskEndpoint {
         record.setCinemaId(cinemaId);
         record.setStatus(status);
         record.setCinemaName(cinemaName);
+        record.setOrderNumber(orderNumber);
 //        record.setCreateTime(createdTime);
         if(createTime!=null && createTime.length==2) {
             page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy,  createTime[0],  createTime[1]));
