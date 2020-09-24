@@ -104,7 +104,8 @@ public class OrderTaskEndpoint {
         if (entity != null) {
             OrderTaskModel query = orderTaskService.queryMasterModel(queryOrderTaskDao,id);
             entity.merge(new CRUDObject().from(query));
-            return SuccessTip.create(entity.toJSONObject());
+            OrderTaskModel orderTaskModel = entity.toJavaObject(OrderTaskModel.class);
+            return SuccessTip.create(orderTaskModel);
         } else {
             return SuccessTip.create();
         }
