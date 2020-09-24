@@ -22,7 +22,7 @@
         SELECT
         <!--<include refid="Base_Column_List"/>-->
         ca_film_schedule.*,
-        ca_film.cover AS cover
+        IFNULL( ca_film.cover,( SELECT t_config_field.`value` FROM t_config_field WHERE org_id = '100000000000000010' AND t_config_field.field = 'defaultImage' )) AS cover
         FROM ca_film_schedule
         LEFT JOIN
         ca_film ON ca_film.name = ca_film_schedule.film_name
@@ -92,4 +92,8 @@
     -->
         ORDER BY create_time DESC
     </select>
+
+    <!--<select id="queryDefaultImage" resultType="String">
+         select t_config_field.`value` from t_config_field  where org_id ='100000000000000010' and t_config_field.field='defaultImage'
+    </select>-->
 </mapper>

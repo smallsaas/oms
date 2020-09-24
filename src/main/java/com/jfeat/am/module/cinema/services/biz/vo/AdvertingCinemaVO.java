@@ -23,4 +23,19 @@ public class AdvertingCinemaVO {
      */
     private String city;
 
+    /**
+     * 影院详细地址
+     */
+    private String cinemaAddress;
+
+    /**
+     * 影院联系人
+     */
+    private String contactName;
+
+    /**
+     * 影院联系人电话
+     */
+    private String contact;
+
 }

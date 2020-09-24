@@ -26,4 +26,6 @@ public interface QueryFilmScheduleDao extends QueryMasterDao<FilmSchedule> {
      * Query entity model for details
      */
     FilmScheduleModel queryMasterModel(@Param("id") Long id);
+
+//    String queryDefaultImage();
 }

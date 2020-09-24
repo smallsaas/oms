@@ -56,6 +56,9 @@
             <id column="cinema_id" property="cinemaId" />
             <result column="cinema_name" property="cinemaName" />
             <result column="city" property="city" />
+            <result column="address" property="cinemaAddress" />
+            <result column="contact" property="contact" />
+            <result column="contact_name" property="contactName" />
         </collection>
     </resultMap>
 
@@ -86,6 +89,9 @@
        ca_cinema.id AS cinema_id,
        ca_cinema.name AS cinema_name,
        ca_cinema.city,
+       ca_cinema.address,
+       ca_cinema.contact,
+       ca_cinema.contact_name,
         <!--销售助理-->
        t_sys_user.name AS assistant_name,
         <!--电影名称-->
