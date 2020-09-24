@@ -147,17 +147,6 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
                 OrderStatusEnum.FINISHED.getValue(), note);
         orderOperateLogService.createMaster(log);
 
-        // 记录子订单日志
-        List<OrderTask> orderTaskList = orderTaskService.listExecutingTaskByOrderId(id);
-        Function<OrderTask, TaskOperateLog> logConvert = task -> {
-            String taskNote = taskOperateLogService.getFinishOperateNote(now);
-            return new TaskOperateLog(task.getId(), null,
-                    OrderTaskStatusEnum.FINISHED.getValue(), taskNote);
-        };
-        List<TaskOperateLog> taskOperateLogs = orderTaskList.stream()
-                .map(logConvert).collect(Collectors.toList());
-        taskOperateLogService.bulkAppendMasterList(taskOperateLogs);
-
         return affect > 0;
     }
 

@@ -20,6 +20,7 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * <p>
@@ -48,11 +49,26 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public Integer finishOrderTaskByOrderId(Long orderId) {
+        int affect = 0;
+        LocalDateTime now = LocalDateTime.now();
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.FINISHED.getValue())
                 .eq(OrderTask::getPlanningOrderId, orderId)
                 .ne(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue());
-        return orderTaskMapper.update(null, luw);
+        if ((affect = orderTaskMapper.update(null, luw)) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "订单结算异常！");
+        }
+
+        // 记录子订单日志
+        List<OrderTask> orderTaskList = listExecutingTaskByOrderId(orderId);
+        String taskNote = taskOperateLogService.getFinishOperateNote(now);
+        List<TaskOperateLog> taskOperateLogs = orderTaskList.stream()
+                .map(task -> new TaskOperateLog(task.getId(), null,
+                        OrderTaskStatusEnum.FINISHED.getValue(), taskNote))
+                .collect(Collectors.toList());
+        taskOperateLogService.bulkAppendMasterList(taskOperateLogs);
+
+        return affect;
     }
 
     @Override
