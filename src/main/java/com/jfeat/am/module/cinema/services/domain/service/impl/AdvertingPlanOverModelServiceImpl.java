@@ -170,6 +170,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 更新广告计划状态为已下单
         advertingPlan.setStatus(PlanStatusEnum.ORDER_PLACED.getValue());
         updateMaster(advertingPlan);
+
         // 记录计划状态操作日志
         String note = planOperateLogService.getOrderNote(now);
         PlanOperateLog log = new PlanOperateLog(id, advertingPlan.getAdvertiserId(),
@@ -182,10 +183,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         // 记录子订单状态日志
         String taskNote = taskOperateLogService.getCreateOperateNote(now);
-        Function<OrderTask, TaskOperateLog> convert = t -> new TaskOperateLog(t.getId(), null,
+        Function<OrderTask, TaskOperateLog> taskLogMap = t -> new TaskOperateLog(t.getId(), null,
                 OrderTaskStatusEnum.TO_BE_DELIVER.getValue(), taskNote);
         List<TaskOperateLog> taskLogList = orderTaskList.stream()
-                .map(convert).collect(Collectors.toList());
+                .map(taskLogMap).collect(Collectors.toList());
         taskOperateLogService.bulkAppendMasterList(taskLogList);
 
         return affect;
@@ -241,7 +242,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         Long planId = advertingPlan.getId();
         // 获取广告计划下影院
         List<Cinema> cinemas = Optional.ofNullable(cinemaQueryService.listCinemaByPlanId(planId))
-                .orElseThrow(() -> new RuntimeException("广告计划下影院不能为空！"));
+                .orElseThrow(() -> new BusinessException(BusinessCode.CodeBase, "广告计划下影院不能为空！"));
 
         List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {
