@@ -63,6 +63,21 @@ public class OrderTaskModel extends OrderTask{
      */
     private String cinemaAddress;
 
+    /**
+     * 影院城市
+     */
+    private String city;
+
+    /**
+     * 影院联系人
+     */
+    private String contactName;
+
+    /**
+     * 影院联系人电话
+     */
+    private String contact;
+
     //影片信息
     /**
      * 影片名称
@@ -181,4 +196,27 @@ public class OrderTaskModel extends OrderTask{
         this.cover = cover;
     }
 
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getContactName() {
+        return contactName;
+    }
+
+    public void setContactName(String contactName) {
+        this.contactName = contactName;
+    }
+
+    public String getContact() {
+        return contact;
+    }
+
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
 }
