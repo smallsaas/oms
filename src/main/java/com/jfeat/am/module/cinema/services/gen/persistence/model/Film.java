@@ -27,15 +27,6 @@ public class Film extends Model<Film> {
       @TableId(value = "id", type = IdType.AUTO)
       private Long id;
 
-      /**
-     * 所属组织ID
-     */
-      private Long orgId;
-
-      /**
-     * 组织标志
-     */
-      private String orgTag;
 
       /**
      * 影片名称
@@ -78,24 +69,7 @@ public class Film extends Model<Film> {
           this.id = id;
           return this;
       }
-    
-    public Long getOrgId() {
-        return orgId;
-    }
 
-      public Film setOrgId(Long orgId) {
-          this.orgId = orgId;
-          return this;
-      }
-    
-    public String getOrgTag() {
-        return orgTag;
-    }
-
-      public Film setOrgTag(String orgTag) {
-          this.orgTag = orgTag;
-          return this;
-      }
     
     public String getName() {
         return name;
@@ -189,8 +163,6 @@ public class Film extends Model<Film> {
     public String toString() {
         return "Film{" +
               "id=" + id +
-                  ", orgId=" + orgId +
-                  ", orgTag=" + orgTag +
                   ", name=" + name +
                   ", manufactureAreas=" + manufactureAreas +
                   ", cover=" + cover +
