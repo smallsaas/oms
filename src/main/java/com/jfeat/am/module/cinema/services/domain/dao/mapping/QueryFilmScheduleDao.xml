@@ -85,11 +85,12 @@
         <if test="endTime != null">
             <![CDATA[AND ca_film_schedule.end_time <= DATE(#{endTime)]]>
         </if>
-        <!--
     <if test="search != null and search != ''">
-        OR ca_film_schedule.name LIKE CONCAT('%',#{search},'%')
+        AND (ca_film_schedule.film_name LIKE CONCAT('%',#{search},'%')
+        OR ca_film_schedule.film_start_time LIKE CONCAT('%',#{search},'%')
+        OR ca_film_schedule.manufacture_areas LIKE CONCAT('%',#{search},'%')
+        )
     </if>
-    -->
         ORDER BY create_time DESC
     </select>
 
