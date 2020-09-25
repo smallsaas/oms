@@ -29,7 +29,7 @@ public interface QueryBillingStrategyDao extends QueryMasterDao<BillingStrategy>
     BillingStrategyModel queryMasterModel(@Param("id") Long id);
 
     /**
-     *  匹配计费策略,模糊搜索，为空则跳过
+     *  匹配计费策略,模糊搜索，为空则跳过， 如果匹配多个则选价格最大的一条
      */
     BillingStrategy queryBillingStrategy(@Param("query")BillingStrategyQuery query);
 }

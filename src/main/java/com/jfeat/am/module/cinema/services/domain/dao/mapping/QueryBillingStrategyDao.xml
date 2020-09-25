@@ -80,5 +80,7 @@
 
             AND (t.release_type = #{query.releaseType} OR ISNULL(t.release_type))
         </where>
+        <!-- 查询价格最高的一条 -->
+        ORDER BY t.price DESC LIMIT 1
     </select>
 </mapper>
