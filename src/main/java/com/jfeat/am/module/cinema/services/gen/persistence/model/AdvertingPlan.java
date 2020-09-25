@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.extension.activerecord.Model;
 import java.util.Date;
 
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.jfeat.am.module.cinema.util.Duration;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -109,6 +110,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 广告时长
      */
+    @Duration(message = "请输入正确的广告时长")
     private Integer duration;
 
     /**
