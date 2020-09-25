@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryFilmScheduleDao">
     <sql id="Base_Column_List">
-    ca_film_schedule.id, ca_film_schedule.org_id AS orgId, ca_film_schedule.org_tag AS orgTag, ca_film_schedule.film_id AS filmId, ca_film_schedule.film_name AS filmName, ca_film_schedule.manufacture_areas AS manufactureAreas, ca_film_schedule.producer, ca_film_schedule.film_start_time AS filmStartTime, ca_film_schedule.film_end_time AS filmEndTime, ca_film_schedule.status, ca_film_schedule.create_time AS createTime, ca_film_schedule.update_time AS updateTime,
+    ca_film_schedule.id, ca_film_schedule.film_id AS filmId, ca_film_schedule.film_name AS filmName, ca_film_schedule.manufacture_areas AS manufactureAreas, ca_film_schedule.producer, ca_film_schedule.film_start_time AS filmStartTime, ca_film_schedule.film_end_time AS filmEndTime, ca_film_schedule.status, ca_film_schedule.create_time AS createTime, ca_film_schedule.update_time AS updateTime,
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -26,24 +26,9 @@
         FROM ca_film_schedule
         LEFT JOIN
         ca_film ON ca_film.name = ca_film_schedule.film_name
-        <if test="record.orgId > 0">
-            ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
-        </if>
         WHERE 1=1
-        <if test="record.orgId > 0">
-            AND ca_film_schedule.org_id = ownedOrgIds.id
-        </if>
         <if test="record.id != null and record.id>0 ">
             AND ca_film_schedule.id LIKE CONCAT('%',#{record.id},'%')
-        </if>
-
-        <if test="record.orgId != null and record.orgId>0 ">
-            AND ca_film_schedule.org_id IN
-            (<include refid="QueryOwnedOrgIds"/>)
-        </if>
-
-        <if test="record.orgTag != null and record.orgTag!= ''">
-            AND ca_film_schedule.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
         </if>
 
         <if test="record.filmId != null and record.filmId>0 ">

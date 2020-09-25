@@ -134,8 +134,6 @@ public class FilmScheduleEndpoint {
                                   @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
                                   @RequestParam(name = "search", required = false) String search,
                                   @RequestParam(name = "id", required = false) Long id,
-                                  @RequestParam(name = "orgId", required = false) Long orgId,
-                                  @RequestParam(name = "orgTag", required = false) String orgTag,
                                   @RequestParam(name = "filmId", required = false) Long filmId,
                                   @RequestParam(name = "filmName", required = false) String filmName,
                                   @RequestParam(name = "manufactureAreas", required = false) String manufactureAreas,
@@ -167,10 +165,6 @@ public class FilmScheduleEndpoint {
 
         FilmScheduleRecord record = new FilmScheduleRecord();
         record.setId(id);
-        if (META.enabledSaaS()) {
-            record.setOrgId(JWTKit.getOrgId());
-        }
-        record.setOrgTag(orgTag);
         record.setFilmId(filmId);
         record.setFilmName(filmName);
         record.setManufactureAreas(manufactureAreas);

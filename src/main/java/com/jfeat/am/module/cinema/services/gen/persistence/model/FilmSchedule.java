@@ -26,15 +26,6 @@ public class FilmSchedule extends Model<FilmSchedule> {
       @TableId(value = "id", type = IdType.AUTO)
       private Long id;
 
-      /**
-     * 所属组织ID
-     */
-      private Long orgId;
-
-      /**
-     * 组织标志
-     */
-      private String orgTag;
 
       /**
      * 影片id
@@ -87,24 +78,6 @@ public class FilmSchedule extends Model<FilmSchedule> {
 
       public FilmSchedule setId(Long id) {
           this.id = id;
-          return this;
-      }
-    
-    public Long getOrgId() {
-        return orgId;
-    }
-
-      public FilmSchedule setOrgId(Long orgId) {
-          this.orgId = orgId;
-          return this;
-      }
-    
-    public String getOrgTag() {
-        return orgTag;
-    }
-
-      public FilmSchedule setOrgTag(String orgTag) {
-          this.orgTag = orgTag;
           return this;
       }
     
@@ -222,8 +195,6 @@ public class FilmSchedule extends Model<FilmSchedule> {
     public String toString() {
         return "FilmSchedule{" +
               "id=" + id +
-                  ", orgId=" + orgId +
-                  ", orgTag=" + orgTag +
                   ", filmId=" + filmId +
                   ", filmName=" + filmName +
                   ", manufactureAreas=" + manufactureAreas +

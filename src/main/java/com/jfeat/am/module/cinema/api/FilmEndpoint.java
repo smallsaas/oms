@@ -128,8 +128,6 @@ public class FilmEndpoint {
                           @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
                           @RequestParam(name = "search", required = false) String search,
                           @RequestParam(name = "id", required = false) Long id,
-                          @RequestParam(name = "orgId", required = false) Long orgId,
-                          @RequestParam(name = "orgTag", required = false) String orgTag,
                           @RequestParam(name = "name", required = false) String name,
                           @RequestParam(name = "manufactureAreas", required = false) String manufactureAreas,
                           @RequestParam(name = "cover", required = false) String cover,
@@ -157,10 +155,6 @@ public class FilmEndpoint {
 
         FilmRecord record = new FilmRecord();
         record.setId(id);
-        if (META.enabledSaaS()) {
-            record.setOrgId(JWTKit.getOrgId());
-        }
-        record.setOrgTag(orgTag);
         record.setName(name);
         record.setManufactureAreas(manufactureAreas);
         record.setCover(cover);
