@@ -255,13 +255,13 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             orderTask.setAdvertiserId(advertingPlan.getAdvertiserId());
             orderTask.setAssistantId(cinema.getAssistantId());
             orderTask.setTimeSlot(advertingPlan.getTimeSlot());
+            orderTask.setRoomNumber(cinema.getRoomNumber());
             orderTask.setReleaseType(advertingPlan.getReleaseType());
+            orderTask.setRound(CommonConstant.DEFAULT_ROUNDS);
             orderTask.setOrgId(cinema.getOrgId());
             orderTask.setCinemaId(cinema.getId());
-            orderTask.setRoomNumber(cinema.getRoomNumber());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
             orderTask.setFilmId(advertingPlan.getFilmId());
-            orderTask.setRound(CommonConstant.DEFAULT_ROUNDS);
             orderTask.setFilmStartDate(advertingPlan.getReleaseStartTime());
             orderTask.setFilmEndDate(advertingPlan.getReleaseEndTime());
             /*----------------------计算子订单预算 -------------------------*/
