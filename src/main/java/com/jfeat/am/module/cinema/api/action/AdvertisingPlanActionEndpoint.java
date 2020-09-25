@@ -1,5 +1,7 @@
 package com.jfeat.am.module.cinema.api.action;
 
+import com.jfeat.am.common.annotation.Permission;
+import com.jfeat.am.module.cinema.api.permission.AdvertingPlanPermission;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanOperateLogService;
@@ -36,24 +38,28 @@ public class AdvertisingPlanActionEndpoint {
         return SuccessTip.create(advertingPlanService.getPlanCounts());
     }
 
+    @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_REVIEW)
     @ApiOperation(value = "广告计划审核通过")
     @PostMapping("/{id}/action/approve")
     public Tip advertisingPlanApprove(@PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.advertisingPlanApprove(id));
     }
 
+    @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_REVIEW)
     @ApiOperation(value = "广告计划审核拒绝")
     @PostMapping("/{id}/action/reject")
     public Tip advertisingPlanReject(@PathVariable Long id, @RequestBody String reason) {
         return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, reason));
     }
 
+    @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_NEW)
     @ApiOperation(value = "广告主创建广告计划")
     @PostMapping("/action/create")
     public Tip createAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
         return SuccessTip.create(advertingPlanService.createAdvertisingPlan(advertisingPlanDTO));
     }
 
+    @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_ORDER)
     @ApiOperation(value = "广告计划下创建订单")
     @PostMapping("/{id}/action/confirm")
     public Tip advertisingPlanCreateOrder(@PathVariable Long id) {

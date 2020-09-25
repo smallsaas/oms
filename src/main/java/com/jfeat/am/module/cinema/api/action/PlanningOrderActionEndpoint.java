@@ -1,5 +1,7 @@
 package com.jfeat.am.module.cinema.api.action;
 
+import com.jfeat.am.common.annotation.Permission;
+import com.jfeat.am.module.cinema.api.permission.OrderPermission;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderOperateLogService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
@@ -36,6 +38,7 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.cancelPlanningOrder(id));
     }
 
+    @Permission(value = OrderPermission.ORDER_CONFIRM)
     @ApiOperation(value = "广告主确认订单结案")
     @PostMapping("/{id}/action/confirm")
     public Tip advertiserConfirm(@PathVariable Long id) {
@@ -48,12 +51,14 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
     }
 
+    @Permission(value = OrderPermission.ORDER_PROVIDE)
     @ApiOperation(value = "助理提交结案")
     @PostMapping("/{id}/action/provide")
     public Tip provideReport(@PathVariable Long id) {
         return SuccessTip.create(orderService.provideOrder(id));
     }
 
+    @Permission(value = OrderPermission.ORDER_FINISH)
     @ApiOperation(value = "结算订单")
     @GetMapping("/{id}/action/settle")
     public Tip advertiserApproveReport(@PathVariable Long id) {
