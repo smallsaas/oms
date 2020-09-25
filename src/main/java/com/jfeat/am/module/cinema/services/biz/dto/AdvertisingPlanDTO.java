@@ -7,7 +7,6 @@ import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.validator.constraints.NotBlank;
 
-import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
 import java.util.List;
@@ -50,7 +49,7 @@ public class AdvertisingPlanDTO {
     /**
      * 广告时长
      */
-    @Duration(message = "请输入正确的广告时长")
+    @Duration(message = "广告时长必须以15秒为基数")
     @ApiModelProperty(value = "广告时长")
     Integer duration;
 
