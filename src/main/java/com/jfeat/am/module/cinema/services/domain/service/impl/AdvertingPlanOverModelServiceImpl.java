@@ -258,6 +258,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             orderTask.setReleaseType(advertingPlan.getReleaseType());
             orderTask.setOrgId(cinema.getOrgId());
             orderTask.setCinemaId(cinema.getId());
+            orderTask.setRoomNumber(cinema.getRoomNumber());
             orderTask.setStatus(OrderTaskStatusEnum.TO_BE_DELIVER.getValue());
             orderTask.setFilmId(advertingPlan.getFilmId());
             orderTask.setRound(CommonConstant.DEFAULT_ROUNDS);
