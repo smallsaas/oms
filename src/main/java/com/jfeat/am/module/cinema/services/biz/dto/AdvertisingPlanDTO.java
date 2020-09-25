@@ -1,10 +1,13 @@
 package com.jfeat.am.module.cinema.services.biz.dto;
 
+import com.jfeat.am.module.cinema.util.Duration;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
+import org.hibernate.validator.constraints.NotBlank;
 
+import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
 import java.util.List;
@@ -21,7 +24,7 @@ public class AdvertisingPlanDTO {
     /**
      * 广告名称
      */
-    @NotNull(message = "广告名称不能为空")
+    @NotBlank(message = "广告名称不能为空")
     @ApiModelProperty(value = "广告名称")
     String name;
 
@@ -44,10 +47,10 @@ public class AdvertisingPlanDTO {
     @ApiModelProperty(value = "广告投放结束时间")
     Date releaseEndTime;
 
-
     /**
      * 广告时长
      */
+    @Duration(message = "请输入正确的广告时长")
     @ApiModelProperty(value = "广告时长")
     Integer duration;
 
