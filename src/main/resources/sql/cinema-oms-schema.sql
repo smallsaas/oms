@@ -81,7 +81,7 @@ CREATE TABLE `ca_film` (
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `name` varchar(255) NOT NULL COMMENT '影片名称',
   `manufacture_areas` varchar(255) NOT NULL COMMENT '出品地区',
-  `cover` varchar(255) NOT NULL COMMENT '影片封面',
+  `cover` varchar(255) DEFAULT NULL COMMENT '影片封面',
   `producer` varchar(255) NOT NULL COMMENT '影片出品方',
   `film_code` varchar(50) NOT NULL COMMENT '影片编号',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
