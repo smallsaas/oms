@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -241,8 +242,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     private List<OrderTask> createOrderTask(AdvertingPlan advertingPlan) {
         Long planId = advertingPlan.getId();
         // 获取广告计划下影院
-        List<Cinema> cinemas = Optional.ofNullable(cinemaQueryService.listCinemaByPlanId(planId))
-                .orElseThrow(() -> new BusinessException(BusinessCode.CodeBase, "广告计划下影院不能为空！"));
+        List<Cinema> cinemas = cinemaQueryService.listCinemaByPlanId(planId);
+        if (CollectionUtil.isEmpty(cinemas)) {
+            throw new BusinessException(BusinessCode.CodeBase, "广告计划下影院不能为空！");
+        }
 
         List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {

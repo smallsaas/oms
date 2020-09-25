@@ -52,7 +52,7 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
         BillingStrategy strategy = queryBillingStrategy(query);
         if (strategy == null) {
             // TODO 计费异常设置预算为0
-            log.info("计算预算异常！orderTaskId: {} cinemaId: {}", orderTask.getId(), cinema.getId());
+            log.info("计算预算异常！ cinemaId: {}", cinema.getId());
             return new BigDecimal(0);
         }
 
