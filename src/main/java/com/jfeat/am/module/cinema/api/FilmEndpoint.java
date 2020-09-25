@@ -7,6 +7,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -65,7 +66,7 @@ public class FilmEndpoint {
     @Permission(FilmPermission.FILM_NEW)
     @PostMapping
     @ApiOperation(value = "新建 Film", response = Film.class)
-    public Tip createFilm(@RequestBody Film entity) {
+    public Tip createFilm(@Validated @RequestBody Film entity) {
 
         Integer affected = 0;
         try {

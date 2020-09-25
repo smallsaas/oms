@@ -11,6 +11,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -76,7 +77,7 @@ public class OrderTaskEndpoint {
     @Permission(OrderTaskPermission.ORDERTASK_NEW)
     @PostMapping
     @ApiOperation(value = "新建 OrderTask", response = OrderTaskModel.class)
-    public Tip createOrderTask(@RequestBody OrderTaskModel entity) {
+    public Tip createOrderTask(@Validated @RequestBody OrderTaskModel entity) {
 
         Integer affected = 0;
         try {

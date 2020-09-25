@@ -16,6 +16,7 @@ import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -103,7 +104,7 @@ public class PlanningOrderOverModelEndpoint {
     @Permission(OrderPermission.ORDER_NEW)
     @PostMapping
     @ApiOperation(value = "新建 Order", response = PlanningOrderModel.class)
-    public Tip createOrder(@RequestBody PlanningOrderModel entity) {
+    public Tip createOrder(@Validated @RequestBody PlanningOrderModel entity) {
 
         Integer affected = 0;
         try {

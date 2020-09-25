@@ -13,6 +13,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**
@@ -36,6 +37,7 @@ public class BillingStrategy extends Model<BillingStrategy> {
     /**
      * 策略名称
      */
+    @NotNull
     private String name;
 
     /**

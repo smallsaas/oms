@@ -11,8 +11,10 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NonNull;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**
@@ -47,6 +49,7 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
     /**
      * 素材名称
      */
+    @NotNull
     private String name;
 
     /**

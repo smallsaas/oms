@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -59,6 +60,7 @@ public class OrderTask extends Model<OrderTask> {
     /**
      * 子订单编号
      */
+    @NotNull
     private String taskNumber;
 
     /**

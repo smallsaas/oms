@@ -11,6 +11,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -51,6 +52,7 @@ public class PlanningOrder extends Model<PlanningOrder> {
     /**
      * 订单编号
      */
+    @NotNull
     private String orderNumber;
 
     /**

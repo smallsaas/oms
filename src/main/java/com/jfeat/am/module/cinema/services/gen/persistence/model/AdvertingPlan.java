@@ -15,6 +15,7 @@ import lombok.EqualsAndHashCode;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**
@@ -63,11 +64,13 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 计划编号
      */
+    @NotNull
     private String planNumber;
 
     /**
      * 广告名称
      */
+    @NotNull
     private String name;
 
     /**

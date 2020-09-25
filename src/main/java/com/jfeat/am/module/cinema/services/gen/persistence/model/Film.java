@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**
@@ -39,6 +40,7 @@ public class Film extends Model<Film> {
       /**
      * 影片名称
      */
+      @NotNull
       private String name;
 
       /**

@@ -25,6 +25,7 @@ import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -60,7 +61,7 @@ public class AdvertingPlanOverModelEndpoint {
     @Permission(AdvertingPlanPermission.ADVERTINGPLAN_NEW)
     @PostMapping
     @ApiOperation(value = "新建 AdvertingPlan", response = AdvertingPlanModel.class)
-    public Tip createAdvertingPlan(@RequestBody AdvertingPlanModel entity) {
+    public Tip createAdvertingPlan(@Validated @RequestBody AdvertingPlanModel entity) {
 
         Integer affected = 0;
         try {
