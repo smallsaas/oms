@@ -20,7 +20,17 @@
 
     <select id="findFilmPage" resultType="FilmRecord" parameterType="FilmRecord">
         SELECT
-        <include refid="Base_Column_List"/>
+        <!--<include refid="Base_Column_List"/>-->
+        ca_film.id,
+        ca_film.org_id AS orgId,
+        ca_film.org_tag AS orgTag,
+        ca_film.name,
+        ca_film.manufacture_areas AS manufactureAreas,
+        IFNULL( ca_film.cover,( SELECT t_config_field.`value` FROM t_config_field WHERE org_id = '100000000000000010' AND t_config_field.field = 'defaultImage' )) AS cover,
+        ca_film.producer,
+        ca_film.film_code AS filmCode,
+        ca_film.create_time AS createTime,
+        ca_film.update_time AS updateTime
 
         FROM ca_film
         <if test="record.orgId > 0">
