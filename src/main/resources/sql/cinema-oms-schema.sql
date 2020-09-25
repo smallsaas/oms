@@ -23,7 +23,7 @@ CREATE TABLE `ca_adverting_material` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
-  `name` varchar(255) DEFAULT NULL COMMENT '素材名称',
+  `name` varchar(255) NOT NULL COMMENT '素材名称',
   `advertiser_resource_url` varchar(255) DEFAULT NULL COMMENT '广告主云盘地址',
   `advertiser_resource_password` varchar(255) DEFAULT NULL COMMENT '广告主云盘密码',
   `assistant_resource_url` varchar(255) DEFAULT NULL COMMENT '商务人员主云盘地址',
@@ -50,7 +50,7 @@ CREATE TABLE `ca_adverting_plan` (
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
   `plan_number` varchar(50) NOT NULL COMMENT '计划编号',
-  `name` varchar(255) DEFAULT NULL COMMENT '广告名称',
+  `name` varchar(255) NOT NULL COMMENT '广告名称',
   `budget` decimal(10,2) DEFAULT NULL COMMENT '广告预算',
   `time_slot` varchar(255) DEFAULT NULL COMMENT '广告播放时间段（一分钟内、1-3分钟、3分钟后）',
   `release_type` varchar(50) DEFAULT NULL COMMENT '广告投放类型(贴片， 按场次)',
@@ -116,7 +116,7 @@ CREATE TABLE `ca_film_schedule` (
 DROP TABLE IF EXISTS `ca_order_task`;
 CREATE TABLE `ca_order_task` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `task_number` varchar(255) DEFAULT NULL COMMENT '子订单编号',
+  `task_number` varchar(255) NOT NULL COMMENT '子订单编号',
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
@@ -135,7 +135,7 @@ CREATE TABLE `ca_order_task` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `budget` decimal(10,2) DEFAULT NULL COMMENT '子订单预算',
   PRIMARY KEY (`id`),
-  UNIQUE KEY (`task_number`)
+  UNIQUE (`org_id`,`task_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 
@@ -260,5 +260,7 @@ CREATE TABLE `ca_plan_operate_log` (
   `note` varchar(255) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
 
 
