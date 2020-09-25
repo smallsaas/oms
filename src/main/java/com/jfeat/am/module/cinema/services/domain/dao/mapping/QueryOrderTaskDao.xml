@@ -179,11 +179,11 @@
         <if test="endTime != null">
             <![CDATA[AND ca_order_task.create_time <= DATE(#{endTime})]]>
         </if>
-        <!--
     <if test="search != null and search != ''">
-        OR ca_order_task.name LIKE CONCAT('%',#{search},'%')
+        AND (ca_order_task.task_number LIKE CONCAT('%',#{search},'%')
+        OR ca_cinema.name LIKE CONCAT('%',#{search},'%')
+        )
     </if>
-    -->
         ORDER BY create_time DESC
     </select>
 </mapper>
