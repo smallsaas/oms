@@ -5,6 +5,8 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import javax.validation.constraints.NotNull;
+
 /**
  * Created on 2020/9/12 5:20 下午.
  * 创建结案文件dto
@@ -14,9 +16,11 @@ import lombok.experimental.FieldDefaults;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ReportFileUploadDTO {
 
+    @NotNull(message = "文件不能为空")
     @ApiModelProperty(value = "结案报告文件")
     String fileUrl;
 
+    @NotNull(message = "文件名不能为空")
     @ApiModelProperty(value = "结案报告文件名称")
     String fileName;
 }
