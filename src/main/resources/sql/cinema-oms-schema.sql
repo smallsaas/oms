@@ -35,7 +35,8 @@ CREATE TABLE `ca_adverting_material` (
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`),
-  UNIQUE (`org_id`)
+  UNIQUE (`org_id`, `name`),
+  UNIQUE (`org_id`, `file_url`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -86,7 +87,7 @@ CREATE TABLE `ca_film` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
-  UNIQUE (`org_id`)
+  UNIQUE (`name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
@@ -106,8 +107,7 @@ CREATE TABLE `ca_film_schedule` (
   `status` varchar(50) NOT NULL COMMENT '上映状态（未上映，上映中，已上映）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  PRIMARY KEY (`id`),
-  UNIQUE (`org_id`)
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
