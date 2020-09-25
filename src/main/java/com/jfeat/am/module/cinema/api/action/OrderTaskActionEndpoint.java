@@ -10,6 +10,7 @@ import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -41,7 +42,7 @@ public class OrderTaskActionEndpoint {
     @Permission(value = OrderTaskPermission.ORDERTASK_PROVIDE)
     @ApiOperation(value = "影院方上传子订单结案")
     @PostMapping("/{id}/action/provide")
-    public Tip completeOrderTask(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileDTO) {
+    public Tip completeOrderTask(@PathVariable Long id, @Validated @RequestBody ReportFileUploadDTO reportFileDTO) {
         return SuccessTip.create(orderTaskService.cinemaUploadReportFile(id, reportFileDTO));
     }
 
