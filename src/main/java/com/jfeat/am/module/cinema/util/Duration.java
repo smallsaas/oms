@@ -12,7 +12,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
  * Created on 2020/9/25 3:28 下午.
- *
+ * 广告时长校验注解
  * @author Wen Hao
  */
 @Target({ FIELD, ANNOTATION_TYPE,  PARAMETER })
