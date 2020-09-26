@@ -123,11 +123,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         planCinemaService.bulkAppendMasterList(planCinemas);
 
         // 计划和素材的关联
-        List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
+        /*List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
         List<PlanMaterial> planMaterials = materialIds.stream()
                 .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
                 .collect(Collectors.toList());
-        planMaterialService.bulkAppendMasterList(planMaterials);
+        planMaterialService.bulkAppendMasterList(planMaterials);*/
 
         // 状态转换日志
         String note = planOperateLogService.getCreateNote(now);
