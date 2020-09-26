@@ -226,7 +226,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             throw new BusinessException(BusinessCode.CodeBase, "审核计划异常！");
         }
         // 记录日志
-        String note = planOperateLogService.getReviewRejectNote(now);
+        String note = planOperateLogService.getReviewRejectNote(now, reason);
         PlanOperateLog log = new PlanOperateLog(id, null,
                 PlanStatusEnum.ABOLISHED.getValue(), note);
         planOperateLogService.createMaster(log);
