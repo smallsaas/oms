@@ -1,6 +1,8 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -13,6 +15,9 @@ import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanOverModelServiceImpl;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.CinemaMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -78,6 +83,13 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     TaskOperateLogService taskOperateLogService;
 
+    @Resource
+    PlanCinemaMapper planCinemaMapper;
+
+    @Resource
+    PlanMaterialMapper planMaterialMapper;
+
+
     @Override
     public PlanCountVO getPlanCounts() {
         return queryAdvertingPlanDao.queryPlanCountVO();
@@ -122,6 +134,56 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
         planOperateLogService.createMaster(log);
+
+        return affect;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Integer updateAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO,Long planId) {
+        Integer affect = 0;
+        LocalDateTime now = LocalDateTime.now();
+
+        LambdaUpdateWrapper<AdvertingPlan> updateWrapper = Wrappers.<AdvertingPlan>lambdaUpdate()
+                .set(AdvertingPlan::getReleaseStartTime,advertisingPlanDTO.getReleaseStartTime())
+                .set(AdvertingPlan::getReleaseEndTime,advertisingPlanDTO.getReleaseEndTime())
+                .set(AdvertingPlan::getReleaseType,advertisingPlanDTO.getReleaseType())
+                .set(AdvertingPlan::getDuration,advertisingPlanDTO.getDuration())
+                .set(AdvertingPlan::getName,advertisingPlanDTO.getName())
+                .set(AdvertingPlan::getTimeSlot,advertisingPlanDTO.getTimeSlot())
+                .set(AdvertingPlan::getType,advertisingPlanDTO.getType())
+                .set(AdvertingPlan::getFilmId,advertisingPlanDTO.getFilmId())
+                .eq(AdvertingPlan::getId,planId);
+        // TODO 更新
+        if(getMasterMapper().update(null, updateWrapper) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase,"更新异常！");
+        }
+//        Long planId = advertingPlan.getId();
+
+        //删除计划关联的影院
+        LambdaQueryWrapper<PlanCinema> queryPlanCinema = Wrappers.<PlanCinema>lambdaQuery()
+                .eq(PlanCinema::getPlanId,planId);
+         planCinemaMapper.delete(queryPlanCinema);
+
+        // 计划和影院的关联
+        List<Long> cinemaIds = advertisingPlanDTO.getCinemaIds();
+        List<PlanCinema> planCinemas = cinemaIds.stream()
+                .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
+        planCinemaService.bulkAppendMasterList(planCinemas);
+
+
+        //删除计划关联的素材
+        LambdaQueryWrapper<PlanMaterial> queryPlanMaterial = Wrappers.<PlanMaterial>lambdaQuery()
+                .eq(PlanMaterial::getPlanId,planId);
+        planMaterialMapper.delete(queryPlanMaterial);
+
+        // 计划和素材的关联
+        List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
+        List<PlanMaterial> planMaterials = materialIds.stream()
+                .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
+                .collect(Collectors.toList());
+        planMaterialService.bulkAppendMasterList(planMaterials);
+
 
         return affect;
     }

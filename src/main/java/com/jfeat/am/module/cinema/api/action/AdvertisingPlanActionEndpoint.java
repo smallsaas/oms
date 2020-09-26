@@ -72,5 +72,12 @@ public class AdvertisingPlanActionEndpoint {
         return SuccessTip.create(planOperateLogService.listOperateLogByPlanId(id));
     }
 
+    @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_NEW)
+    @ApiOperation(value = "广告主创建广告计划")
+    @PostMapping("/action/update")
+    public Tip updateAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO,Long planId) {
+        return SuccessTip.create(advertingPlanService.updateAdvertisingPlan(advertisingPlanDTO,planId));
+    }
+
 
 }
