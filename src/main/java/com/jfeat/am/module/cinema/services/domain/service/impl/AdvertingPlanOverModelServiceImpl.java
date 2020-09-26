@@ -156,7 +156,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .eq(AdvertingPlan::getId,planId);
         // TODO 更新
         if(getMasterMapper().update(null, updateWrapper) == 0) {
-            throw new BusinessException(BusinessCode.CodeBase,"更新异常！");
+            throw new BusinessException(BusinessCode.CodeBase,"更新异常11！");
         }
 //        Long planId = advertingPlan.getId();
 
@@ -167,9 +167,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         // 计划和影院的关联
         List<Long> cinemaIds = advertisingPlanDTO.getCinemaIds();
+        if(cinemaIds!=null){
         List<PlanCinema> planCinemas = cinemaIds.stream()
                 .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
-        planCinemaService.bulkAppendMasterList(planCinemas);
+        planCinemaService.bulkAppendMasterList(planCinemas);}
 
 
         //删除计划关联的素材
@@ -177,12 +178,15 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .eq(PlanMaterial::getPlanId,planId);
         planMaterialMapper.delete(queryPlanMaterial);
 
+
         // 计划和素材的关联
         List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
-        List<PlanMaterial> planMaterials = materialIds.stream()
-                .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
-                .collect(Collectors.toList());
-        planMaterialService.bulkAppendMasterList(planMaterials);
+        if(materialIds!=null) {
+            List<PlanMaterial> planMaterials = materialIds.stream()
+                    .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
+                    .collect(Collectors.toList());
+            planMaterialService.bulkAppendMasterList(planMaterials);
+        }
 
 
         return affect;
