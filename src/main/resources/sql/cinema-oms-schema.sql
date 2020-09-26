@@ -77,13 +77,11 @@ CREATE TABLE `ca_adverting_plan` (
 DROP TABLE IF EXISTS `ca_film`;
 CREATE TABLE `ca_film` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
-  `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `name` varchar(255) NOT NULL COMMENT '影片名称',
   `manufacture_areas` varchar(255) NOT NULL COMMENT '出品地区',
   `cover` varchar(255) DEFAULT NULL COMMENT '影片封面',
-  `producer` varchar(255) NOT NULL COMMENT '影片出品方',
-  `film_code` varchar(50) NOT NULL COMMENT '影片编号',
+  `producer` varchar(255) DEFAULT NULL COMMENT '影片出品方',
+  `film_code` varchar(50) DEFAULT NULL COMMENT '影片编号',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
@@ -96,9 +94,7 @@ CREATE TABLE `ca_film` (
 DROP TABLE IF EXISTS `ca_film_schedule`;
 CREATE TABLE `ca_film_schedule` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
-  `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
-  `film_id` bigint(20) NOT NULL COMMENT '影片id',
+  `film_id` bigint(20) DEFAULT NULL COMMENT '影片id',
   `film_name` varchar(100) NOT NULL COMMENT '影片名称',
   `manufacture_areas` varchar(255) NOT NULL COMMENT '出品地区',
   `producer` varchar(255) NOT NULL COMMENT '影片出品方',
@@ -133,6 +129,7 @@ CREATE TABLE `ca_order_task` (
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '子订单结案文件名称',
   `status` varchar(50)  NOT NULL COMMENT '订单状态（待投放、投放中、投放结束、已结案、已结算 ）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `room_number` int(10) NULL DEFAULT 0 COMMENT '影厅数',
   `budget` decimal(10,2) DEFAULT NULL COMMENT '子订单预算',
   PRIMARY KEY (`id`),
   UNIQUE (`org_id`,`task_number`)
@@ -150,7 +147,7 @@ CREATE TABLE `ca_order_task_history` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `film_name` varchar(100) DEFAULT NULL COMMENT '影片名',
-  `film_id` bigint(20) NOT NULL COMMENT '影片id',
+  `film_id` bigint(20) DEFAULT NULL COMMENT '影片id',
   `from_film_start_date` datetime DEFAULT NULL COMMENT '排期播放开始日期',
   `from_film_end_date` datetime DEFAULT NULL COMMENT '排期播放结束日期',
   `to_film_start_date` datetime DEFAULT NULL COMMENT '排期播放开始日期',
@@ -210,6 +207,7 @@ CREATE TABLE `ca_planning_order` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `report_file_url` varchar(255) DEFAULT NULL COMMENT '订单结案文件url',
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '订单结案文件名称',
+  `round` smallint(6) NULL DEFAULT NULL COMMENT '总场次',
   PRIMARY KEY (`id`),
   UNIQUE (`org_id`,`order_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
@@ -217,16 +215,16 @@ CREATE TABLE `ca_planning_order` (
 DROP TABLE IF EXISTS `ca_billing_strategy`;
 CREATE TABLE `ca_billing_strategy` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `city_level` varchar(255) DEFAULT NULL COMMENT '城市级别',
-  `box_office` varchar(255) DEFAULT NULL COMMENT '票房级别',
-  `time_slot` varchar(255) DEFAULT NULL COMMENT '广告位（时间段）',
-  `release_type` varchar(255) DEFAULT NULL COMMENT '投放类型',
+  `city_level` varchar(50) DEFAULT NULL COMMENT '城市级别',
+  `box_office` varchar(50) DEFAULT NULL COMMENT '票房级别',
+  `time_slot` varchar(50) DEFAULT NULL COMMENT '广告位（时间段）',
+  `release_type` varchar(50) DEFAULT NULL COMMENT '投放类型',
   `note` varchar(255) DEFAULT NULL COMMENT '备注',
   `price` decimal(10,2) DEFAULT NULL COMMENT '单价',
   `retail_price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT NULL  COMMENT '更新时间',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
   UNIQUE (`city_level`,`box_office`,`time_slot`,`release_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
