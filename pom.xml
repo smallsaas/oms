@@ -42,11 +42,35 @@
         </dependency>
 
 
+        <!-- https://mvnrepository.com/artifact/cn.hutool/hutool-http -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-http</artifactId>
+            <version>5.2.5</version>
+        </dependency>
+
+
     </dependencies>
 
 
     <build>
         <plugins>
+
+            <plugin>
+                <groupId>com.jfeat</groupId>
+                <artifactId>cg-maven-plugin</artifactId>
+                <version>1.2.0</version>
+                <configuration>
+                    <sqlDir>src/main/resources/cg</sqlDir>
+                    <moduleName>cinema</moduleName>
+                    <parentPackage>com.jfeat.am.module</parentPackage>
+                    <outputDir>src/main/java</outputDir>
+                    <fileOverride>false</fileOverride>
+                    <tables>
+                        <table>ca_task_operate_log</table>
+                    </tables>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>com.github.kongchen</groupId>
                 <artifactId>swagger-maven-plugin</artifactId>

@@ -41,6 +41,8 @@ spring:
     active: dev
   mvc:
     static-path-pattern: /static/**
+    resources:
+      static-locations: classpath:/static/,classpath:/META-INF/resources/,classpath:/META-INF/resources/webjars/
     view:
       prefix: /WEB-INF/view/
       suffix: .html
@@ -102,7 +104,7 @@ am:
 spring:
   profiles: dev
   datasource:
-      url: jdbc:mysql://localhost:3306/3?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+      url: jdbc:mysql://192.168.3.227:3307/cinema?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
       username: root
       password: root
 #      url: jdbc:mysql://120.24.235.88/test?characterEncoding=utf8&autoReconnect=true&useUnicode=true&useSSL=false&serverTimezone=GMT%2B8
@@ -113,7 +115,7 @@ spring:
       sql-script-encoding: UTF-8
       schema: classpath*:sql/**/*-schema.sql
       data: classpath*:sql/**/*-data.sql
-      initialize: true
+      initialize: false
 
 logging:
   level: debug
