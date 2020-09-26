@@ -23,6 +23,13 @@ public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanOverMode
     Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO);
 
     /**
+     * 编辑广告计划
+     * @param advertisingPlanDTO - dto
+     * @return
+     */
+    Integer updateAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO,Long id);
+
+    /**
      * 广告计划创建订单
      * @param id    - 广告计划id
      * @return
