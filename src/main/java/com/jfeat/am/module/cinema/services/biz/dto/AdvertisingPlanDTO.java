@@ -34,6 +34,12 @@ public class AdvertisingPlanDTO {
     String type;
 
     /**
+     * 广告位
+     */
+    @ApiModelProperty(value = "广告位")
+    String timeSlot;
+
+    /**
      * 投放类型(贴片， 按场次)
      */
     @NotNull(message = "广告投放类型不能为空")
