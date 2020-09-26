@@ -78,7 +78,7 @@ DROP TABLE IF EXISTS `ca_film`;
 CREATE TABLE `ca_film` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL COMMENT '影片名称',
-  `manufacture_areas` varchar(255) DEFAULT NULL COMMENT '出品地区',
+  `manufacture_areas` varchar(255) NOT NULL COMMENT '出品地区',
   `cover` varchar(255) DEFAULT NULL COMMENT '影片封面',
   `producer` varchar(255) DEFAULT NULL COMMENT '影片出品方',
   `film_code` varchar(50) DEFAULT NULL COMMENT '影片编号',
@@ -224,7 +224,7 @@ CREATE TABLE `ca_billing_strategy` (
   `retail_price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT NULL  COMMENT '更新时间',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
   UNIQUE (`city_level`,`box_office`,`time_slot`,`release_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
