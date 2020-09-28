@@ -223,11 +223,11 @@
 
         <!--  2 个人用户 -->
         <if test="userType != null and userType == 2"  >
-            and ca_advertiser.assistant_id = #{userId}
+            and ca_planning_order.assistant_id = #{userId}
         </if>
         <!--  3 个人组织用户 -->
         <if test="userType != null and userType == 3"  >
-            and ca_advertiser.assistant_id in  <include refid="userTypeThree"/>
+            and ca_planning_order.assistant_id in  <include refid="userTypeThree"/>
         </if>
 
 
