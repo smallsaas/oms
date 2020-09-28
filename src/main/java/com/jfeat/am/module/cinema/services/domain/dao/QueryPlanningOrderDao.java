@@ -20,7 +20,9 @@ public interface QueryPlanningOrderDao extends QueryMasterDao<PlanningOrder> {
     */
     List<PlanningOrderRecord> findOrderPage(Page<PlanningOrderRecord> page, @Param("record") PlanningOrderRecord record,
                                             @Param("search") String search, @Param("orderBy") String orderBy,
-                                            @Param("startTime") Date startTime, @Param("endTime") Date endTime);
+                                            @Param("startTime") Date startTime, @Param("endTime") Date endTime
+                                            ,@Param("userType")Integer userType,@Param("userId")Long userId
+                                            ,@Param("bUserType")String bUserType);
 
     /*
      * Query entity model for details
