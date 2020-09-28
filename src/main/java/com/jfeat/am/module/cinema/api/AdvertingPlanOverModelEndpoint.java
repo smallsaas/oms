@@ -222,10 +222,17 @@ public class AdvertingPlanOverModelEndpoint {
         record.setUpdateTime(updateTime);
         record.setNote(note);
         record.setStatus(status);
+        //**********************隔离相关***********************//
+        Integer userType = JWTKit.getUserType();
+        Long userId = JWTKit.getUserId();
+        String bUserType = JWTKit.getBUserType();
+        if(bUserType == "SYSTEM"){
+            record.setOrgId(JWTKit.getOrgId());
+        }
         if(applyTime!=null && applyTime.length==2) {
-            page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, applyTime[0], applyTime[1]));
+            page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, applyTime[0], applyTime[1],userType,userId,bUserType));
         }else {
-            page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, null, null));
+            page.setRecords(queryAdvertingPlanDao.findAdvertingPlanPage(page, record, search, orderBy, null, null,userType,userId,bUserType));
         }
 
         return SuccessTip.create(page);

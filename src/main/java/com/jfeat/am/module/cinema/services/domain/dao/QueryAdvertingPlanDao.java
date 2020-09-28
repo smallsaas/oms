@@ -20,7 +20,9 @@ public interface QueryAdvertingPlanDao extends QueryMasterDao<AdvertingPlan> {
      */
     List<AdvertingPlanRecord> findAdvertingPlanPage(Page<AdvertingPlanRecord> page, @Param("record") AdvertingPlanRecord record,
                                                     @Param("search") String search, @Param("orderBy") String orderBy,
-                                                    @Param("startTime") Date startTime, @Param("endTime") Date endTime);
+                                                    @Param("startTime") Date startTime, @Param("endTime") Date endTime
+                                                    ,@Param("userType")Integer userType,@Param("userId")Long userId
+                                                    ,@Param("bUserType")String bUserType);
 
     /*
      * Query entity model for details
