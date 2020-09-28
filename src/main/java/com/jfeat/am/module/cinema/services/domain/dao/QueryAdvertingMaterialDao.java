@@ -20,7 +20,9 @@ public interface QueryAdvertingMaterialDao extends QueryMasterDao<AdvertingMater
     */
     List<AdvertingMaterialRecord> findAdvertingMaterialPage(Page<AdvertingMaterialRecord> page, @Param("record") AdvertingMaterialRecord record,
                                                            @Param("search") String search, @Param("orderBy") String orderBy,
-                                                           @Param("startTime") Date startTime, @Param("endTime") Date endTime);
+                                                           @Param("startTime") Date startTime, @Param("endTime") Date endTime
+                                                          ,@Param("userType")Integer userType,@Param("userId")Long userId
+                                                          ,@Param("bUserType")String bUserType);
 
     /*
      * Query entity model for details
