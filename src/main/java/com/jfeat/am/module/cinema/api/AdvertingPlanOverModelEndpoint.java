@@ -105,7 +105,7 @@ public class AdvertingPlanOverModelEndpoint {
     @Permission(AdvertingPlanPermission.ADVERTINGPLAN_EDIT)
     @PutMapping("/{id}")
     @ApiOperation(value = "修改 AdvertingPlan", response = AdvertingPlanModel.class)
-    public Tip updateAdvertingPlan(@PathVariable Long id, @RequestBody AdvertingPlanModel entity) {
+    public Tip updateAdvertingPlan(@PathVariable Long id, @Validated @RequestBody AdvertingPlanModel entity) {
         entity.setId(id);
         return SuccessTip.create(advertingPlanOverModelService.updateMaster(entity, null, null, null));
 //        return SuccessTip.create(advertingPlanService.updateMaster(entity, null, null, null));

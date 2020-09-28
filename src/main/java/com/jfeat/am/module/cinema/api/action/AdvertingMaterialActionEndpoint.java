@@ -1,5 +1,8 @@
 package com.jfeat.am.module.cinema.api.action;
 
+import com.jfeat.am.common.annotation.Permission;
+import com.jfeat.am.module.cinema.api.permission.AdvertingMaterialPermission;
+import com.jfeat.am.module.cinema.api.permission.AdvertingPlanPermission;
 import com.jfeat.am.module.cinema.services.biz.dto.BusinessMaterialUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
 import com.jfeat.crud.base.tips.SuccessTip;
@@ -25,6 +28,7 @@ public class AdvertingMaterialActionEndpoint {
     @Resource
     AdvertingMaterialService advertingMaterialService;
 
+    @Permission(value = AdvertingMaterialPermission.ADVERTINGMATERIALSW_EDIT)
     @ApiOperation(value = "商务人员上传广告素材云盘")
     @PostMapping("/{id}/action/business/uploadResource")
     public Tip BusinessAssistantUpdateMaterialResource(@PathVariable Long id, @Validated @RequestBody BusinessMaterialUploadDTO businessMaterialUploadDTO) {
