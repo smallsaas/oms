@@ -122,18 +122,13 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
 
-        // 计划和素材的关联
-        /*List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
-        List<PlanMaterial> planMaterials = materialIds.stream()
-                .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
-                .collect(Collectors.toList());
-        planMaterialService.bulkAppendMasterList(planMaterials);*/
-
         // 状态转换日志
         String note = planOperateLogService.getCreateNote(now);
         PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
         planOperateLogService.createMaster(log);
+
+        // 发送短信
 
         return affect;
     }
@@ -236,7 +231,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Transactional(rollbackFor = Exception.class)
     public Boolean advertisingPlanApprove(Long id) {
         LocalDateTime now = LocalDateTime.now();
-        AdvertingPlan advertingPlan = Optional.ofNullable(retrieveMaster(id))
+        AdvertingPlan advertingPlan = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划！"));
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
                 .set(AdvertingPlan::getStatus, PlanStatusEnum.REVIEW_APPROVED.getValue())
