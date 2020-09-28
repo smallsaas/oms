@@ -100,7 +100,7 @@ CREATE TABLE `ca_film_schedule` (
   `producer` varchar(255) NOT NULL COMMENT '影片出品方',
   `film_start_time` datetime DEFAULT NULL COMMENT '播放开始时间',
   `film_end_time` datetime DEFAULT NULL COMMENT '播放结束时间',
-  `status` varchar(50) NOT NULL COMMENT '上映状态（未上映，上映中，已上映）',
+  `status` varchar(50) NOT NULL COMMENT '上映状态（TO_BE_RELEASE(未上映)，BEING_RELEASE(上映中)，ALREADY_RELEASED(下架)）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
@@ -215,6 +215,7 @@ CREATE TABLE `ca_planning_order` (
 DROP TABLE IF EXISTS `ca_billing_strategy`;
 CREATE TABLE `ca_billing_strategy` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL COMMENT '策略名称',
   `city_level` varchar(50) DEFAULT NULL COMMENT '城市级别',
   `box_office` varchar(50) DEFAULT NULL COMMENT '票房级别',
   `time_slot` varchar(50) DEFAULT NULL COMMENT '广告位（时间段）',
