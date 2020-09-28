@@ -1,7 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -15,7 +15,6 @@ import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanOverModelServiceImpl;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.CinemaMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
@@ -31,6 +30,7 @@ import javax.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -142,51 +142,24 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Transactional(rollbackFor = Exception.class)
     public Integer updateAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO,Long planId) {
         Integer affect = 0;
-        LocalDateTime now = LocalDateTime.now();
 
-        LambdaUpdateWrapper<AdvertingPlan> updateWrapper = Wrappers.<AdvertingPlan>lambdaUpdate()
-                .set(AdvertingPlan::getReleaseStartTime,advertisingPlanDTO.getReleaseStartTime())
-                .set(AdvertingPlan::getReleaseEndTime,advertisingPlanDTO.getReleaseEndTime())
-                .set(AdvertingPlan::getReleaseType,advertisingPlanDTO.getReleaseType())
-                .set(AdvertingPlan::getDuration,advertisingPlanDTO.getDuration())
-                .set(AdvertingPlan::getName,advertisingPlanDTO.getName())
-                .set(AdvertingPlan::getTimeSlot,advertisingPlanDTO.getTimeSlot())
-                .set(AdvertingPlan::getType,advertisingPlanDTO.getType())
-                .set(AdvertingPlan::getFilmId,advertisingPlanDTO.getFilmId())
-                .eq(AdvertingPlan::getId,planId);
-        // TODO 更新
-        if(getMasterMapper().update(null, updateWrapper) == 0) {
-            throw new BusinessException(BusinessCode.CodeBase,"更新异常11！");
+        AdvertingPlan plan = new AdvertingPlan();
+        plan.setId(planId);
+        BeanUtil.copyProperties(advertisingPlanDTO, plan);
+        if (getMasterMapper().updateById(plan) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase,"更新广告计划异常！");
         }
-//        Long planId = advertingPlan.getId();
 
         //删除计划关联的影院
         LambdaQueryWrapper<PlanCinema> queryPlanCinema = Wrappers.<PlanCinema>lambdaQuery()
-                .eq(PlanCinema::getPlanId,planId);
+                .eq(PlanCinema::getPlanId, planId);
          planCinemaMapper.delete(queryPlanCinema);
 
         // 计划和影院的关联
-        List<Long> cinemaIds = advertisingPlanDTO.getCinemaIds();
-        if(cinemaIds!=null){
-        List<PlanCinema> planCinemas = cinemaIds.stream()
+        List<PlanCinema> planCinemas = Optional.ofNullable(advertisingPlanDTO.getCinemaIds())
+                .stream().flatMap(Collection::stream)
                 .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
-        planCinemaService.bulkAppendMasterList(planCinemas);}
-
-
-        //删除计划关联的素材
-        LambdaQueryWrapper<PlanMaterial> queryPlanMaterial = Wrappers.<PlanMaterial>lambdaQuery()
-                .eq(PlanMaterial::getPlanId,planId);
-        planMaterialMapper.delete(queryPlanMaterial);
-
-
-        // 计划和素材的关联
-        List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
-        if(materialIds!=null) {
-            List<PlanMaterial> planMaterials = materialIds.stream()
-                    .map(id -> PlanMaterial.builder().planId(planId).materialId(id).build())
-                    .collect(Collectors.toList());
-            planMaterialService.bulkAppendMasterList(planMaterials);
-        }
+        planCinemaService.bulkAppendMasterList(planCinemas);
 
 
         return affect;

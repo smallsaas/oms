@@ -2,19 +2,16 @@ package com.jfeat.am.module.cinema.services.gen.persistence.model;
 
 import java.math.BigDecimal;
 
-import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.*;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
 
 import java.util.Date;
 
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.jfeat.am.module.cinema.util.Duration;
+import com.jfeat.am.module.cinema.util.validation.Duration;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
@@ -55,6 +52,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     /**
      * 影片id 可为空
      */
+    @TableField(updateStrategy = FieldStrategy.IGNORED)
     private Long filmId;
 
     /**
