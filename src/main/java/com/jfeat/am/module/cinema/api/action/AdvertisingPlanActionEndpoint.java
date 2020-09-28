@@ -53,6 +53,12 @@ public class AdvertisingPlanActionEndpoint {
         return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, reason));
     }
 
+    @ApiModelProperty(value = "再次提交审核广告计划")
+    @PostMapping("/{id}/action/reReview")
+    public Tip advertingPlanReReview(@PathVariable Long id, @Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
+        return SuccessTip.create(advertingPlanService.advertingPlanReReview(id, advertisingPlanDTO));
+    }
+
     @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_NEW)
     @ApiOperation(value = "广告主创建广告计划")
     @PostMapping("/action/create")

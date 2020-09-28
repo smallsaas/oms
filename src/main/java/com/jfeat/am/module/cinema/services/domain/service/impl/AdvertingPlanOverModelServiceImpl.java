@@ -267,6 +267,39 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         return true;
     }
 
+    @Override
+    public Boolean advertingPlanReReview(Long id, AdvertisingPlanDTO advertisingPlanDTO) {
+
+        LocalDateTime now = LocalDateTime.now();
+        AdvertingPlan oldPlan = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告计划异常！"));
+
+        // 更新计划，并将状态设置后待审核
+        AdvertingPlan plan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
+        plan.setId(id);
+        plan.setStatus(PlanStatusEnum.TO_BE_REVIEWED.getValue());
+        if (getMasterMapper().updateById(plan) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "审核广告计划异常！");
+        }
+
+        // 删除旧的计划和影院关联
+        LambdaQueryWrapper<PlanCinema> lqw = Wrappers.<PlanCinema>lambdaQuery()
+                .eq(PlanCinema::getPlanId, id);
+        planCinemaMapper.delete(lqw);
+
+        // 更新计划和影院的关联
+        List<Long> cinemaIds = advertisingPlanDTO.getCinemaIds();
+        List<PlanCinema> planCinemas = cinemaIds.stream()
+                .map(cinemaId -> new PlanCinema(id, cinemaId)).collect(Collectors.toList());
+        planCinemaService.bulkAppendMasterList(planCinemas);
+
+        // 记录日志
+        String note = planOperateLogService.getReReviewNote(now);
+        PlanOperateLog log = new PlanOperateLog(id, null,
+                PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
+        planOperateLogService.createMaster(log);
+        return true;
+    }
 
     /**
      * 创建计划订单下的子订单，并计算预算

@@ -66,12 +66,6 @@ public class AdvertisingPlanDTO {
     Integer duration;
 
     /**
-     * 广告素材列表
-     */
-    @ApiModelProperty(value = "广告素材列表")
-    List<Long> materialIds;
-
-    /**
      * 选择区域
      */
     @ApiModelProperty(value = "选择区域")

@@ -48,6 +48,13 @@ public interface PlanOperateLogService extends CRUDPlanOperateLogService {
         return String.format(template, reason, formatTime);
     }
 
+    default String getReReviewNote(LocalDateTime time) {
+        String template = "再次提交审核申请\n" +
+                "提交时间：%s";
+        String formatTime = time.format(CommonConstant.TIME_FORMAT);
+        return String.format(template, formatTime);
+    }
+
     /**
      * 下订单是日志内容
      * @param time 时间
