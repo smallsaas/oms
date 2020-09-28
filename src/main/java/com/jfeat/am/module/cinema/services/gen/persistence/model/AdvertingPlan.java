@@ -62,11 +62,6 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
      */
     private Long assistantId;
 
-    /**
-     * 计划编号
-     */
-    @NotNull
-    private String planId;
 
     /**
      * 计划编号
