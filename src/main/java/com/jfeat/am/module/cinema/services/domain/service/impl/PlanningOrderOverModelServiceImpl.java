@@ -1,19 +1,18 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
-import com.jfeat.am.module.cinema.services.domain.service.OrderOperateLogService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
+import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderMaterialRelationMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderMaterialRelation;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderOperateLog;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
@@ -22,10 +21,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -50,6 +49,28 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
 
     @Resource
     TaskOperateLogService taskOperateLogService;
+
+    @Resource
+    OrderMaterialRelationService orderMaterialRelationService;
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean updateMaterials(Long id, List<Long> materialIds) {
+        // 删除之前关联的素材
+        LambdaQueryWrapper<OrderMaterialRelation> lqw = Wrappers.<OrderMaterialRelation>lambdaQuery()
+                .eq(OrderMaterialRelation::getOrderId, id);
+        orderMaterialRelationService.remove(lqw);
+
+        // 添加素材关联关系
+        List<OrderMaterialRelation> relations = Optional.ofNullable(materialIds).stream()
+                .flatMap(Collection::stream)
+                .map(materialId -> new OrderMaterialRelation(id, materialId))
+                .collect(Collectors.toList());
+        if (!orderMaterialRelationService.saveBatch(relations)) {
+            throw new BusinessException(BusinessCode.CodeBase, "更新订单广告素材异常！");
+        }
+        return true;
+    }
 
     @Override
     public Boolean cancelPlanningOrder(Long id) {

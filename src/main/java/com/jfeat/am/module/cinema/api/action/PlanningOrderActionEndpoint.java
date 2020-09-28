@@ -10,9 +10,11 @@ import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
+import org.hibernate.validator.constraints.NotEmpty;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import java.util.List;
 
 /**
  * Created on 2020/9/12 11:29 上午.
@@ -69,6 +71,12 @@ public class PlanningOrderActionEndpoint {
     @GetMapping("/{id}/operateLog")
     public Tip getOperateLog(@PathVariable Long id) {
         return SuccessTip.create(orderOperateLogService.listOperateLogByOrderId(id));
+    }
+
+    @PostMapping("/{id}/updateMaterials")
+    @ApiModelProperty(value = "广告主更新素材列表")
+    public Tip updateMaterials(@PathVariable Long id, @NotEmpty List<Long> materialIds) {
+        return SuccessTip.create(orderService.updateMaterials(id, materialIds));
     }
 
 }

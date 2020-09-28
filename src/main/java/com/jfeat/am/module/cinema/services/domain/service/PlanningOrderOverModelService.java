@@ -3,10 +3,20 @@ package com.jfeat.am.module.cinema.services.domain.service;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderOverModelService;
 
+import java.util.List;
+
 /**
  * Created by vincent on 2017/10/19.
  */
 public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverModelService {
+
+    /**
+     * 更新订单广告素材
+     * @param id  订单id
+     * @param materialIds 广告素材id列表
+     * @return
+     */
+    Boolean updateMaterials(Long id, List<Long> materialIds);
 
     /**
      * 取消订单
