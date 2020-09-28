@@ -1,4 +1,4 @@
-package com.jfeat.am.module.cinema.util;
+package com.jfeat.am.module.cinema.util.validation;
 
 import javax.validation.Constraint;
 import javax.validation.Payload;

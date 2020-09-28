@@ -1,6 +1,6 @@
 package com.jfeat.am.module.cinema.services.biz.dto;
 
-import com.jfeat.am.module.cinema.util.Duration;
+import com.jfeat.am.module.cinema.util.validation.Duration;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -50,11 +50,11 @@ public class AdvertisingPlanDTO {
     @ApiModelProperty(value = "广告类型(贴片， 按场次)")
     String releaseType;
 
-    @Future
+    // @Future
     @ApiModelProperty(value = "广告投放开始时间")
     Date releaseStartTime;
 
-    @Future
+    // @Future
     @ApiModelProperty(value = "广告投放结束时间")
     Date releaseEndTime;
 

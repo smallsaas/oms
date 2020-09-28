@@ -1,4 +1,6 @@
-package com.jfeat.am.module.cinema.util;
+package com.jfeat.am.module.cinema.util.validation;
+
+import com.jfeat.am.module.cinema.util.validation.Duration;
 
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;

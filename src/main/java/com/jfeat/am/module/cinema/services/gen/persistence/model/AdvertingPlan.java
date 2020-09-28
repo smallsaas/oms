@@ -7,12 +7,11 @@ import com.baomidou.mybatisplus.extension.activerecord.Model;
 
 import java.util.Date;
 
-import com.jfeat.am.module.cinema.util.Duration;
+import com.jfeat.am.module.cinema.util.validation.Duration;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
