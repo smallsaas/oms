@@ -288,6 +288,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         List<OrderTask> orderTaskList = new ArrayList<>();
         for (Cinema cinema : cinemas) {
+            if (cinema.getAssistantId() == null) {
+                throw new BusinessException(BusinessCode.CodeBase, "获取商务人员信息异常！");
+            }
             OrderTask orderTask = new OrderTask();
             // TODO 子订单编号
             orderTask.setTaskNumber(IdNumberUtil.generateIdNumber());
