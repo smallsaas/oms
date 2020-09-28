@@ -6,7 +6,9 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 import org.hibernate.validator.constraints.NotBlank;
+import org.hibernate.validator.constraints.NotEmpty;
 
+import javax.validation.constraints.Future;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
 import java.util.List;
@@ -30,12 +32,14 @@ public class AdvertisingPlanDTO {
     /**
      * 广告类型
      */
+    @NotNull
     @ApiModelProperty(value = "广告类型")
     String type;
 
     /**
      * 广告位
      */
+    @NotNull
     @ApiModelProperty(value = "广告位")
     String timeSlot;
 
@@ -46,9 +50,11 @@ public class AdvertisingPlanDTO {
     @ApiModelProperty(value = "广告类型(贴片， 按场次)")
     String releaseType;
 
+    @Future
     @ApiModelProperty(value = "广告投放开始时间")
     Date releaseStartTime;
 
+    @Future
     @ApiModelProperty(value = "广告投放结束时间")
     Date releaseEndTime;
 
@@ -74,6 +80,7 @@ public class AdvertisingPlanDTO {
     /**
      * 影院列表
      */
+    @NotEmpty
     @ApiModelProperty(value = "影院列表")
     List<Long> cinemaIds;
 
