@@ -191,11 +191,20 @@ public class OrderTaskEndpoint {
         record.setStatus(status);
         record.setCinemaName(cinemaName);
         record.setOrderNumber(orderNumber);
+
+        //**********************隔离相关***********************//
+        Integer userType = JWTKit.getUserType();
+        Long userId = JWTKit.getUserId();
+        String bUserType = JWTKit.getBUserType();
+        if(bUserType == "SYSTEM"){
+            record.setOrgId(JWTKit.getOrgId());
+        }
+
 //        record.setCreateTime(createdTime);
         if(createTime!=null && createTime.length==2) {
-            page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy,  createTime[0],  createTime[1]));
+            page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy,  createTime[0],  createTime[1],userType,userId,bUserType));
         }else{
-            page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy, null, null));
+            page.setRecords(queryOrderTaskDao.findOrderTaskPage(page, record, search, orderBy, null, null,userType,userId,bUserType));
 
         }
 

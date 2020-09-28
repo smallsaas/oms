@@ -173,7 +173,15 @@ public class AdvertingMaterialEndpoint {
         record.setCreateTime(createTime);
         record.setUpdateTime(updateTime);
         record.setNote(note);
-        page.setRecords(queryAdvertingMaterialDao.findAdvertingMaterialPage(page, record, search, orderBy, null, null));
+        //**********************隔离相关***********************//
+        Integer userType = JWTKit.getUserType();
+        Long userId = JWTKit.getUserId();
+        String bUserType = JWTKit.getBUserType();
+        if(bUserType == "SYSTEM"){
+            record.setOrgId(JWTKit.getOrgId());
+        }
+
+        page.setRecords(queryAdvertingMaterialDao.findAdvertingMaterialPage(page, record, search, orderBy, null, null,userType,userId,bUserType));
 
         return SuccessTip.create(page);
     }
