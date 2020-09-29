@@ -8,11 +8,8 @@ import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderMaterialRelationMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderMaterialRelation;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderOperateLog;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
@@ -53,6 +50,9 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     @Resource
     OrderMaterialRelationService orderMaterialRelationService;
 
+    @Resource
+    AdvertingMaterialMapper advertingMaterialMapper;
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean updateMaterials(Long id, List<Long> materialIds) {
@@ -70,6 +70,18 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
             throw new BusinessException(BusinessCode.CodeBase, "更新订单广告素材异常！");
         }
         return true;
+    }
+
+    @Override
+    public List<AdvertingMaterial> getMaterials(Long id) {
+        LambdaQueryWrapper<OrderMaterialRelation> lqw = Wrappers.<OrderMaterialRelation>lambdaQuery()
+                .eq(OrderMaterialRelation::getOrderId, id);
+
+        List<Long> materialIds = orderMaterialRelationService.list(lqw)
+                .stream().map(OrderMaterialRelation::getMaterialId)
+                .collect(Collectors.toList());
+        return advertingMaterialMapper.selectBatchIds(materialIds);
+
     }
 
     @Override

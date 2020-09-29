@@ -79,4 +79,11 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.updateMaterials(id, dto.getMaterialIds()));
     }
 
+    @ApiOperation(value = "获取订单下素材列表")
+    @GetMapping("/{id}/materials")
+    public Tip getOrderMaterials(@PathVariable Long id) {
+        return SuccessTip.create(orderService.getMaterials(id));
+    }
+
+
 }

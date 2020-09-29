@@ -2,6 +2,7 @@ package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderOverModelService;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 
 import java.util.List;
 
@@ -18,6 +19,12 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
      */
     Boolean updateMaterials(Long id, List<Long> materialIds);
 
+    /**
+     * 获取订单下广告素材列表
+     * @param id 订单id
+     * @return
+     */
+    List<AdvertingMaterial> getMaterials(Long id);
 
 
     /**
