@@ -253,7 +253,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     public Boolean advertisingPlanReject(Long id, String reason) {
         LocalDateTime now = LocalDateTime.now();
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
-                .set(AdvertingPlan::getStatus, PlanStatusEnum.ABOLISHED.getValue())
+                .set(AdvertingPlan::getStatus, PlanStatusEnum.REVIEW_REJECTED.getValue())
                 .set(AdvertingPlan::getReason, reason)
                 .eq(AdvertingPlan::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
@@ -262,7 +262,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 记录日志
         String note = planOperateLogService.getReviewRejectNote(now, reason);
         PlanOperateLog log = new PlanOperateLog(id, null,
-                PlanStatusEnum.ABOLISHED.getValue(), note);
+                PlanStatusEnum.REVIEW_REJECTED.getValue(), note);
         planOperateLogService.createMaster(log);
         return true;
     }
