@@ -58,10 +58,10 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
 
         // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
         BigDecimal price = strategy.getPrice();
-        BigDecimal round = new BigDecimal(CommonConstant.DEFAULT_ROUNDS);
+        BigDecimal round = new BigDecimal(orderTask.getRound());
         BigDecimal releaseDays = new BigDecimal(DateUtil.betweenDay(
                 orderTask.getFilmStartDate(), orderTask.getFilmEndDate(), true));
-        BigDecimal roomNumber = new BigDecimal(cinema.getRoomNumber());
+        BigDecimal roomNumber = new BigDecimal(orderTask.getRoomNumber());
 
         log.info("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
         BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
