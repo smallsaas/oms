@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.api.action;
 import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.module.cinema.api.permission.AdvertingPlanPermission;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.PlanReviewRejectDTO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanOperateLogService;
 import com.jfeat.crud.base.tips.SuccessTip;
@@ -48,8 +49,8 @@ public class AdvertisingPlanActionEndpoint {
     @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_REVIEW)
     @ApiOperation(value = "广告计划审核拒绝")
     @PostMapping("/{id}/action/reject")
-    public Tip advertisingPlanReject(@PathVariable Long id, @RequestBody String reason) {
-        return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, reason));
+    public Tip advertisingPlanReject(@PathVariable Long id, @Validated @RequestBody PlanReviewRejectDTO dto) {
+        return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, dto.getReason()));
     }
 
     @ApiOperation(value = "关闭广告计划")
@@ -71,6 +72,7 @@ public class AdvertisingPlanActionEndpoint {
         return SuccessTip.create(advertingPlanService.createAdvertisingPlan(advertisingPlanDTO));
     }
 
+    // @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_NEW)
     @ApiOperation(value = "店小二为广告主创建广告计划")
     @PostMapping("/action/advertiser/{advertiserId}/create")
     public Tip assistantCreateAdvertingPlan(@PathVariable Long advertiserId, @Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
@@ -93,8 +95,7 @@ public class AdvertisingPlanActionEndpoint {
     @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_NEW)
     @ApiOperation(value = "编辑广告计划")
     @PostMapping("/{id}/action/update")
-    public Tip updateAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO,@PathVariable Long id) {
-
+    public Tip updateAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO, @PathVariable Long id) {
         return SuccessTip.create(advertingPlanService.updateAdvertisingPlan(advertisingPlanDTO,id));
     }
 

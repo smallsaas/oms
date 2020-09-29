@@ -2,6 +2,7 @@ package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.module.cinema.api.permission.OrderPermission;
+import com.jfeat.am.module.cinema.services.biz.dto.OrderUpdateMaterialDTO;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderOperateLogService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
@@ -10,11 +11,9 @@ import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
-import org.hibernate.validator.constraints.NotEmpty;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 /**
  * Created on 2020/9/12 11:29 上午.
@@ -75,8 +74,9 @@ public class PlanningOrderActionEndpoint {
 
     @PostMapping("/{id}/updateMaterials")
     @ApiModelProperty(value = "广告主更新素材列表")
-    public Tip updateMaterials(@PathVariable Long id, @NotEmpty List<Long> materialIds) {
-        return SuccessTip.create(orderService.updateMaterials(id, materialIds));
+    public Tip updateMaterials(@PathVariable Long id, @RequestBody OrderUpdateMaterialDTO dto) {
+
+        return SuccessTip.create(orderService.updateMaterials(id, dto.getMaterialIds()));
     }
 
 }
