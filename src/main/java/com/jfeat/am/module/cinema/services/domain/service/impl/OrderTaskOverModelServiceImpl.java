@@ -74,7 +74,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean deliverOrderTask(Long id) {
         LocalDateTime now = LocalDateTime.now();
-        OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         // 更新状态
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
@@ -178,5 +178,11 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .in(OrderTask::getStatus, avaliableStatusList);
         // TODO 记录日志
         return getMasterMapper().update(null, luw) > 0;
+    }
+
+    @Override
+    public Boolean alarmOrderTaskDeadLine(Integer remainDay) {
+        
+        return null;
     }
 }
