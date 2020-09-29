@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.services.domain.service;
 import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingPlanOverModelService;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
 
 /**
  * Created by vincent on 2017/10/19.
@@ -21,6 +22,15 @@ public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanOverMode
      * @return
      */
     Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO);
+
+
+    /**
+     * 通过广告主id创建广告计划
+     * @param advertiserId 广告主id
+     * @param advertisingPlanDTO 广告计划dto
+     * @return
+     */
+    AdvertingPlan createAdvertingPlanByAdvertiserId(Long advertiserId, AdvertisingPlanDTO advertisingPlanDTO);
 
     /**
      * 编辑广告计划

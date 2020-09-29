@@ -98,11 +98,28 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     public Integer createAdvertisingPlan(AdvertisingPlanDTO advertisingPlanDTO) {
         Integer affect = 0;
         LocalDateTime now = LocalDateTime.now();
-        // TODO 获取当前广告主
+        // 获取当前广告主
         Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getTenantOrgId()))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
 
+        AdvertingPlan plan = createAdvertingPlanByAdvertiserId(advertiserId, advertisingPlanDTO);
+        Long planId = plan.getId();
+
+        // 状态转换日志
+        String note = planOperateLogService.getCreateNote(now);
+        PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
+                PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
+        planOperateLogService.createMaster(log);
+        // 发送短信
+
+        return affect;
+    }
+
+    @Override
+    public AdvertingPlan createAdvertingPlanByAdvertiserId(Long advertiserId, AdvertisingPlanDTO advertisingPlanDTO) {
+        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getById(advertiserId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常！"));
         AdvertingPlan advertingPlan = new AdvertingPlan();
         BeanUtils.copyProperties(advertisingPlanDTO, advertingPlan);
         // TODO 计划编号
@@ -111,7 +128,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         advertingPlan.setAssistantId(advertiser.getAssistantId());
         advertingPlan.setOrgId(advertiser.getOrgId());
         advertingPlan.setStatus(PlanStatusEnum.TO_BE_REVIEWED.getValue());
-        affect += createMaster(advertingPlan);
+        getMasterMapper().insert(advertingPlan);
         Long planId = advertingPlan.getId();
 
         // 计划和影院的关联
@@ -120,15 +137,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
 
-        // 状态转换日志
-        String note = planOperateLogService.getCreateNote(now);
-        PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
-                PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
-        planOperateLogService.createMaster(log);
-
-        // 发送短信
-
-        return affect;
+        return advertingPlan;
     }
 
     @Override
