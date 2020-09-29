@@ -64,4 +64,11 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
     Boolean cancelOrderTask(Long id);
 
 
+    /**
+     * 发送短信提示影院方子订单即将到达投放开始日期
+     * @param remainDay 剩余天数
+     * @return
+     */
+    Boolean alarmOrderTaskDeadLine(Integer remainDay);
+
 }
