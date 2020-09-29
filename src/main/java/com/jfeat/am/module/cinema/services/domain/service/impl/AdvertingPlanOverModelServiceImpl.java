@@ -102,7 +102,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getTenantOrgId()))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
-
+        // 创建广告计划
         AdvertingPlan plan = createAdvertingPlanByAdvertiserId(advertiserId, advertisingPlanDTO);
         Long planId = plan.getId();
 
@@ -114,6 +114,20 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         // 发送短信
 
         return affect;
+    }
+
+    @Override
+    public Boolean assistantCreateAdvertingPlan(Long advertiserId, AdvertisingPlanDTO advertisingPlanDTO) {
+        LocalDateTime now = LocalDateTime.now();
+        AdvertingPlan plan = createAdvertingPlanByAdvertiserId(advertiserId, advertisingPlanDTO);
+        Long planId = plan.getId();
+        // 记录日志
+        String note = planOperateLogService.getCreateNote(now);
+        PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
+                PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
+        planOperateLogService.createMaster(log);
+        // 发送短信
+        return true;
     }
 
     @Override

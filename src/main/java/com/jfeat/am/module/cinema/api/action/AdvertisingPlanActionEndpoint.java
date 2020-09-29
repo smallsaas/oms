@@ -10,7 +10,6 @@ import com.jfeat.crud.base.tips.Tip;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiOperation;
-import io.swagger.models.auth.In;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -70,6 +69,12 @@ public class AdvertisingPlanActionEndpoint {
     @PostMapping("/action/create")
     public Tip createAdvertisingPlan(@Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
         return SuccessTip.create(advertingPlanService.createAdvertisingPlan(advertisingPlanDTO));
+    }
+
+    @ApiOperation(value = "店小二为广告主创建广告计划")
+    @PostMapping("/action/advertiser/{advertiserId}/create")
+    public Tip assistantCreateAdvertingPlan(@PathVariable Long advertiserId, @Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
+        return SuccessTip.create(advertingPlanService.assistantCreateAdvertingPlan(advertiserId, advertisingPlanDTO));
     }
 
     @Permission(value = AdvertingPlanPermission.ADVERTINGPLAN_ORDER)
