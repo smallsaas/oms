@@ -60,7 +60,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     AdvertiserQueryService advertiserQueryService;
 
     @Resource
-    PlanMaterialService planMaterialService;
+    OrderTaskQueryService orderTaskQueryService;
 
     @Resource
     PlanCinemaService planCinemaService;
@@ -86,8 +86,6 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     PlanCinemaMapper planCinemaMapper;
 
-    @Resource
-    PlanMaterialMapper planMaterialMapper;
 
 
     @Override
@@ -214,7 +212,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         // 创建子订单
         orderTaskList.forEach(v -> v.setPlanningOrderId(order.getId()));
-        affect += orderTaskService.bulkAppendMasterList(orderTaskList);
+        affect += orderTaskQueryService.saveBatch(orderTaskList) ? 1 :0;
 
         // 记录子订单状态日志
         String taskNote = taskOperateLogService.getCreateOperateNote(now);
