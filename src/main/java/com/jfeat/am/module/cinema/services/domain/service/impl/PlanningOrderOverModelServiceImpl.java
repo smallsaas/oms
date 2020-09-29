@@ -176,11 +176,30 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
      * @param orderId
      * @return
      */
-    private Boolean checkOrderTasksVerified(Long orderId) {
+    public Boolean checkOrderTasksVerified(Long orderId) {
         List<OrderTask> orderTaskList = orderTaskService.listExecutingTaskByOrderId(orderId);
         // 是否已结案
         Predicate<OrderTask> verify = task ->
                 Objects.equals(task.getStatus(), OrderTaskStatusEnum.VERIFIED.getValue());
         return orderTaskList.stream().allMatch(verify);
+    }
+
+    @Override
+    public Boolean updateStatusToBeVerify(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        PlanningOrder order = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY)
+                .eq(PlanningOrder::getId, id);
+        if (getMasterMapper().update(null, luw) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "处理订单异常！");
+        }
+        // 记录状态日志
+        String note = orderOperateLogService.getTobeVerifyNote(now);
+        OrderOperateLog log = new OrderOperateLog(id, order.getAdvertiserId(),
+                OrderStatusEnum.TO_BE_VERIFY.getValue(), note);
+        orderOperateLogService.createMaster(log);
+        return true;
     }
 }

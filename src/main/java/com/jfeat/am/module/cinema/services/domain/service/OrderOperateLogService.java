@@ -24,6 +24,13 @@ public interface OrderOperateLogService extends CRUDOrderOperateLogService {
         return String.format(template, formatTime);
     }
 
+    default String getTobeVerifyNote(LocalDateTime time) {
+        String template = "订单更新为待结案状态\n" +
+                "更新时间：%s";
+        String formatTime = time.format(CommonConstant.TIME_FORMAT);
+        return String.format(template, formatTime);
+    }
+
     default String getProvideOperateNote(LocalDateTime time) {
         String template = "销售助理提交了结案请求\n" +
                 "提交时间：%s";

@@ -18,7 +18,7 @@ public enum OrderStatusEnum {
 
     EXECUTING("EXECUTING", "执行中"),
     /*------------ 此状态保留 ------------------*/
-    /* TO_BE_VERIFY("TO_BE_VERIFY", "待结案"), */
+    TO_BE_VERIFY("TO_BE_VERIFY", "待结案"),
     /*----------------------------------------*/
     TO_BE_CONFIRM("TO_BE_CONFIRM", "待确认-广告主"),
     VERIFIED("VERIFIED", "待结算-已结案"),

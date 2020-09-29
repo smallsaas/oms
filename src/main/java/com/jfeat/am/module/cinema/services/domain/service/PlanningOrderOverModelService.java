@@ -18,6 +18,8 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
      */
     Boolean updateMaterials(Long id, List<Long> materialIds);
 
+
+
     /**
      * 取消订单
      * @param id    - 订单id
@@ -53,4 +55,20 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
      * @return
      */
     Boolean advertiserFinishOrder(Long id);
+
+    /**
+     * 查询总订单下的子订单是否全都已结案
+     * @param id 订单id
+     * @return
+     */
+    Boolean checkOrderTasksVerified(Long id);
+
+
+    /**
+     * 设置订单为待结案状态
+     * @param id 订单id
+     * @return
+     */
+    Boolean updateStatusToBeVerify(Long id);
+
 }

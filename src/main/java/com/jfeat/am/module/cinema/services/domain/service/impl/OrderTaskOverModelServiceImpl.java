@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
+import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
@@ -37,6 +38,9 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Resource
     TaskOperateLogService taskOperateLogService;
+
+    @Resource
+    PlanningOrderOverModelService planningOrderOverModelService;
 
     @Override
     public List<OrderTask> listExecutingTaskByOrderId(Long orderId) {
@@ -98,7 +102,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         LocalDateTime now = LocalDateTime.now();
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
-
+        Long orderId = orderTask.getPlanningOrderId();
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getReportFileName, reportFileDTO.getFileName())
                 .set(OrderTask::getReportFileUrl, reportFileDTO.getFileUrl())
@@ -107,6 +111,11 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue());
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "上传结案文件异常！");
+        }
+
+        // 检查主订单下子订单是否已全部结案 如果是则设置主订单为待结案
+        if (planningOrderOverModelService.checkOrderTasksVerified(orderId)) {
+            planningOrderOverModelService.updateStatusToBeVerify(orderId);
         }
 
         // TODO 记录日志
