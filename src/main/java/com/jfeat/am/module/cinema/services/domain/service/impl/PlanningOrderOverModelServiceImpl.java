@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
+import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -80,7 +81,9 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         List<Long> materialIds = orderMaterialRelationService.list(lqw)
                 .stream().map(OrderMaterialRelation::getMaterialId)
                 .collect(Collectors.toList());
-        return advertingMaterialMapper.selectBatchIds(materialIds);
+
+        return CollectionUtil.isEmpty(materialIds) ? null
+                : advertingMaterialMapper.selectBatchIds(materialIds);
 
     }
 
