@@ -87,7 +87,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     public Boolean advertiserConfirmOrder(Long id) {
         int affect;
         LocalDateTime now = LocalDateTime.now();
-        PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
+        PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
                 .set(PlanningOrder::getStatus, OrderStatusEnum.VERIFIED.getValue())
@@ -107,7 +107,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
 
     @Override
     public Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO) {
-        PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
+        PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
         // 检查订单所有子订单是否为已结案状态
@@ -125,7 +125,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     @Override
     public Boolean provideOrder(Long id) {
         LocalDateTime now = LocalDateTime.now();
-        PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
+        PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
         // 检查订单所有子订单是否为已结案状态
@@ -146,7 +146,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     @Transactional(rollbackFor = Exception.class)
     public Boolean advertiserFinishOrder(Long id) {
         LocalDateTime now = LocalDateTime.now();
-        PlanningOrder planningOrder = Optional.ofNullable(retrieveMaster(id))
+        PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         // 主订单更新状态为已结算
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()

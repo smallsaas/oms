@@ -36,7 +36,7 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
     @Override
     public Integer businessAssistantUploadMaterial(Long id, BusinessMaterialUploadDTO businessMaterialUploadDTO) {
         Integer affect = 0;
-        AdvertingMaterial advertingMaterial = Optional.ofNullable(retrieveMaster(id))
+        AdvertingMaterial advertingMaterial = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
         advertingMaterial.setAssistantResourceUrl(businessMaterialUploadDTO.getResourceUrl());

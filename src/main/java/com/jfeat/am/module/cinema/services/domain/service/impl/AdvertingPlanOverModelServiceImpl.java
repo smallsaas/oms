@@ -165,7 +165,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     public Integer createOrderByPlanId(Long id) {
         Integer affect = 0;
         LocalDateTime now = LocalDateTime.now();
-        AdvertingPlan advertingPlan = Optional.ofNullable(retrieveMaster(id))
+        AdvertingPlan advertingPlan = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
         // 构建订单下子订单
         List<OrderTask> orderTaskList = createOrderTask(advertingPlan);

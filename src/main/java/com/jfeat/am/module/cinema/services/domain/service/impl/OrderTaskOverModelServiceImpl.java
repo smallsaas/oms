@@ -96,7 +96,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean cinemaUploadReportFile(Long id, ReportFileUploadDTO reportFileDTO) {
         LocalDateTime now = LocalDateTime.now();
-        OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
 
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
@@ -141,7 +141,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean withdrawReportFile(Long id) {
         LocalDateTime now = LocalDateTime.now();
-        OrderTask orderTask = Optional.ofNullable(retrieveMaster(id))
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         log.info("orderTask info : {}", orderTask);
 
