@@ -52,6 +52,13 @@ public interface AdvertingPlanOverModelService extends CRUDAdvertingPlanOverMode
     Boolean advertisingPlanReject(Long id, String reason);
 
     /**
+     * 广告计划关闭
+     * @param id 广告计划id
+     * @return
+     */
+    Boolean advertingPlanClose(Long id);
+
+    /**
      * 广告计划再次提交审核
      * @param id
      * @return

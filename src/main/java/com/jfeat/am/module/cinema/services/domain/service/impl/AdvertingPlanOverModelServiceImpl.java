@@ -268,6 +268,25 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     }
 
     @Override
+    public Boolean advertingPlanClose(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
+                .set(AdvertingPlan::getStatus, PlanStatusEnum.ABOLISHED.getValue())
+                .eq(AdvertingPlan::getId, id);
+        if (getMasterMapper().update(null, luw) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "关闭计划异常！");
+        }
+
+        // 记录日志
+        String note = planOperateLogService.getCloseNote(now);
+        PlanOperateLog log = new PlanOperateLog(id, null,
+                PlanStatusEnum.ABOLISHED.getValue(), note);
+        planOperateLogService.createMaster(log);
+
+        return true;
+    }
+
+    @Override
     public Boolean advertingPlanReReview(Long id, AdvertisingPlanDTO advertisingPlanDTO) {
 
         LocalDateTime now = LocalDateTime.now();

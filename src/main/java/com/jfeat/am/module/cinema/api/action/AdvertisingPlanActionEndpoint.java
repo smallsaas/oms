@@ -53,6 +53,12 @@ public class AdvertisingPlanActionEndpoint {
         return SuccessTip.create(advertingPlanService.advertisingPlanReject(id, reason));
     }
 
+    @ApiOperation(value = "关闭广告计划")
+    @GetMapping("/{id}/action/close")
+    public Tip advertisingPlanClose(@PathVariable Long id) {
+        return SuccessTip.create(advertingPlanService.advertingPlanClose(id));
+    }
+
     @ApiModelProperty(value = "再次提交审核广告计划")
     @PostMapping("/{id}/action/reReview")
     public Tip advertingPlanReReview(@PathVariable Long id, @Validated @RequestBody AdvertisingPlanDTO advertisingPlanDTO) {
