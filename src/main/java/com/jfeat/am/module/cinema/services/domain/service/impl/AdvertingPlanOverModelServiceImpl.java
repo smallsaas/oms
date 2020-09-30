@@ -229,8 +229,13 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         orderOperateLogService.createMaster(orderLog);
 
         // 更新广告计划状态为已下单
-        advertingPlan.setStatus(PlanStatusEnum.ORDER_PLACED.getValue());
-        updateMaster(advertingPlan);
+        LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
+                .set(AdvertingPlan::getStatus, PlanStatusEnum.ORDER_PLACED.getValue())
+                .eq(AdvertingPlan::getStatus, PlanStatusEnum.REVIEW_APPROVED.getValue())
+                .eq(AdvertingPlan::getId, id);
+        if (getMasterMapper().update(null, luw) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "广告计划创建订单异常！");
+        }
 
         // 记录计划状态操作日志
         String note = planOperateLogService.getOrderNote(now);
