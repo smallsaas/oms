@@ -75,7 +75,6 @@ public class PlanningOrderActionEndpoint {
     @PostMapping("/{id}/updateMaterials")
     @ApiModelProperty(value = "广告主更新素材列表")
     public Tip updateMaterials(@PathVariable Long id, @RequestBody OrderUpdateMaterialDTO dto) {
-
         return SuccessTip.create(orderService.updateMaterials(id, dto.getMaterialIds()));
     }
 
