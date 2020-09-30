@@ -16,9 +16,9 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
+import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
@@ -86,6 +86,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     PlanCinemaMapper planCinemaMapper;
 
+    @Resource
+    AssistantQueryService assistantQueryService;
+
 
 
     @Override
@@ -102,17 +105,19 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getByOrgId(JWTKit.getTenantOrgId()))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
         Long advertiserId = advertiser.getId();
+        Long assistantId = advertiser.getAssistantId();
         // 创建广告计划
         AdvertingPlan plan = createAdvertingPlanByAdvertiserId(advertiserId, advertisingPlanDTO);
         Long planId = plan.getId();
 
         // 状态转换日志
         String note = planOperateLogService.getCreateNote(now);
-        PlanOperateLog log = new PlanOperateLog(planId, advertiserId,
+        PlanOperateLog operateLog = new PlanOperateLog(planId, advertiserId,
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
-        planOperateLogService.createMaster(log);
+        planOperateLogService.createMaster(operateLog);
         // 发送短信
-
+        AssistantUser assistant = assistantQueryService.getById(assistantId);
+        SmsBizUtil.createPlanSendSms(assistant.getPhone(), advertiser.getCompanyName(), plan.getPlanNumber());
         return affect;
     }
 

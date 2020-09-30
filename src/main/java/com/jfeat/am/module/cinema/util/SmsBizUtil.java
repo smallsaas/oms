@@ -4,6 +4,7 @@ import cn.hutool.json.JSONObject;
 import com.jfeat.am.module.cinema.properties.SmsBizProperties;
 import com.jfeat.sms.SmsUtil;
 import lombok.experimental.UtilityClass;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Created on 2020/9/28 3:45 下午.
@@ -11,6 +12,7 @@ import lombok.experimental.UtilityClass;
  * @author Wen Hao
  */
 @UtilityClass
+@Slf4j
 public class SmsBizUtil {
 
     private SmsBizProperties bizProperties;
@@ -28,6 +30,7 @@ public class SmsBizUtil {
         jsonParam.put("advertiser", advertiser);
         jsonParam.put("orderNo", orderNumber);
         String templateParam = jsonParam.toString();
+        log.info("templateParam : {}", templateParam);
         SmsUtil.sendSms(phone, createPlanTemplateCode, templateParam);
         return true;
     }
