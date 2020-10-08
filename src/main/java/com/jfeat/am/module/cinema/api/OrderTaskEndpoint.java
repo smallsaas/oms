@@ -129,7 +129,7 @@ public class OrderTaskEndpoint {
         return SuccessTip.create(orderTaskService.deleteMaster(id));
     }
 
-    @Permission(OrderTaskPermission.ORDERTASK_VIEW)
+//    @Permission(OrderTaskPermission.ORDERTASK_VIEW)
     @ApiOperation(value = "OrderTask 列表信息", response = OrderTaskRecord.class)
     @GetMapping
     @ApiImplicitParams({
