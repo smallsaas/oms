@@ -29,4 +29,9 @@ public interface CommonConstant {
      * 时间格式化
      */
     DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    /**
+     * 子订单具体投放日期截止多少天提示
+     */
+    Integer ALARM_TASK_REMAIN_DAYS = 1;
 }

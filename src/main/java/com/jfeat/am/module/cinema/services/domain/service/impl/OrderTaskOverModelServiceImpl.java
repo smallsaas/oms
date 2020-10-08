@@ -5,16 +5,23 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
+import com.jfeat.am.module.cinema.services.domain.service.CinemaQueryService;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
+import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
@@ -41,6 +48,15 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Resource
     PlanningOrderOverModelService planningOrderOverModelService;
+
+    @Resource
+    AdvertingPlanMapper advertingPlanMapper;
+
+    @Resource
+    CinemaQueryService cinemaQueryService;
+
+    @Resource
+    QueryOrderTaskDao queryOrderTaskDao;
 
     @Override
     public List<OrderTask> listExecutingTaskByOrderId(Long orderId) {
@@ -89,6 +105,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             throw new BusinessException(BusinessCode.CodeBase,"下发订单异常！");
         }
         // TODO 记录日志
+
+
         String note = taskOperateLogService.getDeliverOperateNote(now);
         TaskOperateLog log = new TaskOperateLog(id, null,
                 OrderTaskStatusEnum.DELIVERED.getValue(), note);
@@ -191,7 +209,29 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public Boolean alarmOrderTaskDeadLine(Integer remainDay) {
-        
-        return null;
+        List<Long> taskIdList = queryOrderTaskDao.queryTaskIdByAlarmRemainDays(remainDay);
+        for (Long taskId : taskIdList) {
+            try {
+                alarmOrderTaskById(taskId);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return true;
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    private Boolean alarmOrderTaskById(Long taskId) {
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(taskId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
+
+        Long cinemaId = orderTask.getCinemaId();
+        Long planId = orderTask.getPlanId();
+        Cinema cinema = Optional.ofNullable(cinemaQueryService.getById(cinemaId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
+        AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息！"));
+
+        return SmsBizUtil.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
     }
 }
