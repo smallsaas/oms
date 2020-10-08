@@ -100,7 +100,7 @@ CREATE TABLE `ca_film_schedule` (
   `producer` varchar(255) NOT NULL COMMENT '影片出品方',
   `film_start_time` datetime DEFAULT NULL COMMENT '播放开始时间',
   `film_end_time` datetime DEFAULT NULL COMMENT '播放结束时间',
-  `status` varchar(50) NOT NULL COMMENT '上映状态（TO_BE_RELEASE(未上映)，BEING_RELEASE(上映中)，ALREADY_RELEASED(下架)）',
+  `status` varchar(50) DEFAULT NULL COMMENT '上映状态（TO_BE_RELEASE(未上映)，BEING_RELEASE(上映中)，ALREADY_RELEASED(下架)）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
@@ -252,7 +252,31 @@ CREATE TABLE `ca_order_material_relation` (
 DROP TABLE IF EXISTS `ca_plan_operate_log`;
 CREATE TABLE `ca_plan_operate_log` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `plan_id` bigint(20) DEFAULT NULL COMMENT '计划id',
+  `plan_id` bigint(20) NOT NULL COMMENT '计划id',
+  `operator` bigint(20) DEFAULT NULL COMMENT '操作人',
+  `status` varchar(255) NOT NULL COMMENT '状态',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `note` varchar(255) DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+DROP TABLE IF EXISTS `ca_order_operate_log`;
+CREATE TABLE `ca_order_operate_log`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `order_id` bigint(20) NOT NULL COMMENT '订单id',
+  `operator` bigint(20) DEFAULT NULL COMMENT '操作人',
+  `status` varchar(255) NOT NULL COMMENT '状态',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  `note` varchar(255) DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+DROP TABLE IF EXISTS `ca_task_operate_log`;
+CREATE TABLE `ca_task_operate_log`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '操作人',
   `status` varchar(255) NOT NULL COMMENT '状态',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
