@@ -21,7 +21,6 @@ import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
@@ -105,14 +104,29 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             throw new BusinessException(BusinessCode.CodeBase,"下发订单异常！");
         }
         // TODO 记录日志
-
-
         String note = taskOperateLogService.getDeliverOperateNote(now);
-        TaskOperateLog log = new TaskOperateLog(id, null,
+        TaskOperateLog operateLog = new TaskOperateLog(id, null,
                 OrderTaskStatusEnum.DELIVERED.getValue(), note);
-        taskOperateLogService.createMaster(log);
+        taskOperateLogService.createMaster(operateLog);
+        // 发送短信
+        try {
+            sendDeliverSms(orderTask);
+        } catch (Exception e) {
+            log.error("下发订单发送短信失败！ taskId : {}", id);
+            e.printStackTrace();
+        }
 
         return true;
+    }
+
+    private Boolean sendDeliverSms(OrderTask orderTask) {
+        Long cinemaId = orderTask.getCinemaId();
+        Long planId = orderTask.getPlanId();
+        Cinema cinema = Optional.ofNullable(cinemaQueryService.getById(cinemaId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取影院信息! cinemaId：" + cinemaId));
+        AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息! planId：" + planId));
+        return SmsBizUtil.deliverTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
     }
 
     @Override
@@ -214,13 +228,13 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             try {
                 alarmOrderTaskById(taskId);
             } catch (Exception e) {
+                log.error("发送投放提醒短信失败！ taskId: {}", taskId);
                 e.printStackTrace();
             }
         }
         return true;
     }
 
-    @Transactional(rollbackFor = Exception.class)
     private Boolean alarmOrderTaskById(Long taskId) {
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(taskId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
