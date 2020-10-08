@@ -9,7 +9,7 @@ import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanMaterial;
  * </p>
  *
  * @author Code generator
- * @since 2020-09-11
+ * @since 2020-10-08
  */
 public interface PlanMaterialMapper extends BaseMapper<PlanMaterial> {
 

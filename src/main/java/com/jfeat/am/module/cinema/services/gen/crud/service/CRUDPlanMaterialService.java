@@ -9,8 +9,8 @@
   * </p>
   *
   * @author Code generator
-  * @since 2020-09-11
-  * Master: ${cfg.masterModel}
+  * @since 2020-10-08
+  * Master: serviceOnly
    * Slave : ca_plan_material
    */
  public interface CRUDPlanMaterialService extends CRUDServiceOnly<PlanMaterial> {

@@ -238,6 +238,14 @@ CREATE TABLE `ca_plan_cinema` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+DROP TABLE IF EXISTS `ca_plan_material`;
+CREATE TABLE `ca_plan_material`  (
+  `id` bigint(20) NOT NULL,
+  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
+  `material_id` bigint(20) NULL DEFAULT NULL COMMENT '广告素材id',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 -- ----------------------------
 -- Table structure for ca_order_material_relation
 -- ----------------------------

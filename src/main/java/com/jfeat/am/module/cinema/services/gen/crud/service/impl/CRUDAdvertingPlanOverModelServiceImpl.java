@@ -73,8 +73,8 @@ public class CRUDAdvertingPlanOverModelServiceImpl extends CRUDServiceOverModelI
 
 
     // relation mapper (one many peer)
-    @Resource
-    private PlanMaterialMapper planMaterialMapper;
+//    @Resource
+//    private PlanMaterialMapper planMaterialMapper;
 
 
 
@@ -109,6 +109,7 @@ public class CRUDAdvertingPlanOverModelServiceImpl extends CRUDServiceOverModelI
 
 
 
+/*
         else if (field.compareTo(advertingMaterialKeyName) == 0) {
             FIELD _field = new FIELD();
             _field.setItemKeyName(field);
@@ -121,6 +122,7 @@ public class CRUDAdvertingPlanOverModelServiceImpl extends CRUDServiceOverModelI
 
             return _field;
         }
+*/
 
 
 

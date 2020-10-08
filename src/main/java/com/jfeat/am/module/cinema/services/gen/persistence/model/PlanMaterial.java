@@ -4,58 +4,87 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.activerecord.Model;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.experimental.Tolerate;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.io.Serializable;
-import java.util.Date;
 
 /**
  * <p>
- *
+ * 
  * </p>
  *
  * @author Code generator
- * @since 2020-09-11
+ * @since 2020-10-08
  */
-
-@Data
-@Builder
-@EqualsAndHashCode(callSuper = true)
 @TableName("ca_plan_material")
 public class PlanMaterial extends Model<PlanMaterial> {
 
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID=1L;
 
-    @Tolerate
-    public PlanMaterial() {}
+      @TableId(value = "id", type = IdType.AUTO)
+      private Long id;
 
-    @TableId(value = "id", type = IdType.AUTO)
-    private Long id;
-
-    /**
-     * 广告计划id
+      /**
+     * 骞垮憡璁″垝id
      */
-    private Long planId;
+      private Long planId;
 
-    /**
-     * 广告素材id
+      /**
+     * 骞垮憡绱犳潗id
      */
-    private Long materialId;
+      private Long materialId;
 
-    public static final String ID = "id";
+    public PlanMaterial() {
+    }
 
-    public static final String PLAN_ID = "plan_id";
+    public PlanMaterial(Long planId, Long materialId) {
+        this.planId = planId;
+        this.materialId = materialId;
+    }
 
-    public static final String MATERIAL_ID = "material_id";
+    public Long getId() {
+        return id;
+    }
 
+      public PlanMaterial setId(Long id) {
+          this.id = id;
+          return this;
+      }
+    
+    public Long getPlanId() {
+        return planId;
+    }
+
+      public PlanMaterial setPlanId(Long planId) {
+          this.planId = planId;
+          return this;
+      }
+    
+    public Long getMaterialId() {
+        return materialId;
+    }
+
+      public PlanMaterial setMaterialId(Long materialId) {
+          this.materialId = materialId;
+          return this;
+      }
+
+      public static final String ID = "id";
+
+      public static final String PLAN_ID = "plan_id";
+
+      public static final String MATERIAL_ID = "material_id";
+
+      @Override
+    protected Serializable pkVal() {
+          return this.id;
+      }
 
     @Override
-    protected Serializable pkVal() {
-        return this.id;
+    public String toString() {
+        return "PlanMaterial{" +
+              "id=" + id +
+                  ", planId=" + planId +
+                  ", materialId=" + materialId +
+              "}";
     }
 }

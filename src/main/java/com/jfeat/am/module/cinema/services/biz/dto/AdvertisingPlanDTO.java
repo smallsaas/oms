@@ -72,6 +72,12 @@ public class AdvertisingPlanDTO {
     String district;
 
     /**
+     * 广告素材列表
+     */
+    @ApiModelProperty(value = "广告素材列表")
+    List<Long> materialIds;
+
+    /**
      * 影院列表
      */
     @NotEmpty
