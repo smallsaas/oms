@@ -16,6 +16,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningOrderMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
 import com.jfeat.am.module.cinema.util.SmsBizUtil;
@@ -88,6 +89,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
     @Resource
     AssistantQueryService assistantQueryService;
+
+    @Resource
+    PlanningOrderMapper planningOrderMapper;
 
 
 
@@ -170,18 +174,19 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         if (getMasterMapper().updateById(plan) == 0) {
             throw new BusinessException(BusinessCode.CodeBase,"更新广告计划异常！");
         }
+//        Long planId = advertingPlan.getId();
 
         //删除计划关联的影院
         LambdaQueryWrapper<PlanCinema> queryPlanCinema = Wrappers.<PlanCinema>lambdaQuery()
-                .eq(PlanCinema::getPlanId, planId);
+                .eq(PlanCinema::getPlanId,planId);
          planCinemaMapper.delete(queryPlanCinema);
 
+        // 计划和影院的关联
         // 计划和影院的关联
         List<PlanCinema> planCinemas = Optional.ofNullable(advertisingPlanDTO.getCinemaIds())
                 .stream().flatMap(Collection::stream)
                 .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
-
 
         return affect;
     }
@@ -205,6 +210,14 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         BigDecimal totalBudget = orderTaskList.stream()
                 .map(OrderTask::getBudget).reduce(BigDecimal::add)
                 .orElseGet(budgetElse);
+
+        //如果订单已经存在，抛异常
+        LambdaQueryWrapper<PlanningOrder> queryWrapper = Wrappers.<PlanningOrder>lambdaQuery()
+                .eq(PlanningOrder::getPlanId,id);
+
+        if(planningOrderMapper.selectOne(queryWrapper)!=null){
+            throw new BusinessException(BusinessCode.CodeBase, "订单已存在！");
+        }
 
         // 创建订单
         PlanningOrder order = new PlanningOrder();
