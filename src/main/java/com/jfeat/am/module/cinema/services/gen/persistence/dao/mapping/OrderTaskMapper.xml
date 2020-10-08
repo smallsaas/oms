@@ -10,6 +10,7 @@
         <result column="advertiser_id" property="advertiserId"/>
         <result column="assistant_id" property="assistantId"/>
         <result column="planning_order_id" property="planningOrderId" />
+        <result column="plan_id" property="planId" />
         <result column="task_number" property="taskNumber" />
         <result column="cinema_id" property="cinemaId" />
         <result column="film_id" property="filmId"/>
@@ -28,7 +29,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, advertiser_id, assistant_id, planning_order_id, task_number, report_file_url, report_file_name
+        id, org_id, org_tag, advertiser_id, assistant_id, plan_id, planning_order_id, task_number, report_file_url, report_file_name
         cinema_id, budget, round, time_slot, room_number, film_start_date, film_end_date, status,create_time
     </sql>
 

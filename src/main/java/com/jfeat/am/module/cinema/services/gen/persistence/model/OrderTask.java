@@ -58,6 +58,11 @@ public class OrderTask extends Model<OrderTask> {
     private Long planningOrderId;
 
     /**
+     * 广告计划id
+     */
+    private Long planId;
+
+    /**
      * 子订单编号
      */
     @NotNull
