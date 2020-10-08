@@ -117,6 +117,7 @@ CREATE TABLE `ca_order_task` (
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
+  `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `planning_order_id` bigint(20) NOT NULL COMMENT '总订单id',
   `release_type` varchar(50) DEFAULT NULL COMMENT '广告投放类型(贴片， 按场次)',
   `film_id` bigint(20) DEFAULT NULL COMMENT '影片id(可以为空)',
