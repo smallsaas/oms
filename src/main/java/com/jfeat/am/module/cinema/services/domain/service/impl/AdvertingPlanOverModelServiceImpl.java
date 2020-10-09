@@ -58,6 +58,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     PlanningOrderOverModelService orderService;
 
     @Resource
+    PlanningOrderMapper orderMapper;
+
+    @Resource
     AdvertiserQueryService advertiserQueryService;
 
     @Resource
@@ -241,7 +244,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         /* order.setOrderNumber(OrderStatusEnum.TO_BE_VERIFY.getValue()); */
         order.setReleaseStartTime(advertingPlan.getReleaseStartTime());
         order.setReleaseEndTime(advertingPlan.getReleaseEndTime());
-        orderService.createMaster(order);
+        orderMapper.insert(order);
 
         // 记录订单状态日志
         String orderNote = orderOperateLogService.getCreateOperateNote(now);
