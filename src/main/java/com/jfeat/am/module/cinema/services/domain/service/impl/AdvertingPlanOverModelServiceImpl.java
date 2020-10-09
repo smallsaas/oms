@@ -214,7 +214,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         Supplier<BigDecimal> budgetElse = () -> {
             // TODO 计算总预算异常则设为0
-            log.info("计算总预算异常！ planId: {}", id);
+            log.error("计算总预算异常！ planId: {}", id);
             return new BigDecimal(0);
         };
         // 计算总预算
@@ -223,10 +223,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .orElseGet(budgetElse);
 
         //如果订单已经存在，抛异常
-        LambdaQueryWrapper<PlanningOrder> queryWrapper = Wrappers.<PlanningOrder>lambdaQuery()
-                .eq(PlanningOrder::getPlanId,id);
-
-        if(planningOrderMapper.selectOne(queryWrapper)!=null){
+        if(planningOrderMapper.selectById(id) != null){
             throw new BusinessException(BusinessCode.CodeBase, "订单已存在！");
         }
 
