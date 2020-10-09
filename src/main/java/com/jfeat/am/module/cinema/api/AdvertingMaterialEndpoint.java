@@ -1,11 +1,15 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.jfeat.am.module.cinema.api.permission.AdvertingMaterialPermission;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingMaterialDao;
 import com.jfeat.am.module.cinema.services.domain.model.AdvertingMaterialRecord;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertiserMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -58,6 +62,10 @@ public class AdvertingMaterialEndpoint {
 
     @Resource
     AdvertingMaterialService advertingMaterialService;
+    @Resource
+    AdvertingMaterialMapper advertingMaterialMapper;
+    @Resource
+    AdvertiserMapper advertiserMapper;
 
     @Resource
     QueryAdvertingMaterialDao queryAdvertingMaterialDao;
@@ -70,7 +78,13 @@ public class AdvertingMaterialEndpoint {
 
         Integer affected = 0;
         try {
-            affected = advertingMaterialService.createMaster(entity);
+            Long orgId = JWTKit.getOrgId();
+            Advertiser advertiser = advertiserMapper.selectOne(new QueryWrapper<Advertiser>().eq("org_id", orgId));
+
+            entity.setOrgId(advertiser.getOrgId());
+            entity.setAssistantId(advertiser.getAssistantId());
+            affected = advertingMaterialMapper.insert(entity);
+            //affected = advertingMaterialService.createMaster(entity);
 
         } catch (DuplicateKeyException e) {
             throw new BusinessException(BusinessCode.DuplicateKey);

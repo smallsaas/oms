@@ -57,6 +57,11 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
      */
     private String fileUrl;
 
+    //店小二id
+    private Long assistantId;
+    //商务id
+    private Long assistantBusinessId;
+
     /**
      * 广告主素材云盘地址和密码
      */
@@ -84,6 +89,7 @@ public class AdvertingMaterial extends Model<AdvertingMaterial> {
      * 其他路径
      */
     private String anotherResourceUrl;
+
 
 
     /**

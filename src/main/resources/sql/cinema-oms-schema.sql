@@ -32,6 +32,8 @@ CREATE TABLE `ca_adverting_material` (
   `another_resource_url` varchar(255) DEFAULT NULL COMMENT '其他方式',
   `del_flag` char(1) DEFAULT 0 COMMENT '删除状态（0-未删除，1-已删除）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+   `assistant_id` bigint(20) DEFAULT NULL COMMENT '店小二id',
+   `assistant_business_id` bigint(20) DEFAULT NULL COMMENT '商务id',
   `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`),

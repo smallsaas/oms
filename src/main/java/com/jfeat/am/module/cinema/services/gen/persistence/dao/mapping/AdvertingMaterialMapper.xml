@@ -14,6 +14,8 @@
         <result column="assistant_resource_url" property="assistantResourceUrl"/>
         <result column="assistant_resource_password" property="assistantResourcePassword"/>
         <result column="another_resource_url" property="anotherResourceUrl"/>
+        <result column="assistant_business_id" property="assistantBusinessId"/>
+        <result column="another_resource_url" property="anotherResourceUrl"/>
         <result column="del_flag" property="delFlag" />
         <result column="create_time" property="createTime" />
         <result column="update_time" property="updateTime" />
