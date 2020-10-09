@@ -165,9 +165,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         // 计划和素材的关联
         List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
-        List<PlanMaterial> planMaterials = materialIds.stream()
-                .map(id -> new PlanMaterial(planId,id)).collect(Collectors.toList());
-        planMaterialService.bulkAppendMasterList(planMaterials);
+        if (!CollectionUtil.isEmpty(materialIds)) {
+            List<PlanMaterial> planMaterials = materialIds.stream()
+                    .map(id -> new PlanMaterial(planId, id)).collect(Collectors.toList());
+            planMaterialService.bulkAppendMasterList(planMaterials);
+        }
 
         return advertingPlan;
     }
