@@ -185,13 +185,14 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.REJECTED.getValue())
+                .set(OrderTask::getReason, reason)
                 .in(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue(), OrderTaskStatusEnum.REJECTED.getValue())
                 .eq(OrderTask::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "审核订单异常！");
         }
         // TODO 记录日志
-        String note = taskOperateLogService.getRejectOperateNote(now);
+        String note = taskOperateLogService.getRejectOperateNote(now, reason);
         TaskOperateLog operateLog = new TaskOperateLog(id, null,
                 OrderTaskStatusEnum.VERIFIED.getValue(), note);
         taskOperateLogService.createMaster(operateLog);
