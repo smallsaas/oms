@@ -117,7 +117,6 @@ public class AdvertingMaterialEndpoint {
         return SuccessTip.create(advertingMaterialService.deleteMaster(id));
     }
 
-    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_VIEW)
     @ApiOperation(value = "AdvertingMaterial 列表信息", response = AdvertingMaterialRecord.class)
     @GetMapping
     @ApiImplicitParams({
