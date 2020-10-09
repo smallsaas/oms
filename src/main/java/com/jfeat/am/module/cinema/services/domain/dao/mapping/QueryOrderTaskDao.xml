@@ -221,4 +221,14 @@
             AND (to_days(t1.film_start_date) - to_days(now())) = #{remainDays}
         </where>
     </select>
+    <select id="queryUploadTaskIdAlarmRemainDays" resultType="java.lang.Long">
+        SELECT
+        t1.id
+        FROM ca_order_task t1
+        <!--LEFT JOIN ca_planning_order t2 ON t1.planning_order_id = t2.id-->
+        <where>
+            <!--t1.status = DELIVERED-->
+            AND (to_days(t1.film_end_date) - to_days(now())) = #{remainDays}
+        </where>
+    </select>
 </mapper>

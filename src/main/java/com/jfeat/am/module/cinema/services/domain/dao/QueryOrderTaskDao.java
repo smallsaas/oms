@@ -29,5 +29,9 @@ public interface QueryOrderTaskDao extends QueryMasterDao<OrderTask> {
      */
     OrderTaskModel queryMasterModel(@Param("id") Long id);
 
+    /* 提醒投放 */
     List<Long> queryTaskIdByAlarmRemainDays(@Param("remainDays") Integer remainDays);
+
+    /* 提醒上传结案 */
+    List<Long> queryUploadTaskIdAlarmRemainDays(@Param("remainDays") Integer remainDays);
 }

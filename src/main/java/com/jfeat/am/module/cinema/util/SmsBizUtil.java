@@ -73,6 +73,18 @@ public class SmsBizUtil {
         return true;
     }
 
+    // 子订单投放结束日期当天发送短信
+    public Boolean alarmTaskUploadSendSms(String phone, String cinema, String orderNumber, String advertisingTitle) {
+        String taskDeadLineTemplateCode = bizProperties.getTaskUpload();
+        JSONObject jsonParam = new JSONObject();
+        jsonParam.put("cinema", cinema);
+        jsonParam.put("orderNo", orderNumber);
+        jsonParam.put("advTitle", advertisingTitle);
+        String templateParam = jsonParam.toString();
+        SmsUtil.sendSms(phone, taskDeadLineTemplateCode, templateParam);
+        return true;
+    }
+
     public void main(String[] args) {
         String phone = "";
         String advertiser = "test";

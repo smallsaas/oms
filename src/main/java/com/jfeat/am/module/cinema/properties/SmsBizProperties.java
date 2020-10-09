@@ -37,4 +37,9 @@ public class SmsBizProperties {
      * 子订单投放开始时间前一天
      */
     private String taskDeadLine;
+
+    /**
+     * 子订单投放结束日期当天
+     */
+    private String taskUpload;
 }

@@ -267,4 +267,32 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
         return SmsBizUtil.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
     }
+
+    @Override
+    public Boolean alarmOrderTaskUploadReport(Integer remainDay) {
+        List<Long> taskIdList = queryOrderTaskDao.queryUploadTaskIdAlarmRemainDays(remainDay);
+        for (Long taskId : taskIdList) {
+            try {
+                alarmOrderTaskUploadById(taskId);
+            } catch (Exception e) {
+                log.error("发送提交结案提醒短信失败！ taskId: {}", taskId);
+                e.printStackTrace();
+            }
+        }
+        return null;
+    }
+
+    private Boolean alarmOrderTaskUploadById(Long taskId) {
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(taskId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
+
+        Long cinemaId = orderTask.getCinemaId();
+        Long planId = orderTask.getPlanId();
+        Cinema cinema = Optional.ofNullable(cinemaQueryService.getById(cinemaId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
+        AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息！"));
+
+        return SmsBizUtil.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+    }
 }

@@ -50,7 +50,7 @@ public class OrderTaskActionEndpoint {
     @Permission(value = OrderTaskPermission.ORDERTASK_VERIFY)
     @ApiOperation(value = "商务人员拒绝子订单")
     @PostMapping("/{id}/action/reject")
-    public Tip rejectOrderTask(@PathVariable Long id, @Validated@RequestBody OrderTaskRejectDTO orderTaskRejectDTO) {
+    public Tip rejectOrderTask(@PathVariable Long id, @Validated @RequestBody OrderTaskRejectDTO orderTaskRejectDTO) {
         return SuccessTip.create(orderTaskService.rejectCinemaReportFile(id, orderTaskRejectDTO.getReason()));
     }
 

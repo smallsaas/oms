@@ -24,8 +24,13 @@ public class OrderTaskSchedule {
 
     // @Scheduled(fixedRate = 5000)
     // 每分钟执行一次
-    @Scheduled(cron = "0 0/1 * * * ?")
-    public void alarmOrderTask() {
+    @Scheduled(cron = "0 */1 * * * ?")
+    public void alarmOrderTaskDeadLine() {
         orderTaskOverModelService.alarmOrderTaskDeadLine(CommonConstant.ALARM_TASK_REMAIN_DAYS);
+    }
+
+    @Scheduled(cron = "0 */1 * * * ?")
+    public void alarmOrderTaskUploadReport() {
+        orderTaskOverModelService.alarmOrderTaskUploadReport(CommonConstant.ALARM_TASK_UPLOAD_DAYS);
     }
 }

@@ -79,4 +79,7 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
      */
     Boolean alarmOrderTaskDeadLine(Integer remainDay);
 
+
+    Boolean alarmOrderTaskUploadReport(Integer remainDay);
+
 }

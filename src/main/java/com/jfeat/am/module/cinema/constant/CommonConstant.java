@@ -31,7 +31,12 @@ public interface CommonConstant {
     DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     /**
-     * 子订单具体投放日期截止多少天提示
+     * 子订单具体投放开始日期截止多少天提示
      */
     Integer ALARM_TASK_REMAIN_DAYS = 1;
+
+    /**
+     * 子订单投放结束日期截止多少天提示
+     */
+    Integer ALARM_TASK_UPLOAD_DAYS = 0;
 }
