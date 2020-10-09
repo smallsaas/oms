@@ -42,4 +42,9 @@ public class SmsBizProperties {
      * 子订单投放结束日期当天
      */
     private String taskUpload;
+
+    /**
+     * 注册时验证码短信
+     */
+    private String registration;
 }
