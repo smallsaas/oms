@@ -1,15 +1,12 @@
 package com.jfeat.am.module.cinema.api;
 
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.jfeat.am.module.cinema.api.permission.AdvertingMaterialPermission;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingMaterialDao;
 import com.jfeat.am.module.cinema.services.domain.model.AdvertingMaterialRecord;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertiserMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Advertiser;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -40,10 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.annotation.Resource;
 import java.util.Date;
-// ca_adverting_material
-// serviceOnly
-// false
-// ${cfg.slave1}
+
 
 /**
  * <p>
@@ -62,10 +56,9 @@ public class AdvertingMaterialEndpoint {
 
     @Resource
     AdvertingMaterialService advertingMaterialService;
+
     @Resource
     AdvertingMaterialMapper advertingMaterialMapper;
-    @Resource
-    AdvertiserMapper advertiserMapper;
 
     @Resource
     QueryAdvertingMaterialDao queryAdvertingMaterialDao;
@@ -78,13 +71,9 @@ public class AdvertingMaterialEndpoint {
 
         Integer affected = 0;
         try {
-            Long orgId = JWTKit.getOrgId();
-            Advertiser advertiser = advertiserMapper.selectOne(new QueryWrapper<Advertiser>().eq("org_id", orgId));
-
-            entity.setOrgId(advertiser.getOrgId());
-            entity.setAssistantId(advertiser.getAssistantId());
+            Long orgId = JWTKit.getTenantOrgId();
+            entity.setOrgId(orgId);
             affected = advertingMaterialMapper.insert(entity);
-            //affected = advertingMaterialService.createMaster(entity);
 
         } catch (DuplicateKeyException e) {
             throw new BusinessException(BusinessCode.DuplicateKey);
@@ -117,6 +106,7 @@ public class AdvertingMaterialEndpoint {
         return SuccessTip.create(advertingMaterialService.deleteMaster(id));
     }
 
+    @Permission(AdvertingMaterialPermission.ADVERTINGMATERIAL_VIEW)
     @ApiOperation(value = "AdvertingMaterial 列表信息", response = AdvertingMaterialRecord.class)
     @GetMapping
     @ApiImplicitParams({
