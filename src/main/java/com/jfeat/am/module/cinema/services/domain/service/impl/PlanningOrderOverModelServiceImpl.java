@@ -138,10 +138,17 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         }*/
         // 更新订单状态为待确认
         /*planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());*/
-        planningOrder.setReportFileName(reportFileUpDTO.getFileName());
-        planningOrder.setReportFileUrl(reportFileUpDTO.getFileUrl());
+
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getReportFileName, reportFileUpDTO.getFileName())
+                .set(PlanningOrder::getReportFileUrl, reportFileUpDTO.getFileUrl())
+                .eq(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(PlanningOrder::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "上传结案文件异常！");
+        }
         // TODO 记录日志
-        return updateMaster(planningOrder) > 0;
+        return true;
     }
 
     @Override
