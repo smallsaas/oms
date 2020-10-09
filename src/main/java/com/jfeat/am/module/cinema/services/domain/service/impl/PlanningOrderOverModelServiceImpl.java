@@ -154,6 +154,15 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         if (!checkOrderTasksVerified(id)) {
             throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
         }
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_CONFIRM.getValue())
+                .eq(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(PlanningOrder::getId, id);
+
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "订单提交结案异常！");
+        }
+
         // 更新订单状态为待确认
         planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
         // 记录日志
@@ -161,7 +170,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         OrderOperateLog log = new OrderOperateLog(id, planningOrder.getAdvertiserId(),
                 OrderStatusEnum.TO_BE_CONFIRM.getValue(), note);
         orderOperateLogService.createMaster(log);
-        return updateMaster(planningOrder) > 0;
+        return true;
     }
 
     @Override
@@ -212,7 +221,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         PlanningOrder order = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
-                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY)
+                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
                 .eq(PlanningOrder::getId, id);
         if (getMasterMapper().update(null, luw) == 0) {
             throw new BusinessException(BusinessCode.CodeBase, "处理订单异常！");
