@@ -222,8 +222,8 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .map(OrderTask::getBudget).reduce(BigDecimal::add)
                 .orElseGet(budgetElse);
 
-        //如果订单已经存在，抛异常
-        if(planningOrderMapper.selectById(id) != null){
+        // 如果订单已经存在，抛异常
+        if(orderService.getByPlanId(id) != null){
             throw new BusinessException(BusinessCode.CodeBase, "订单已存在！");
         }
 

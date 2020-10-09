@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.services.domain.service;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 
 import java.util.List;
 
@@ -10,6 +11,14 @@ import java.util.List;
  * Created by vincent on 2017/10/19.
  */
 public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverModelService {
+
+
+    /**
+     * 通过广告计划id查询订单
+     * @param planId 广告计划id
+     * @return
+     */
+    PlanningOrder getByPlanId(Long planId);
 
     /**
      * 更新订单广告素材

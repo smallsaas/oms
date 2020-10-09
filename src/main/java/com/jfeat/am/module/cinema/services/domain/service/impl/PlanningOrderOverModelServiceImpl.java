@@ -55,6 +55,13 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     AdvertingMaterialMapper advertingMaterialMapper;
 
     @Override
+    public PlanningOrder getByPlanId(Long planId) {
+        LambdaQueryWrapper<PlanningOrder> lqw = Wrappers.<PlanningOrder>lambdaQuery()
+                .eq(PlanningOrder::getPlanId, planId);
+        return getMasterMapper().selectOne(lqw);
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean updateMaterials(Long id, List<Long> materialIds) {
         // 删除之前关联的素材
