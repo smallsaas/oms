@@ -194,7 +194,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         // TODO 记录日志
         String note = taskOperateLogService.getRejectOperateNote(now, reason);
         TaskOperateLog operateLog = new TaskOperateLog(id, null,
-                OrderTaskStatusEnum.VERIFIED.getValue(), note);
+                OrderTaskStatusEnum.REJECTED.getValue(), note);
         taskOperateLogService.createMaster(operateLog);
         return true;
     }
