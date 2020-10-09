@@ -132,6 +132,7 @@ CREATE TABLE `ca_order_task` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `room_number` int(10) NULL DEFAULT 0 COMMENT '影厅数',
   `budget` decimal(10,2) DEFAULT NULL COMMENT '子订单预算',
+  `reason` varchar(255) DEFAULT NULL COMMENT '拒绝原因',
   PRIMARY KEY (`id`),
   UNIQUE (`org_id`,`task_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;

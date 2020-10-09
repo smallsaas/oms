@@ -130,6 +130,11 @@ public class OrderTask extends Model<OrderTask> {
     @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
+    /**
+     * 审核拒绝原因
+     */
+    private String reason;
+
 
     public static final String ID = "id";
 

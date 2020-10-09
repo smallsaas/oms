@@ -25,12 +25,13 @@
         <result column="report_file_url" property="reportFileUrl"/>
         <result column="status" property="status" />
         <result column="create_time" property="createTime" />
+        <result column="reason" property="reason" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
         id, org_id, org_tag, advertiser_id, assistant_id, plan_id, planning_order_id, task_number, report_file_url, report_file_name
-        cinema_id, budget, round, time_slot, room_number, film_start_date, film_end_date, status,create_time
+        cinema_id, budget, round, time_slot, room_number, film_start_date, film_end_date, status,create_time,reason
     </sql>
 
 </mapper>
