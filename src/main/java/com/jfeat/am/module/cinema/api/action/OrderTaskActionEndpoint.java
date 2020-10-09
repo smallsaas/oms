@@ -47,6 +47,13 @@ public class OrderTaskActionEndpoint {
     }
 
     @Permission(value = OrderTaskPermission.ORDERTASK_VERIFY)
+    @ApiOperation(value = "商务人员拒绝子订单")
+    @PostMapping("/{id}/action/reject")
+    public Tip rejectOrderTask(@PathVariable Long id, @RequestParam String reason) {
+        return SuccessTip.create(orderTaskService.rejectCinemaReportFile(id, reason));
+    }
+
+    @Permission(value = OrderTaskPermission.ORDERTASK_VERIFY)
     @ApiOperation(value = "商务人员确认子订单结案文件")
     @GetMapping("/{id}/action/verify")
     public Tip settleOrderTask(@PathVariable Long id) {

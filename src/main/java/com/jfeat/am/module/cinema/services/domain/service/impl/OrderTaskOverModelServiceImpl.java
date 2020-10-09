@@ -167,7 +167,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
                 .eq(OrderTask::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
-            throw new BusinessException(BusinessCode.CodeBase, "确认订单异常！");
+            throw new BusinessException(BusinessCode.CodeBase, "审核订单异常！");
         }
 
         // TODO 记录日志
@@ -176,6 +176,25 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 OrderTaskStatusEnum.VERIFIED.getValue(), note);
         taskOperateLogService.createMaster(log);
 
+        return true;
+    }
+
+    @Override
+    public Boolean rejectCinemaReportFile(Long id, String reason) {
+        LocalDateTime now = LocalDateTime.now();
+        // 更新子订单状态为待结算
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.REJECTED.getValue())
+                .in(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue(), OrderTaskStatusEnum.REJECTED.getValue())
+                .eq(OrderTask::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "审核订单异常！");
+        }
+        // TODO 记录日志
+        String note = taskOperateLogService.getRejectOperateNote(now);
+        TaskOperateLog operateLog = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.VERIFIED.getValue(), note);
+        taskOperateLogService.createMaster(operateLog);
         return true;
     }
 

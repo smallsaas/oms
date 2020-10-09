@@ -46,6 +46,13 @@ public interface TaskOperateLogService extends CRUDTaskOperateLogService {
         return String.format(template, formatTime);
     }
 
+    default String getRejectOperateNote(LocalDateTime time) {
+        String template = "商务审核拒绝结案\n" +
+                "审核时间：%s";
+        String formatTime = time.format(CommonConstant.TIME_FORMAT);
+        return String.format(template, formatTime);
+    }
+
     default String getFinishOperateNote(LocalDateTime time) {
         String template = "订单已结算完成\n" +
                 "完成时间：%s";

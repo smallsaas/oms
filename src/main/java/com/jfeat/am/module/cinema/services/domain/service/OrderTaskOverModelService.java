@@ -49,6 +49,14 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
     Boolean approveCinemaReportFile(Long id);
 
     /**
+     * 商务助理拒绝影院方的结案
+     * @param id 子订单id
+     * @param reason 拒绝原因
+     * @return
+     */
+    Boolean rejectCinemaReportFile(Long id, String reason);
+
+    /**
      * 商务助理撤回结案，并将状态有待结算改为待结案
      * @param id - 子订单id
      * @return
