@@ -37,7 +37,7 @@ public class SmsBizUtil {
 
     // 广告计划创建订单时发送短信给商务人员
 
-    public Boolean createOrderSendSms(String phone, String advertiser, String orderNumber) {
+    public Boolean createTaskSendSms(String phone, String advertiser, String orderNumber) {
         String createOrderTemplateCode = bizProperties.getCreateOrder();
         JSONObject jsonParam = new JSONObject();
         jsonParam.put("advertiser", advertiser);
@@ -89,7 +89,7 @@ public class SmsBizUtil {
         String phone = "";
         String advertiser = "test";
         String orderNumber = "123";
-        alarmTaskSendSms(phone, advertiser, orderNumber, "test");
+        alarmTaskUploadSendSms(phone, advertiser, orderNumber, "test");
     }
 
 }

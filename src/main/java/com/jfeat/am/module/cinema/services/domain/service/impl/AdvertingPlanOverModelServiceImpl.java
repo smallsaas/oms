@@ -260,13 +260,23 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
         // 记录计划状态操作日志
         String note = planOperateLogService.getOrderNote(now);
-        PlanOperateLog log = new PlanOperateLog(id, advertingPlan.getAdvertiserId(),
+        PlanOperateLog planLog = new PlanOperateLog(id, advertingPlan.getAdvertiserId(),
                 PlanStatusEnum.ORDER_PLACED.getValue(), note);
-        planOperateLogService.createMaster(log);
+        planOperateLogService.createMaster(planLog);
 
         // 创建子订单
         orderTaskList.forEach(v -> v.setPlanningOrderId(order.getId()));
         affect += orderTaskQueryService.saveBatch(orderTaskList) ? 1 :0;
+
+        // 发送短信给商务人员
+        orderTaskList.forEach(task -> {
+            try {
+                orderTaskCreateSendSms(task);
+            } catch (Exception e) {
+                log.error("发送子订单创建计划短信错误！taskId : {}", task.getId());
+                e.printStackTrace();
+            }
+        });
 
         // 记录子订单状态日志
         String taskNote = taskOperateLogService.getCreateOperateNote(now);
@@ -277,6 +287,19 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         taskOperateLogService.bulkAppendMasterList(taskLogList);
 
         return affect;
+    }
+
+    private Boolean orderTaskCreateSendSms(OrderTask orderTask) {
+        Long cinemaId = orderTask.getCinemaId();
+        Long advertiserId = orderTask.getAdvertiserId();
+        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getById(advertiserId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常！"));
+        Cinema cinema = Optional.ofNullable(cinemaQueryService.getById(cinemaId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取影院信息异常！"));
+        Long assistantId = cinema.getAssistantId();
+        AssistantUser assistant = Optional.ofNullable(assistantQueryService.getById(assistantId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取商务人员信息异常！"));
+        return SmsBizUtil.createTaskSendSms(assistant.getPhone(), advertiser.getCompanyName(), orderTask.getTaskNumber());
     }
 
     @Override
