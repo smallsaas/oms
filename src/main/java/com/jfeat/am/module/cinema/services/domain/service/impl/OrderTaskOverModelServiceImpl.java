@@ -140,7 +140,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .set(OrderTask::getReportFileUrl, reportFileDTO.getFileUrl())
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
                 .eq(OrderTask::getId, id)
-                .eq(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue());
+                .in(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue(), OrderTaskStatusEnum.REJECTED.getValue());
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "上传结案文件异常！");
         }
