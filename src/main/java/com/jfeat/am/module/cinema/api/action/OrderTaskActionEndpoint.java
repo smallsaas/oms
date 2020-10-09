@@ -2,6 +2,7 @@ package com.jfeat.am.module.cinema.api.action;
 
 import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.module.cinema.api.permission.OrderTaskPermission;
+import com.jfeat.am.module.cinema.services.biz.dto.OrderTaskRejectDTO;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
@@ -49,8 +50,8 @@ public class OrderTaskActionEndpoint {
     @Permission(value = OrderTaskPermission.ORDERTASK_VERIFY)
     @ApiOperation(value = "商务人员拒绝子订单")
     @PostMapping("/{id}/action/reject")
-    public Tip rejectOrderTask(@PathVariable Long id, @RequestParam String reason) {
-        return SuccessTip.create(orderTaskService.rejectCinemaReportFile(id, reason));
+    public Tip rejectOrderTask(@PathVariable Long id, @Validated@RequestBody OrderTaskRejectDTO orderTaskRejectDTO) {
+        return SuccessTip.create(orderTaskService.rejectCinemaReportFile(id, orderTaskRejectDTO.getReason()));
     }
 
     @Permission(value = OrderTaskPermission.ORDERTASK_VERIFY)
