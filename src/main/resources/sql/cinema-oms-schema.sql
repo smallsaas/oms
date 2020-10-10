@@ -245,7 +245,7 @@ CREATE TABLE `ca_plan_cinema` (
 
 DROP TABLE IF EXISTS `ca_plan_material`;
 CREATE TABLE `ca_plan_material`  (
-  `id` bigint(20) NOT NULL,
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `plan_id` bigint(20) NOT NULL COMMENT '广告计划id',
   `material_id` bigint(20) NULL DEFAULT NULL COMMENT '广告素材id',
   PRIMARY KEY (`id`)
