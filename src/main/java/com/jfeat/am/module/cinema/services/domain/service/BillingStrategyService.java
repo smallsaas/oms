@@ -2,9 +2,9 @@ package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDBillingStrategyService;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 
 import java.math.BigDecimal;
 
@@ -29,10 +29,10 @@ public interface BillingStrategyService extends CRUDBillingStrategyService {
     BigDecimal calculateOrderTaskBudget(OrderTask orderTask);
 
     /**
-     * 计算主订单预算
-     * @param order
+     * 计算广告计划的预算
+     * @param plan 计划
      * @return
      */
-    BigDecimal calculateOrderBudget(PlanningOrder order);
+    BigDecimal calculatePlanBudgetByPlanId(AdvertingPlan plan);
 
 }

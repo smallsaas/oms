@@ -9,10 +9,7 @@ import com.jfeat.am.module.cinema.services.domain.service.BillingStrategyService
 import com.jfeat.am.module.cinema.services.domain.service.CinemaQueryService;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDBillingStrategyServiceImpl;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -76,7 +73,7 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
         return budget;
     }
 
-    @Override
+    /*@Override
     public BigDecimal calculateOrderBudget(PlanningOrder order) {
         Long orderId = order.getId();
         // 获取订单下的子订单
@@ -86,6 +83,20 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
                 .reduce(BigDecimal::add);
         if (budgetOpt.isEmpty()) {
             log.error("无法计算订单预算！ orderId : {}", orderId);
+        }
+        return budgetOpt.orElse(null);
+    }*/
+
+    @Override
+    public BigDecimal calculatePlanBudgetByPlanId(AdvertingPlan plan) {
+        Long planId = plan.getId();
+        List<OrderTask> orderTaskList = orderTaskOverModelService.listExecutingTaskByPlanId(planId);
+        // 获取订单下的子订单
+        Optional<BigDecimal> budgetOpt = orderTaskList.stream()
+                .map(OrderTask::getBudget)
+                .reduce(BigDecimal::add);
+        if (budgetOpt.isEmpty()) {
+            log.error("无法计算广告计划的预算！ orderId : {}", plan);
         }
         return budgetOpt.orElse(null);
     }

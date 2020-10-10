@@ -68,6 +68,15 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
+    public List<OrderTask> listExecutingTaskByPlanId(Long planId) {
+        // 过滤作废状态
+        LambdaQueryWrapper<OrderTask> lqw = Wrappers.<OrderTask>lambdaQuery()
+                .eq(OrderTask::getPlanId, planId)
+                .ne(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue());
+        return getMasterMapper().selectList(lqw);
+    }
+
+    @Override
     public Integer finishOrderTaskByOrderId(Long orderId) {
         int affect = 0;
         LocalDateTime now = LocalDateTime.now();
