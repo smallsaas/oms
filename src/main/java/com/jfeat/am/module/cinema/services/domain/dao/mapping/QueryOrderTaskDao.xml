@@ -110,9 +110,9 @@
        LEFT JOIN
        ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
        LEFT JOIN
-       ca_order_material_relation ON ca_order_material_relation.order_id = ca_planning_order.id
+       ca_plan_material ON ca_plan_material.plan_id = ca_adverting_plan.id
        LEFT JOIN
-       ca_adverting_material ON ca_adverting_material.id = ca_order_material_relation.material_id
+       ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id
        LEFT JOIN
        ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
        LEFT JOIN
