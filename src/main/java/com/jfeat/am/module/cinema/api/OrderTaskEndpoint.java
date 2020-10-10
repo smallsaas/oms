@@ -5,6 +5,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryCinemaDao;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.CinemaModel;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskMapper;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -73,6 +74,9 @@ public class OrderTaskEndpoint {
     @Resource
     QueryCinemaDao queryCinemaDao;
 
+    @Resource
+    OrderTaskMapper orderTaskMapper;
+
     @BusinessLog(name = "OrderTask", value = "create OrderTask")
     @Permission(OrderTaskPermission.ORDERTASK_NEW)
     @PostMapping
@@ -118,7 +122,7 @@ public class OrderTaskEndpoint {
     @ApiOperation(value = "修改 OrderTask", response = OrderTaskModel.class)
     public Tip updateOrderTask(@PathVariable Long id, @RequestBody OrderTaskModel entity) {
         entity.setId(id);
-        return SuccessTip.create(orderTaskService.updateMaster(entity, null, null, null));
+        return SuccessTip.create(orderTaskMapper.updateById(entity));
     }
 
     @BusinessLog(name = "OrderTask", value = "delete OrderTask")
