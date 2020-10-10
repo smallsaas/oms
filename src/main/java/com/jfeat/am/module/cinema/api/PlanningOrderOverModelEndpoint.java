@@ -7,6 +7,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertiserDao;
 import com.jfeat.am.module.cinema.services.domain.model.PlanningOrderRecord;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningOrderMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import com.jfeat.crud.plus.META;
@@ -79,6 +80,9 @@ public class PlanningOrderOverModelEndpoint {
     @Resource
     QueryAdvertiserDao queryAdvertiserDao;
 
+    @Resource
+    PlanningOrderMapper planningOrderMapper;
+
 
     @BusinessLog(name = "Order", value = "查看 OrderModel")
     @Permission(OrderPermission.ORDER_VIEW)
@@ -123,7 +127,7 @@ public class PlanningOrderOverModelEndpoint {
     @ApiOperation(value = "修改 Order", response = PlanningOrderModel.class)
     public Tip updateOrder(@PathVariable Long id, @RequestBody PlanningOrderModel entity) {
         entity.setId(id);
-        return SuccessTip.create(planningOrderOverModelService.updateMaster(entity, null, null, null));
+        return SuccessTip.create(planningOrderMapper.updateById(entity));
     }
 
     @BusinessLog(name = "Order", value = "delete Order")

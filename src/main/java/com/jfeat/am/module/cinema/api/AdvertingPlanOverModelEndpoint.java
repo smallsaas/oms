@@ -11,6 +11,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.model.AdvertingPlanRecord;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingPlanOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.model.AdvertingPlanModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -56,6 +57,9 @@ public class AdvertingPlanOverModelEndpoint {
 
     @Resource
     QueryAdvertingPlanDao queryAdvertingPlanDao;
+
+    @Resource
+    AdvertingPlanMapper advertingPlanMapper;
 
     @BusinessLog(name = "AdvertingPlan", value = "create AdvertingPlan")
     @Permission(AdvertingPlanPermission.ADVERTINGPLAN_NEW)
@@ -107,7 +111,7 @@ public class AdvertingPlanOverModelEndpoint {
     @ApiOperation(value = "修改 AdvertingPlan", response = AdvertingPlanModel.class)
     public Tip updateAdvertingPlan(@PathVariable Long id, @Validated @RequestBody AdvertingPlanModel entity) {
         entity.setId(id);
-        return SuccessTip.create(advertingPlanOverModelService.updateMaster(entity, null, null, null));
+        return SuccessTip.create(advertingPlanMapper.updateById(entity));
 //        return SuccessTip.create(advertingPlanService.updateMaster(entity, null, null, null));
     }
 

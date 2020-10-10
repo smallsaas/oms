@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskScheduleMapper;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -65,6 +66,9 @@ public class OrderTaskScheduleEndpoint {
     @Resource
     QueryOrderTaskScheduleDao queryOrderTaskScheduleDao;
 
+    @Resource
+    OrderTaskScheduleMapper orderTaskScheduleMapper;
+
     @BusinessLog(name = "OrderTaskSchedule", value = "create OrderTaskSchedule")
     @Permission(OrderTaskSchedulePermission.ORDERTASKSCHEDULE_NEW)
     @PostMapping
@@ -95,7 +99,7 @@ public class OrderTaskScheduleEndpoint {
     @ApiOperation(value = "修改 OrderTaskSchedule", response = OrderTaskSchedule.class)
     public Tip updateOrderTaskSchedule(@PathVariable Long id, @RequestBody OrderTaskSchedule entity) {
         entity.setId(id);
-        return SuccessTip.create(orderTaskScheduleService.updateMaster(entity));
+        return SuccessTip.create(orderTaskScheduleMapper.updateById(entity));
     }
 
     @BusinessLog(name = "OrderTaskSchedule", value = "delete OrderTaskSchedule")

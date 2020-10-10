@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanFilmMapper;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -65,6 +66,9 @@ public class PlanFilmEndpoint {
     @Resource
     QueryPlanFilmDao queryPlanFilmDao;
 
+    @Resource
+    PlanFilmMapper planFilmMapper;
+
     @BusinessLog(name = "PlanFilm", value = "create PlanFilm")
     @Permission(PlanFilmPermission.PLANFILM_NEW)
     @PostMapping
@@ -95,7 +99,7 @@ public class PlanFilmEndpoint {
     @ApiOperation(value = "修改 PlanFilm", response = PlanFilm.class)
     public Tip updatePlanFilm(@PathVariable Long id, @RequestBody PlanFilm entity) {
         entity.setId(id);
-        return SuccessTip.create(planFilmService.updateMaster(entity));
+        return SuccessTip.create(planFilmMapper.updateById(entity));
     }
 
     @BusinessLog(name = "PlanFilm", value = "delete PlanFilm")

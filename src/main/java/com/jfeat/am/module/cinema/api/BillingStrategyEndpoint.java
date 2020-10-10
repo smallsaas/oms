@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.BillingStrategyMapper;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -62,6 +63,9 @@ public class BillingStrategyEndpoint {
     @Resource
     QueryBillingStrategyDao queryBillingStrategyDao;
 
+    @Resource
+    BillingStrategyMapper billingStrategyMapper;
+
     @BusinessLog(name = "BillingStrategy", value = "create BillingStrategy")
     @Permission(BillingStrategyPermission.BILLINGSTRATEGY_NEW)
     @PostMapping
@@ -93,7 +97,7 @@ public class BillingStrategyEndpoint {
     @ApiOperation(value = "修改 BillingStrategy", response = BillingStrategy.class)
     public Tip updateBillingStrategy(@PathVariable Long id, @RequestBody BillingStrategy entity) {
         entity.setId(id);
-        return SuccessTip.create(billingStrategyService.updateMaster(entity));
+        return SuccessTip.create(billingStrategyMapper.updateById(entity));
     }
 
     @BusinessLog(name = "BillingStrategy", value = "delete BillingStrategy")

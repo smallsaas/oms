@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.FilmScheduleMapper;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
@@ -66,6 +67,9 @@ public class FilmScheduleEndpoint {
     @Resource
     QueryFilmScheduleDao queryFilmScheduleDao;
 
+    @Resource
+    FilmScheduleMapper filmScheduleMapper;
+
     @BusinessLog(name = "FilmSchedule", value = "create FilmSchedule")
     @Permission(FilmSchedulePermission.FILMSCHEDULE_NEW)
     @PostMapping
@@ -96,7 +100,7 @@ public class FilmScheduleEndpoint {
     @ApiOperation(value = "修改 FilmSchedule", response = FilmSchedule.class)
     public Tip updateFilmSchedule(@PathVariable Long id, @RequestBody FilmSchedule entity) {
         entity.setId(id);
-        return SuccessTip.create(filmScheduleService.updateMaster(entity));
+        return SuccessTip.create(filmScheduleMapper.updateById(entity));
     }
 
     @BusinessLog(name = "FilmSchedule", value = "delete FilmSchedule")

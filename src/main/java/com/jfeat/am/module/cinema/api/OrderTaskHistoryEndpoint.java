@@ -7,6 +7,7 @@ import com.jfeat.am.module.cinema.api.permission.OrderTaskHistoryPermission;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskHistoryDao;
 import com.jfeat.am.module.cinema.services.domain.model.OrderTaskHistoryRecord;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskHistoryService;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskHistoryMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTaskHistory;
 import com.jfeat.am.module.log.annotation.BusinessLog;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -45,6 +46,9 @@ public class OrderTaskHistoryEndpoint {
     @Resource
     QueryOrderTaskHistoryDao queryOrderTaskHistoryDao;
 
+    @Resource
+    OrderTaskHistoryMapper orderTaskHistoryMapper;
+
     @BusinessLog(name = "OrderTaskHistory", value = "create OrderTaskHistory")
     @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_NEW)
     @PostMapping
@@ -75,7 +79,7 @@ public class OrderTaskHistoryEndpoint {
     @ApiOperation(value = "修改 OrderTaskHistory", response = OrderTaskHistory.class)
     public Tip updateOrderTaskHistory(@PathVariable Long id, @RequestBody OrderTaskHistory entity) {
         entity.setId(id);
-        return SuccessTip.create(orderTaskHistoryService.updateMaster(entity));
+        return SuccessTip.create(orderTaskHistoryMapper.updateById(entity));
     }*/
 
     @BusinessLog(name = "OrderTaskHistory", value = "delete OrderTaskHistory")
