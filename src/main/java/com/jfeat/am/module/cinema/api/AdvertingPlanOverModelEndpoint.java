@@ -88,7 +88,9 @@ public class AdvertingPlanOverModelEndpoint {
         CRUDObject<AdvertingPlanModel> entity = advertingPlanOverModelService.retrieveMaster(id, null, null, null);
 
         if(entity!=null) {
-            AdvertingPlanModel query = advertingPlanOverModelService.queryMasterModel(queryAdvertingPlanDao, id);
+//            AdvertingPlanModel query = advertingPlanOverModelService.queryMasterModel(queryAdvertingPlanDao, id);
+            AdvertingPlanModel query = queryAdvertingPlanDao.queryMasterModel(id);
+
             entity.merge(new CRUDObject().from(query));
 
             AdvertingPlanModel advertingPlanModel = entity.toJavaObject(AdvertingPlanModel.class);
