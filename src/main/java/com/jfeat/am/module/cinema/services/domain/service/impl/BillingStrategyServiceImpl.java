@@ -7,15 +7,19 @@ import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryBillingStrategyDao;
 import com.jfeat.am.module.cinema.services.domain.service.BillingStrategyService;
 import com.jfeat.am.module.cinema.services.domain.service.CinemaQueryService;
+import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDBillingStrategyServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * <p>
@@ -35,6 +39,9 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
 
     @Resource
     QueryBillingStrategyDao queryBillingStrategyDao;
+
+    @Resource
+    OrderTaskOverModelService orderTaskOverModelService;
 
     @Override
     public BillingStrategy queryBillingStrategy(BillingStrategyQuery query) {
@@ -67,5 +74,19 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
         BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
         log.info("子订单预算计算值： {}", budget);
         return budget;
+    }
+
+    @Override
+    public BigDecimal calculateOrderBudget(PlanningOrder order) {
+        Long orderId = order.getId();
+        // 获取订单下的子订单
+        List<OrderTask> orderTaskList = orderTaskOverModelService.listExecutingTaskByOrderId(orderId);
+        Optional<BigDecimal> budgetOpt = orderTaskList.stream()
+                .map(OrderTask::getBudget)
+                .reduce(BigDecimal::add);
+        if (budgetOpt.isEmpty()) {
+            log.error("无法计算订单预算！ orderId : {}", orderId);
+        }
+        return budgetOpt.orElse(null);
     }
 }
