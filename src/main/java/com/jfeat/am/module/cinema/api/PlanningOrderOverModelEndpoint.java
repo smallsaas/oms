@@ -91,7 +91,8 @@ public class PlanningOrderOverModelEndpoint {
     public Tip getOrder(@PathVariable Long id) {
         CRUDObject<PlanningOrderModel> entity = planningOrderOverModelService.retrieveMaster(id, null, null, null);
         if(entity!=null){
-            PlanningOrderModel query = planningOrderOverModelService.queryMasterModel(queryPlanningOrderDao,id);
+//            PlanningOrderModel query = planningOrderOverModelService.queryMasterModel(queryPlanningOrderDao,id);
+            PlanningOrderModel query = queryPlanningOrderDao.queryMasterModel(id);
             entity.merge(new CRUDObject().from(query));
             PlanningOrderModel planningOrderModel = entity.toJavaObject(PlanningOrderModel.class);
             List<AdvertingCinemaVO> cinemas = Optional.ofNullable(planningOrderModel.getCinemas())
