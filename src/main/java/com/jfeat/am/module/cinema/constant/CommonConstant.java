@@ -39,4 +39,14 @@ public interface CommonConstant {
      * 子订单投放结束日期截止多少天提示
      */
     Integer ALARM_TASK_UPLOAD_DAYS = 0;
+
+    /**
+     * 未发送提醒消息
+     */
+    Integer TO_BE_ALARMED = 0;
+
+    /**
+     * 已发送提醒消息
+     */
+    Integer ALARMED = 1;
 }

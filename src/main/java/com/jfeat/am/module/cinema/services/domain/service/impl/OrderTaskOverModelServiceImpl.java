@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.services.domain.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
@@ -273,6 +274,14 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
         AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息！"));
+        // 标记为已提醒
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStartAlarm, CommonConstant.ALARMED)
+                .eq(OrderTask::getStartAlarm, CommonConstant.TO_BE_ALARMED)
+                .eq(OrderTask::getId, taskId);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
+        }
 
         return SmsBizUtil.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
     }
@@ -301,6 +310,15 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
         AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息！"));
+
+        // 标记为已提醒
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getEndAlarm, CommonConstant.ALARMED)
+                .eq(OrderTask::getEndAlarm, CommonConstant.TO_BE_ALARMED)
+                .eq(OrderTask::getId, taskId);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
+        }
 
         return SmsBizUtil.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
     }
