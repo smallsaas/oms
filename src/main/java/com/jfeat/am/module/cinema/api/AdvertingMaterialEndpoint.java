@@ -95,7 +95,7 @@ public class AdvertingMaterialEndpoint {
     @ApiOperation(value = "修改 AdvertingMaterial", response = AdvertingMaterial.class)
     public Tip updateAdvertingMaterial(@PathVariable Long id, @RequestBody AdvertingMaterial entity) {
         entity.setId(id);
-        return SuccessTip.create(advertingMaterialService.updateMaster(entity));
+        return SuccessTip.create(advertingMaterialMapper.updateById(entity));
     }
 
     @BusinessLog(name = "AdvertingMaterial", value = "delete AdvertingMaterial")
