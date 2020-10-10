@@ -116,6 +116,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             log.error("下发订单发送短信失败！ taskId : {}", id);
             e.printStackTrace();
         }
+        log.info("下发订单短信发送成功！");
 
         return true;
     }
@@ -282,8 +283,9 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
         }
-
-        return SmsBizUtil.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        SmsBizUtil.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        log.info("发送订单投放开始日期提醒短信: taskId: {}", taskId);
+        return true;
     }
 
     @Override
@@ -293,7 +295,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             try {
                 alarmOrderTaskUploadById(taskId);
             } catch (Exception e) {
-                log.error("发送提交结案提醒短信失败！ taskId: {}", taskId);
+                log.error("发送订单投放开始日期提醒短信失败！ taskId: {}", taskId);
                 e.printStackTrace();
             }
         }
@@ -320,6 +322,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
         }
 
-        return SmsBizUtil.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        SmsBizUtil.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        log.info("发送订单投放结束日期提醒短信: taskId: {}", taskId);
+        return true;
     }
 }
