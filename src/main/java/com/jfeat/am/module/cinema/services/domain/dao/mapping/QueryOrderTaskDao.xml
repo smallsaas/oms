@@ -217,7 +217,7 @@
         FROM ca_order_task t1
         <!--LEFT JOIN ca_planning_order t2 ON t1.planning_order_id = t2.id-->
         <where>
-            AND t1.status = DELIVERED
+            AND t1.status = 'DELIVERED'
             AND t1.start_alarm = 0
             AND (to_days(t1.film_start_date) - to_days(now())) = #{remainDays}
         </where>
@@ -228,7 +228,7 @@
         FROM ca_order_task t1
         <!--LEFT JOIN ca_planning_order t2 ON t1.planning_order_id = t2.id-->
         <where>
-            t1.status = DELIVERED
+            t1.status = 'DELIVERED'
             AND t1.end_alarm = 0
             AND (to_days(t1.film_end_date) - to_days(now())) = #{remainDays}
         </where>
