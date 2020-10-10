@@ -161,6 +161,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         if (!checkOrderTasksVerified(id)) {
             throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
         }
+        // 更新订单状态为待确认
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
                 .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_CONFIRM.getValue())
                 .eq(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
@@ -170,8 +171,6 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
             throw new BusinessException(BusinessCode.CodeBase, "订单提交结案异常！");
         }
 
-        // 更新订单状态为待确认
-        planningOrder.setStatus(OrderStatusEnum.TO_BE_CONFIRM.getValue());
         // 记录日志
         String note = orderOperateLogService.getProvideOperateNote(now);
         OrderOperateLog log = new OrderOperateLog(id, planningOrder.getAdvertiserId(),

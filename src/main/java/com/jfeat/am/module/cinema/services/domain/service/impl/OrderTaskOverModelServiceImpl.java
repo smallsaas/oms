@@ -146,9 +146,9 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         }
 
         // 检查主订单下子订单是否已全部结案 如果是则设置主订单为待结案
-        if (planningOrderOverModelService.checkOrderTasksVerified(orderId)) {
+        /*if (planningOrderOverModelService.checkOrderTasksVerified(orderId)) {
             planningOrderOverModelService.updateStatusToBeVerify(orderId);
-        }
+        }*/
 
         // TODO 记录日志
         String note = taskOperateLogService.getProviderOperateNote(reportFileDTO.getFileName(), now);
@@ -161,6 +161,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean approveCinemaReportFile(Long id) {
         LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(orderTaskMapper.selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.VERIFIED.getValue())
@@ -168,6 +170,12 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .eq(OrderTask::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "审核订单异常！");
+        }
+
+        // 检查主订单下子订单是否已全部结案 如果是则设置主订单为待结案
+        Long orderId = orderTask.getPlanningOrderId();
+        if (planningOrderOverModelService.checkOrderTasksVerified(orderId)) {
+            planningOrderOverModelService.updateStatusToBeVerify(orderId);
         }
 
         // TODO 记录日志
