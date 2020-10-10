@@ -135,6 +135,16 @@ public class OrderTask extends Model<OrderTask> {
      */
     private String reason;
 
+    /**
+     * 投放开始时间提醒标记
+     */
+    private String startAlarm;
+
+    /**
+     * 投放结束时间提醒标记
+     */
+    private String endAlarm;
+
 
     public static final String ID = "id";
 
