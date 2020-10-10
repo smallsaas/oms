@@ -21,7 +21,7 @@ public class AdvertingPlanModel extends AdvertingPlan{
     /**
      * 已选素材
      */
-    private List<AdvertingMaterial> materials;
+    private List<AdvertingMaterial> advertingMaterials;
 
     /**
      * 广告主名称
@@ -85,12 +85,12 @@ public class AdvertingPlanModel extends AdvertingPlan{
         this.cinemas = cinemas;
     }
 
-    public List<AdvertingMaterial> getMaterials() {
-        return materials;
+    public List<AdvertingMaterial> getAdvertingMaterials() {
+        return advertingMaterials;
     }
 
-    public void setMaterials(List<AdvertingMaterial> materials) {
-        this.materials = materials;
+    public void setAdvertingMaterials(List<AdvertingMaterial> advertingMaterials) {
+        this.advertingMaterials = advertingMaterials;
     }
 
     public String getAdvertiserName() {
