@@ -73,6 +73,7 @@
          <result column="advertiser_resource_password" property="advertiserResourcePassword"/>
          <result column="assistant_resource_url" property="assistantResourceUrl"/>
          <result column="assistant_resource_password" property="assistantResourcePassword"/>
+         <result column="note" property="note"/>
          <result column="del_flag" property="delFlag" />
      </collection>
 </resultMap>
@@ -94,6 +95,7 @@
         ca_adverting_material.advertiser_resource_password,
         ca_adverting_material.assistant_resource_url,
         ca_adverting_material.assistant_resource_password,
+        ca_adverting_material.note,
         ca_adverting_material.del_flag,
          <!--子订单关联电影院-->
         ca_cinema.name AS cinema_name,

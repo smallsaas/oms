@@ -35,6 +35,8 @@ public class AdvertingMaterialVO {
 
     private String assistantResourcePassword;
 
+    private String note;
+
     @TableLogic
     private String delFlag;
 
