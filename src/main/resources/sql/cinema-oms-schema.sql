@@ -135,6 +135,8 @@ CREATE TABLE `ca_order_task` (
   `room_number` int(10) NULL DEFAULT 0 COMMENT '影厅数',
   `budget` decimal(10,2) DEFAULT NULL COMMENT '子订单预算',
   `reason` varchar(255) DEFAULT NULL COMMENT '拒绝原因',
+  `start_alarm` char(1) NOT NULL DEFAULT 0 COMMENT '投放开始时间提醒',
+  `end_alarm` char(1) NOT NULL DEFAULT 0 COMMENT '投放结束时间提醒',
   PRIMARY KEY (`id`),
   UNIQUE (`org_id`,`task_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
