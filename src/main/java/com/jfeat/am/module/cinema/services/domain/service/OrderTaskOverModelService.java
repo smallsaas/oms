@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDOrderTaskService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 
@@ -88,5 +89,7 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
 
 
     Boolean alarmOrderTaskUploadReport(Integer remainDay);
+
+    Boolean updateOrderAndOrderTask(OrderTaskModel entity);
 
 }

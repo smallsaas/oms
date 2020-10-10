@@ -123,7 +123,7 @@ public class OrderTaskEndpoint {
     @ApiOperation(value = "修改 OrderTask", response = OrderTaskModel.class)
     public Tip updateOrderTask(@PathVariable Long id, @RequestBody OrderTaskModel entity) {
         entity.setId(id);
-        return SuccessTip.create(orderTaskMapper.updateById(entity));
+        return SuccessTip.create(orderTaskService.updateOrderAndOrderTask(entity));
     }
 
     @BusinessLog(name = "OrderTask", value = "delete OrderTask")

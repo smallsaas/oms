@@ -7,16 +7,12 @@ import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
-import com.jfeat.am.module.cinema.services.domain.service.CinemaQueryService;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
-import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
+import com.jfeat.am.module.cinema.services.domain.service.*;
+import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningOrderMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -24,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
@@ -57,6 +54,10 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Resource
     QueryOrderTaskDao queryOrderTaskDao;
+
+    @Resource
+    BillingStrategyService billingStrategyService;
+
 
     @Override
     public List<OrderTask> listExecutingTaskByOrderId(Long orderId) {
@@ -343,5 +344,24 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         SmsBizUtil.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
         log.info("发送订单投放结束日期提醒短信: taskId: {}", taskId);
         return true;
+    }
+
+    @Override
+    public Boolean updateOrderAndOrderTask(OrderTaskModel entity){
+
+        entity.setBudget(billingStrategyService.calculateOrderTaskBudget(entity));
+        int result = orderTaskMapper.updateById(entity);
+        if(result==0){
+            throw new BusinessException(BusinessCode.CodeBase, "更新子订单异常！");
+        };
+        AdvertingPlan advertingPlan = advertingPlanMapper.selectById(entity.getPlanId());
+        advertingPlan.setBudget(billingStrategyService.calculatePlanBudgetByPlanId(advertingPlan));
+        int affect = advertingPlanMapper.updateById(advertingPlan);
+        if(affect==0){
+            throw new BusinessException(BusinessCode.CodeBase, "更新总订单预算异常！");
+        }
+
+        return true;
+
     }
 }
