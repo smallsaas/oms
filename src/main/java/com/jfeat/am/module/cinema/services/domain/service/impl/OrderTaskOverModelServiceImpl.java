@@ -237,6 +237,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public Boolean cancelOrderTask(Long id) {
+        LocalDateTime now = LocalDateTime.now();
         // 可取消的子订单状态
         List<String> avaliableStatusList = Arrays.asList(
                 OrderTaskStatusEnum.TO_BE_DELIVER.getValue(),
@@ -247,8 +248,16 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue())
                 .eq(OrderTask::getId, id)
                 .in(OrderTask::getStatus, avaliableStatusList);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "取消订单异常！");
+        }
         // TODO 记录日志
-        return getMasterMapper().update(null, luw) > 0;
+        String note = taskOperateLogService.getCancelOperateNote(now);
+        TaskOperateLog operateLog = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.ABOLISHED.getValue(), note);
+        taskOperateLogService.createMaster(operateLog);
+
+        return true;
     }
 
     @Override
