@@ -61,8 +61,6 @@
             <result column="material_name" property="name" />
             <result column="org_id" property="orgId" />
             <result column="org_tag" property="orgTag" />
-            <result column="assistant_id" property="assistantId" />
-            <result column="assistant_business_id" property="assistantBusinessId" />
             <result column="file_url" property="fileUrl" />
             <result column="advertiser_resource_url" property="advertiserResourceUrl"/>
             <result column="advertiser_resource_password" property="advertiserResourcePassword"/>
@@ -102,8 +100,6 @@
        ca_adverting_material.id AS material_id,
        ca_adverting_material.org_id,
        ca_adverting_material.org_tag,
-       ca_adverting_material.assistant_id,
-       ca_adverting_material.assistant_business_id,
        ca_adverting_material.name AS material_name,
        ca_adverting_material.file_url,
        ca_adverting_material.advertiser_resource_url,
