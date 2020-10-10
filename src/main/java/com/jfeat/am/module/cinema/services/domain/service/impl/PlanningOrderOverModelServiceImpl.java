@@ -161,6 +161,11 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         if (!checkOrderTasksVerified(id)) {
             throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
         }
+        // 检查是否上传订单结案文件
+        if (planningOrder.getReportFileUrl() == null) {
+            throw new BusinessException(BusinessCode.CodeBase, "订单未上传结案文件！");
+        }
+
         // 更新订单状态为待确认
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
                 .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_CONFIRM.getValue())
