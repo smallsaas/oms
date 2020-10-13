@@ -46,6 +46,7 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.advertiserConfirmOrder(id));
     }
 
+    @Permission(value = OrderPermission.ORDER_PROVIDE)
     @ApiOperation(value = "助理上传总订单结案报告文件")
     @PostMapping("/{id}/action/upload")
     public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
