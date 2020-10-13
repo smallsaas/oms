@@ -126,12 +126,36 @@
 
      <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
          SELECT
-         ca_order_task.*,
+         ca_order_task.`id` 	as 	id	,
+         ca_order_task.`task_number`  as taskNumber,
+         ca_order_task.`org_id`  as orgId ,
+         ca_order_task.`org_tag` as orgTag,
+         ca_order_task.`advertiser_id` as advertiserId,
+
+         ca_order_task.`plan_id` as planId,
+         ca_order_task.`planning_order_id` as planningOrderId,
+         ca_order_task.`release_type` as releaseType,
+         ca_order_task.`film_id`  as filmId,
+         ca_order_task.`film_start_date`  as filmStartDate,
+         ca_order_task.`film_end_date` as  filmEndDate,
+         ca_order_task.`cinema_id` as cinemaId,
+         ca_order_task.`round` as round,
+         ca_order_task.`time_slot` as timeSlot,
+         ca_order_task.`report_file_url` as reportFileUrl,
+         ca_order_task.`report_file_name` as reportFileName,
+         ca_order_task.`status` as `status`,
+         ca_order_task.`create_time` as createTime,
+         ca_order_task.`room_number` as roomNumber,
+         ca_order_task.`budget` as budget,
+         ca_order_task.`reason`as reason ,
+         ca_order_task.`start_alarm` as startAlarm,
+         ca_order_task.`end_alarm` as endAlarm,
          <!--总订单编号-->
         ca_planning_order.order_number AS orderNumber,
        <!--  <include refid="Base_Column_List"/>-->
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
+        ca_cinema.`assistant_id`  as assistantId,
         ca_film.name AS filmName,
         ca_film.cover AS filmCover,
         <!--商务-->
