@@ -159,7 +159,8 @@
         ca_film.name AS filmName,
         ca_film.cover AS filmCover,
         <!--商务-->
-        t_sys_user.name AS assistantName
+        t_sys_user.name AS assistantName,
+         t_sys_user.phone as assistantPhone
         FROM ca_order_task
         LEFT JOIN
         ca_cinema ON ca_cinema.id = ca_order_task.cinema_id

@@ -38,9 +38,22 @@ public class OrderTaskRecord extends OrderTask{
     private String cinemaAddress;
 
     /**
-     * 店小二名称
+     * 商务名称
      */
     private String assistantName;
+
+    /**
+     *  商务电话
+     */
+    private String assistantPhone ;
+
+    public String getAssistantPhone() {
+        return assistantPhone;
+    }
+
+    public void setAssistantPhone(String assistantPhone) {
+        this.assistantPhone = assistantPhone;
+    }
 
     public String getOrderNumber() {
         return orderNumber;
