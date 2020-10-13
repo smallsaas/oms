@@ -93,11 +93,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     AssistantQueryService assistantQueryService;
 
-    @Resource
-    PlanningOrderMapper planningOrderMapper;
 
     @Resource
     PlanMaterialService planMaterialService;
+
+    @Resource
+    AdvertingMaterialService materialService;
 
 
 
@@ -311,6 +312,13 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         LocalDateTime now = LocalDateTime.now();
         AdvertingPlan advertingPlan = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划！"));
+
+        // 提示未提交素材
+        if (CollectionUtil.isEmpty(materialService.queryMaterialByPlanId(id))) {
+            log.error("广告计划素材不能为空！ planId", id);
+            throw new BusinessException(BusinessCode.CodeBase, "广告计划素材不能为空!");
+        }
+
         LambdaUpdateWrapper<AdvertingPlan> luw = Wrappers.<AdvertingPlan>lambdaUpdate()
                 .set(AdvertingPlan::getStatus, PlanStatusEnum.REVIEW_APPROVED.getValue())
                 .set(AdvertingPlan::getApplyTime, now)
@@ -370,6 +378,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         LocalDateTime now = LocalDateTime.now();
         AdvertingPlan oldPlan = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告计划异常！"));
+
+        // 提示未提交素材
+        if (CollectionUtil.isEmpty(materialService.queryMaterialByPlanId(id))) {
+            log.error("广告计划素材不能为空！ planId", id);
+            throw new BusinessException(BusinessCode.CodeBase, "广告计划素材不能为空!");
+        }
 
         // 更新计划，并将状态设置后待审核
         AdvertingPlan plan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
