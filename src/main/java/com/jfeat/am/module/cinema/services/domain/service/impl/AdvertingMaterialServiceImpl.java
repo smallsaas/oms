@@ -40,7 +40,8 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
         advertingMaterial.setAssistantResourceUrl(businessMaterialUploadDTO.getResourceUrl());
-        advertingMaterial.setAssistantResourcePassword(businessMaterialUploadDTO.getResourcePassword());
+        // advertingMaterial.setAssistantResourcePassword(businessMaterialUploadDTO.getResourcePassword());
+        advertingMaterial.setNote(businessMaterialUploadDTO.getNote());
 
         affect += getMasterMapper().updateById(advertingMaterial);
         return affect;
