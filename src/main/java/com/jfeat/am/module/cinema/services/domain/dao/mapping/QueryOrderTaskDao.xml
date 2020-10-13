@@ -120,7 +120,7 @@
        LEFT JOIN
        ca_film ON ca_film.id = ca_order_task.film_id
        WHERE ca_order_task.id=#{id}
-       /* GROUP BY ca_order_task.id*/
+<!--       GROUP BY ca_order_task.id-->
      </select>
 
 
