@@ -32,7 +32,7 @@ public class AdvertisingPlanDTO {
     /**
      * 广告类型
      */
-    @NotNull
+    // @NotNull
     @ApiModelProperty(value = "广告类型")
     String type;
 
