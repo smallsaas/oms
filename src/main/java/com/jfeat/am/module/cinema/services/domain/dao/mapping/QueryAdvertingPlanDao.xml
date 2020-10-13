@@ -128,7 +128,7 @@
 
 
        WHERE ca_adverting_plan.id=#{id}
-      /* GROUP BY ca_adverting_plan.id*/
+<!--      GROUP BY ca_adverting_plan.id-->
     </select>
 <!--    <select id="queryMasterModel" resultType="AdvertingPlanModel">
        SELECT ca_adverting_plan.*,
