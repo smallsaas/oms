@@ -42,7 +42,7 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
     public Integer businessAssistantUploadMaterial(Long id, BusinessMaterialUploadDTO businessMaterialUploadDTO) {
         Integer affect = 0;
         AdvertingMaterial advertingMaterial = Optional.ofNullable(getMasterMapper().selectById(id))
-                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取子素材信息错误"));
 
         advertingMaterial.setAssistantResourceUrl(businessMaterialUploadDTO.getAssistantResourceUrl());
         // advertingMaterial.setAssistantResourcePassword(businessMaterialUploadDTO.getResourcePassword());

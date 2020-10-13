@@ -15,7 +15,7 @@ import org.hibernate.validator.constraints.NotBlank;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class BusinessMaterialUploadDTO {
 
-    @NotBlank
+    // @NotBlank
     @ApiModelProperty(value = "素材云盘地址")
     String assistantResourceUrl;
 
