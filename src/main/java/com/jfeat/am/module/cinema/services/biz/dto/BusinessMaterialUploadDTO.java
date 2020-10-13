@@ -17,7 +17,7 @@ public class BusinessMaterialUploadDTO {
 
     @NotBlank
     @ApiModelProperty(value = "素材云盘地址")
-    String resourceUrl;
+    String assistantResourceUrl;
 
 //    @ApiModelProperty(value = "素材云盘密码")
 //    String resourcePassword;

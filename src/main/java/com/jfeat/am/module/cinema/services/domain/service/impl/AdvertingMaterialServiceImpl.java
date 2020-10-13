@@ -44,7 +44,7 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
         AdvertingMaterial advertingMaterial = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
-        advertingMaterial.setAssistantResourceUrl(businessMaterialUploadDTO.getResourceUrl());
+        advertingMaterial.setAssistantResourceUrl(businessMaterialUploadDTO.getAssistantResourceUrl());
         // advertingMaterial.setAssistantResourcePassword(businessMaterialUploadDTO.getResourcePassword());
         advertingMaterial.setNote(businessMaterialUploadDTO.getNote());
 
