@@ -144,7 +144,7 @@
         LEFT JOIN
         ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
         LEFT JOIN
-        t_sys_user ON t_sys_user.id = ca_planning_order.assistant_id
+        t_sys_user ON t_sys_user.id = ca_cinema.assistant_id
         <if test="record.orgId > 0 and bUserType != 'SYSTEM'">
             ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
         </if>
