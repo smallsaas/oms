@@ -47,6 +47,26 @@ public class OrderTaskRecord extends OrderTask{
      */
     private String assistantPhone ;
 
+
+    private String contactName;
+    private String contact;
+
+    public String getContactName() {
+        return contactName;
+    }
+
+    public void setContactName(String contactName) {
+        this.contactName = contactName;
+    }
+
+    public String getContact() {
+        return contact;
+    }
+
+    public void setContact(String contact) {
+        this.contact = contact;
+    }
+
     public String getAssistantPhone() {
         return assistantPhone;
     }

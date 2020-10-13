@@ -155,6 +155,8 @@
        <!--  <include refid="Base_Column_List"/>-->
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
+         ca_cinema.contact_name as contactName,
+         ca_cinema.contact as contact,
         ca_cinema.`assistant_id`  as assistantId,
         ca_film.name AS filmName,
         ca_film.cover AS filmCover,
