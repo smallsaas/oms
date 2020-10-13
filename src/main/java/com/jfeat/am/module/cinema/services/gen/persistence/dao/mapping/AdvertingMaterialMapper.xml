@@ -33,7 +33,7 @@
         SELECT
         M.*
         FROM ca_adverting_material M
-        LEFT JOIN ca_plan_material PM ON M.id = PM.plan_id
+        LEFT JOIN ca_plan_material PM ON M.id = PM.material_id
         WHERE PM.plan_id = #{planId}
     </select>
 
