@@ -1,54 +1,36 @@
 package com.jfeat.am.module.cinema.api;
 
 
-import com.jfeat.am.module.cinema.services.domain.dao.QueryCinemaDao;
-import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
-import com.jfeat.am.module.cinema.services.gen.crud.model.CinemaModel;
-import com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel;
-import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskMapper;
-import com.jfeat.crud.plus.META;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.core.jwt.JWTKit;
+import com.jfeat.am.module.cinema.api.permission.OrderTaskPermission;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryCinemaDao;
+import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
+import com.jfeat.am.module.cinema.services.domain.model.OrderTaskRecord;
+import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
+import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
+import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderTaskMapper;
+import com.jfeat.am.module.log.annotation.BusinessLog;
+import com.jfeat.crud.base.exception.BusinessCode;
+import com.jfeat.crud.base.exception.BusinessException;
+import com.jfeat.crud.base.tips.SuccessTip;
+import com.jfeat.crud.base.tips.Tip;
+import com.jfeat.crud.plus.CRUDObject;
+import com.jfeat.crud.plus.META;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.dao.DuplicateKeyException;
-import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
-import com.jfeat.crud.base.tips.SuccessTip;
-import com.jfeat.crud.base.request.Ids;
-import com.jfeat.crud.base.tips.Tip;
-import com.jfeat.am.module.log.annotation.BusinessLog;
-import com.jfeat.crud.base.exception.BusinessCode;
-import com.jfeat.crud.base.exception.BusinessException;
-import com.jfeat.crud.plus.CRUDObject;
-import com.jfeat.am.module.cinema.api.permission.*;
-import com.jfeat.am.common.annotation.Permission;
-
-import java.math.BigDecimal;
-
-import com.jfeat.am.module.cinema.services.domain.model.OrderTaskRecord;
-import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.Date;
-// ca_order_task
-// ca_order_task
-// true
-// ca_order_task_schedule
+
 
 /**
  * <p>
@@ -76,6 +58,9 @@ public class OrderTaskEndpoint {
 
     @Resource
     OrderTaskMapper orderTaskMapper;
+
+    @Resource
+    AdvertingMaterialService materialService;
 
     @BusinessLog(name = "OrderTask", value = "create OrderTask")
     @Permission(OrderTaskPermission.ORDERTASK_NEW)
@@ -214,5 +199,12 @@ public class OrderTaskEndpoint {
         }
 
         return SuccessTip.create(page);
+    }
+
+    @Permission(OrderTaskPermission.ORDERTASK_VIEW)
+    @ApiOperation(value = "获取子订单下素材列表")
+    @GetMapping("/{id}/materials")
+    public Tip getOrderMaterials(@PathVariable Long id) {
+        return SuccessTip.create(materialService.queryMaterialByTaskId(id));
     }
 }

@@ -36,5 +36,15 @@
         LEFT JOIN ca_plan_material PM ON M.id = PM.material_id
         WHERE PM.plan_id = #{planId}
     </select>
+    <select id="findMaterialByTaskId"
+            resultType="com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial">
+        SELECT
+        t1.*
+        FROM ca_adverting_material t1
+        LEFT JOIN ca_plan_material t2 ON t1.id = t2.material_id
+        LEFT JOIN ca_order_task t3 ON t3.plan_id = t2.plan_id
+        WHERE t3.id = #{taskId}
+
+    </select>
 
 </mapper>

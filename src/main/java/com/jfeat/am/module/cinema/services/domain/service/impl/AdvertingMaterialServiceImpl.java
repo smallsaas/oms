@@ -34,6 +34,11 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
     }
 
     @Override
+    public List<AdvertingMaterial> queryMaterialByTaskId(Long taskId) {
+        return advertingMaterialMapper.findMaterialByTaskId(taskId);
+    }
+
+    @Override
     public Integer businessAssistantUploadMaterial(Long id, BusinessMaterialUploadDTO businessMaterialUploadDTO) {
         Integer affect = 0;
         AdvertingMaterial advertingMaterial = Optional.ofNullable(getMasterMapper().selectById(id))

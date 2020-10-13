@@ -17,4 +17,6 @@ import java.util.List;
 public interface AdvertingMaterialMapper extends BaseMapper<AdvertingMaterial> {
 
     List<AdvertingMaterial> findMaterialByPlanId(@Param("planId") Long planId);
+
+    List<AdvertingMaterial> findMaterialByTaskId(@Param("taskId") Long taskId);
 }

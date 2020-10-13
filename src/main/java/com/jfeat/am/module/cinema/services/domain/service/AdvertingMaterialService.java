@@ -19,6 +19,13 @@ public interface AdvertingMaterialService extends CRUDAdvertingMaterialService {
     List<AdvertingMaterial> queryMaterialByPlanId(Long planId);
 
     /**
+     * 查询子订单下的素材
+     * @param taskId 子订单id
+     * @return
+     */
+    List<AdvertingMaterial> queryMaterialByTaskId(Long taskId);
+
+    /**
      * 商务人员上传编码后素材内容
      * @param id                        - 广告素材 id
      * @param businessMaterialUploadDTO - dto
