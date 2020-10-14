@@ -16,6 +16,7 @@ import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingPlanOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningOrderMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
@@ -96,6 +97,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
 
     @Resource
     PlanMaterialService planMaterialService;
+
+    @Resource
+    PlanMaterialMapper planMaterialMapper;
 
     @Resource
     AdvertingMaterialService materialService;
@@ -202,6 +206,19 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .stream().flatMap(Collection::stream)
                 .map(id -> new PlanCinema(planId, id)).collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
+
+        //删除计划关联的素材
+        LambdaQueryWrapper<PlanMaterial> queryPlanMaterial = Wrappers.<PlanMaterial>lambdaQuery()
+                .eq(PlanMaterial::getPlanId,planId);
+        planMaterialMapper.delete(queryPlanMaterial);
+
+        List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
+        if(materialIds!=null) {
+            List<PlanMaterial> planMaterials = materialIds.stream()
+                    .map(id -> new PlanMaterial(planId, id))
+                    .collect(Collectors.toList());
+            planMaterialService.bulkAppendMasterList(planMaterials);
+        }
 
         return affect;
     }
