@@ -12,9 +12,11 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum CityLevelEnum {
 
-    TIER_1_CITY("TIER_1_CITY", "一线城市"),
-    TIER_2_CITY("TIER_2_CITY", "二线城市"),
-    TIER_3_CITY("TIER_3_CITY", "三线城市");
+    TIER_1_CITY("TIER_1_CITY", "A1级城市"),
+    TIER_2_CITY("TIER_2_CITY", "A2级城市"),
+    TIER_3_CITY("TIER_3_CITY", "A3级城市"),
+    TIER_4_CITY("TIER_4_CITY", "A4级城市"),
+    TIER_5_CITY("TIER_5_CITY", "A5级城市");
 
     String value;
     String desc;
