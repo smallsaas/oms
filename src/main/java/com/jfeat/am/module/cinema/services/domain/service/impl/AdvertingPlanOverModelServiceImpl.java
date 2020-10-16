@@ -397,10 +397,10 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告计划异常！"));
 
         // 提示未提交素材
-        if (CollectionUtil.isEmpty(materialService.queryMaterialByPlanId(id))) {
-            log.error("广告计划素材不能为空！ planId", id);
-            throw new BusinessException(BusinessCode.CodeBase, "广告计划素材不能为空!");
-        }
+//        if (CollectionUtil.isEmpty(materialService.queryMaterialByPlanId(id))) {
+//            log.error("广告计划素材不能为空！ planId", id);
+//            throw new BusinessException(BusinessCode.CodeBase, "广告计划素材不能为空!");
+//        }
 
         // 更新计划，并将状态设置后待审核
         AdvertingPlan plan = BeanUtil.copyProperties(advertisingPlanDTO, AdvertingPlan.class);
