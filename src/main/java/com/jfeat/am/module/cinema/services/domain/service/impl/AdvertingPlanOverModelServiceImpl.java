@@ -421,6 +421,20 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 .map(cinemaId -> new PlanCinema(id, cinemaId)).collect(Collectors.toList());
         planCinemaService.bulkAppendMasterList(planCinemas);
 
+        //删除计划关联的素材
+        Long planId = oldPlan.getId();
+        LambdaQueryWrapper<PlanMaterial> queryPlanMaterial = Wrappers.<PlanMaterial>lambdaQuery()
+                .eq(PlanMaterial::getPlanId, planId);
+        planMaterialMapper.delete(queryPlanMaterial);
+
+        List<Long> materialIds = advertisingPlanDTO.getMaterialIds();
+        if(materialIds!=null) {
+            List<PlanMaterial> planMaterials = materialIds.stream()
+                    .map(materialId -> new PlanMaterial(planId, materialId))
+                    .collect(Collectors.toList());
+            planMaterialService.bulkAppendMasterList(planMaterials);
+        }
+
         // 记录日志
         String note = planOperateLogService.getReReviewNote(now);
         PlanOperateLog log = new PlanOperateLog(id, null,
