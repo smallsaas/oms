@@ -144,6 +144,7 @@
         ca_adverting_plan.*,
         ca_advertiser.contact_name AS advertiserName,
         t_sys_user.name AS assistantName,
+        ca_planning_order.status AS orderStatus,
         ca_cinema.city AS cinemaCity
         FROM ca_adverting_plan
         LEFT JOIN

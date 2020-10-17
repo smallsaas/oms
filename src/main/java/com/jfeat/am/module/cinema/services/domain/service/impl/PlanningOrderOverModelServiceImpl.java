@@ -208,13 +208,13 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         }
 
         // 广告计划更新状态为已结算
-        LambdaUpdateWrapper<AdvertingPlan> pLuw = Wrappers.<AdvertingPlan>lambdaUpdate()
-                .set(AdvertingPlan::getStatus, PlanStatusEnum.FINISHED.getValue())
-                .eq(AdvertingPlan::getStatus, PlanStatusEnum.ORDER_PLACED.getValue())
-                .eq(AdvertingPlan::getId, plan);
-        if (advertingPlanMapper.update(null, pLuw) != 1) {
-            throw new BusinessException(BusinessCode.CodeBase, "结算订单异常！");
-        }
+//        LambdaUpdateWrapper<AdvertingPlan> pLuw = Wrappers.<AdvertingPlan>lambdaUpdate()
+//                .set(AdvertingPlan::getStatus, PlanStatusEnum.FINISHED.getValue())
+//                .eq(AdvertingPlan::getStatus, PlanStatusEnum.ORDER_PLACED.getValue())
+//                .eq(AdvertingPlan::getId, plan);
+//        if (advertingPlanMapper.update(null, pLuw) != 1) {
+//            throw new BusinessException(BusinessCode.CodeBase, "结算订单异常！");
+//        }
 
         // 检查子订单是否为已结案状态
         if (!checkOrderTasksVerified(id)) {
