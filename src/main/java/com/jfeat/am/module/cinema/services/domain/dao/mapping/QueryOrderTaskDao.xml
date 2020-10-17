@@ -236,6 +236,7 @@
     <if test="search != null and search != ''">
         AND (ca_order_task.task_number LIKE CONCAT('%',#{search},'%')
         OR ca_cinema.name LIKE CONCAT('%',#{search},'%')
+        OR ca_planning_order.order_number LIKE CONCAT('%',#{search},'%')
         )
     </if>
         ORDER BY ca_order_task.create_time DESC
