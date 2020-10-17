@@ -11,7 +11,10 @@ import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
 import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -246,11 +249,13 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean cancelOrderTask(Long id) {
         LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CodeBase, "获取订单信息异常！"));
         // 可取消的子订单状态
         List<String> avaliableStatusList = Arrays.asList(
-                OrderTaskStatusEnum.TO_BE_DELIVER.getValue(),
-                /* OrderTaskStatusEnum.CONFIRMED.getValue(), */
-                OrderTaskStatusEnum.DELIVERED.getValue());
+                OrderTaskStatusEnum.TO_BE_DELIVER.getValue()/*,
+                OrderTaskStatusEnum.CONFIRMED.getValue(),
+                OrderTaskStatusEnum.DELIVERED.getValue()*/);
         // 更新子订单状态为已废除
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.ABOLISHED.getValue())
@@ -258,6 +263,13 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .in(OrderTask::getStatus, avaliableStatusList);
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "取消订单异常！");
+        }
+
+        // 重新计算订单预算
+        AdvertingPlan advertingPlan = advertingPlanMapper.selectById(orderTask.getPlanId());
+        advertingPlan.setBudget(billingStrategyService.calculatePlanBudgetByPlanId(advertingPlan));
+        if (advertingPlanMapper.updateById(advertingPlan) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "更新总预算异常！");
         }
         // TODO 记录日志
         String note = taskOperateLogService.getCancelOperateNote(now);
