@@ -7,9 +7,11 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
+import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -53,6 +55,9 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
 
     @Resource
     AdvertingMaterialMapper advertingMaterialMapper;
+
+    @Resource
+    AdvertingPlanMapper advertingPlanMapper;
 
     @Override
     public PlanningOrder getByPlanId(Long planId) {
@@ -190,12 +195,26 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         LocalDateTime now = LocalDateTime.now();
         PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        Long planId = planningOrder.getPlanId();
+        AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告计划信息异常！"));
         // 主订单更新状态为已结算
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
                 .set(PlanningOrder::getStatus, OrderStatusEnum.FINISHED.getValue())
                 .eq(PlanningOrder::getStatus, OrderStatusEnum.VERIFIED.getValue())
                 .eq(PlanningOrder::getId, id);
-        getMasterMapper().update(null, luw);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "结算订单异常！");
+        }
+
+        // 广告计划更新状态为已结算
+        LambdaUpdateWrapper<AdvertingPlan> pLuw = Wrappers.<AdvertingPlan>lambdaUpdate()
+                .set(AdvertingPlan::getStatus, PlanStatusEnum.FINISHED.getValue())
+                .eq(AdvertingPlan::getStatus, PlanStatusEnum.ORDER_PLACED.getValue())
+                .eq(AdvertingPlan::getId, plan);
+        if (advertingPlanMapper.update(null, pLuw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "结算订单异常！");
+        }
 
         // 检查子订单是否为已结案状态
         if (!checkOrderTasksVerified(id)) {
