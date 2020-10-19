@@ -26,6 +26,11 @@ public class AdvertingPlanRecord extends AdvertingPlan{
     private String cinemaCity;
 
     /**
+     * 总订单编号
+     */
+    private String orderNumber;
+
+    /**
      * 订单状态
      */
     private String orderStatus;
