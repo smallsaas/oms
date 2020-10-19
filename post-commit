@@ -1,4 +1,4 @@
-#！/bin/sh
+#!/bin/sh
 #JENKINS_URL=xingyu.sandbox.smallsaas.cn:8000
 
 JENKINS_URL=192.168.3.236:8000
