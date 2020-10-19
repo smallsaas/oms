@@ -69,6 +69,7 @@ public class AdvertingPlan extends Model<AdvertingPlan> {
     @NotNull
     private String planNumber;
 
+
     /**
      * 广告名称
      */
