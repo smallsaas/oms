@@ -1,13 +1,21 @@
 package com.jfeat.am.module.cinema.api;
 
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.jfeat.am.module.cinema.services.biz.query.FilmScheduleRequest;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.FilmMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.FilmScheduleMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Film;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.BeanUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -70,6 +78,9 @@ public class FilmScheduleEndpoint {
     @Resource
     FilmScheduleMapper filmScheduleMapper;
 
+    @Resource
+    FilmMapper filmMapper;
+
     @BusinessLog(name = "FilmSchedule", value = "create FilmSchedule")
     @Permission(FilmSchedulePermission.FILMSCHEDULE_NEW)
     @PostMapping
@@ -98,9 +109,29 @@ public class FilmScheduleEndpoint {
     @Permission(FilmSchedulePermission.FILMSCHEDULE_EDIT)
     @PutMapping("/{id}")
     @ApiOperation(value = "修改 FilmSchedule", response = FilmSchedule.class)
-    public Tip updateFilmSchedule(@PathVariable Long id, @RequestBody FilmSchedule entity) {
+    public Tip updateFilmSchedule(@PathVariable Long id, @RequestBody FilmScheduleRequest entity) {
+
+        int affected = 0;
+
         entity.setId(id);
-        return SuccessTip.create(filmScheduleMapper.updateById(entity));
+        Film selectedFilm = filmMapper.selectOne(new QueryWrapper<Film>().eq(Film.NAME, entity.getFilmName()));
+
+        if(selectedFilm == null){
+            //throw new BusinessException(BusinessCode.CodeBase, "影片不存在!");
+            Film newFilm = new Film();
+            newFilm.setProducer(entity.getProducer());
+            newFilm.setName(entity.getFilmName());
+            newFilm.setCover(entity.getCover());
+            newFilm.setManufactureAreas(entity.getManufactureAreas());
+            affected += filmMapper.insert(newFilm);
+        }else {
+            selectedFilm.setCover(entity.getCover());
+            affected += filmMapper.updateById(selectedFilm);
+        }
+
+        affected += filmScheduleMapper.updateById(entity);
+
+        return SuccessTip.create(affected);
     }
 
     @BusinessLog(name = "FilmSchedule", value = "delete FilmSchedule")
