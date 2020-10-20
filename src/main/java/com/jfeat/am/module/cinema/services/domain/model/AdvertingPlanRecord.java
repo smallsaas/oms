@@ -31,6 +31,11 @@ public class AdvertingPlanRecord extends AdvertingPlan{
     private String orderNumber;
 
     /**
+     * 总订单id
+     */
+    private String orderId;
+
+    /**
      * 订单状态
      */
     private String orderStatus;
