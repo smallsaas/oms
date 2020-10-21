@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao">
     <sql id="Base_Column_List">
-       ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status,
+       ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status,ca_order_task.create_time AS createTime,ca_order_task.update_time AS updateTime
     </sql>
 
     <sql id="QueryOwnedOrgIds">

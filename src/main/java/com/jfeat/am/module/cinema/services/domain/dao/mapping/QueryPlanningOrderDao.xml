@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryPlanningOrderDao">
     <sql id="Base_Column_List">
-    ca_planning_order.id, ca_planning_order.org_id AS orgId, ca_planning_order.org_tag AS orgTag, ca_planning_order.plan_id AS planId, ca_planning_order.order_number AS orderNumber, ca_planning_order.fee, ca_planning_order.status, ca_planning_order.advertiser_id AS advertiserId, ca_planning_order.assistant_id AS assistantId,ca_planning_order.release_start_time AS releaseStartTime,ca_planning_order.release_end_time AS releaseEndTime,ca_planning_order.create_time AS createTime,
+    ca_planning_order.id, ca_planning_order.org_id AS orgId, ca_planning_order.org_tag AS orgTag, ca_planning_order.plan_id AS planId, ca_planning_order.order_number AS orderNumber, ca_planning_order.fee, ca_planning_order.status, ca_planning_order.advertiser_id AS advertiserId, ca_planning_order.assistant_id AS assistantId,ca_planning_order.release_start_time AS releaseStartTime,ca_planning_order.release_end_time AS releaseEndTime,ca_planning_order.create_time AS createTime,ca_planning_order.update_time AS updateTime
     </sql>
 
     <sql id="QueryOwnedOrgIds">
