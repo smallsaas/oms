@@ -305,6 +305,8 @@ CREATE TABLE `ca_task_file` (
   `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
   `file_name` varchar(255) DEFAULT NULL COMMENT '文件名称',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NULL on update CURRENT_TIMESTAMP COMMENT '更新时间',
+  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除(0=正常，1=删除)',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -315,6 +317,8 @@ CREATE TABLE `ca_order_file` (
   `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
   `file_name` varchar(255) DEFAULT NULL COMMENT '文件名称',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NULL on update CURRENT_TIMESTAMP COMMENT '更新时间',
+    `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除(0=正常，1=删除)',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

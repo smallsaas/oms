@@ -48,6 +48,16 @@ public class OrderFile extends Model<OrderFile> {
      */
     private Date createTime;
 
+    /**
+     * 更新时间
+     */
+    private Date updateTime;
+
+    /**
+     * 逻辑删除(0=正常，1=删除)
+     */
+    private String delFlag;
+
 
     public static final String ID = "id";
 
@@ -59,10 +69,13 @@ public class OrderFile extends Model<OrderFile> {
 
     public static final String CREATE_TIME = "create_time";
 
+    public static final String UPDATE_TIME = "update_time";
+
+    public static final String DEL_FLAG = "del_flag";
+
     @Override
     protected Serializable pkVal() {
         return this.id;
     }
-
 
 }

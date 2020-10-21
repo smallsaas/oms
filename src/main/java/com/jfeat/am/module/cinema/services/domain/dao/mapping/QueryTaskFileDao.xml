@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.cinema.services.domain.dao.QueryTaskFileDao">
-                                                                                                                                                                                                <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_task_file.id, ca_task_file.task_id AS taskId, ca_task_file.file_url AS fileUrl, ca_task_file.file_name AS fileName, ca_task_file.create_time AS createTime
+                                                                                                                                                                                                                                                                        <sql id="Base_Column_List">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_task_file.id, ca_task_file.task_id AS taskId, ca_task_file.file_url AS fileUrl, ca_task_file.file_name AS fileName, ca_task_file.create_time AS createTime, ca_task_file.update_time AS updateTime, ca_task_file.del_flag AS delFlag
     </sql>
 
     
@@ -14,7 +14,7 @@
     </select>
 
 
-                    
+                            
     <select id="findTaskFilePage" resultType="TaskFileRecord" parameterType="TaskFileRecord">
             SELECT <include refid="Base_Column_List"/>
 
@@ -38,6 +38,14 @@
                                                                     
                                                                                         <if test="record.createTime != null and record.createTime>0 ">
                                     AND ca_task_file.create_time LIKE CONCAT('%',#{record.createTime},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.updateTime != null and record.updateTime>0 ">
+                                    AND ca_task_file.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+                            </if>
+                                                                    
+                                                                                        <if test="record.delFlag != null and record.delFlag!= ''">
+                                    AND ca_task_file.del_flag LIKE CONCAT('%',#{record.delFlag},'%')
                             </if>
                 <if test="startTime != null">
             <![CDATA[AND ca_task_file.start_time >= DATE(#{startTime})]]>

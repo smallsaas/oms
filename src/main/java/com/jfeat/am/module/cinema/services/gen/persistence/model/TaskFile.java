@@ -48,6 +48,17 @@ public class TaskFile extends Model<TaskFile> {
      */
     private Date createTime;
 
+    /**
+     * 更新时间
+     */
+    private Date updateTime;
+
+    /**
+     * 逻辑删除(0=正常，1=删除)
+     */
+    private String delFlag;
+
+
     public static final String ID = "id";
 
     public static final String TASK_ID = "task_id";
@@ -57,6 +68,10 @@ public class TaskFile extends Model<TaskFile> {
     public static final String FILE_NAME = "file_name";
 
     public static final String CREATE_TIME = "create_time";
+
+    public static final String UPDATE_TIME = "update_time";
+
+    public static final String DEL_FLAG = "del_flag";
 
     @Override
     protected Serializable pkVal() {
