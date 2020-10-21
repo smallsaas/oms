@@ -108,6 +108,9 @@ public class PlanningOrder extends Model<PlanningOrder> {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date updateTime;
+
 
     public static final String ID = "id";
 
@@ -130,6 +133,8 @@ public class PlanningOrder extends Model<PlanningOrder> {
     public static final String REALEASE_END_TIME = "release_end_time";
 
     public static final String CREATE_TIME = "create_time";
+
+    public static final String UPDATE_TIME = "update_time";
 
 
     @Override

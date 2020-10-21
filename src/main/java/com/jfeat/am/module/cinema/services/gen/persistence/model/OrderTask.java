@@ -145,6 +145,9 @@ public class OrderTask extends Model<OrderTask> {
      */
     private String endAlarm;
 
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private Date updateTime;
+
 
     public static final String ID = "id";
 
@@ -161,6 +164,8 @@ public class OrderTask extends Model<OrderTask> {
     public static final String STATUS = "status";
 
     public static final String CREATE_TIME = "create_time";
+
+    public static final String UPDATE_TIME = "update_time";
 
     @Override
     protected Serializable pkVal() {

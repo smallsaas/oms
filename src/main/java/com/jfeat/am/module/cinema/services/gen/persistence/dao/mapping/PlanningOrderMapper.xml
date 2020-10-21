@@ -19,11 +19,12 @@
         <result column="advertiser_id" property="advertiserId" />
         <result column="assistant_id" property="assistantId" />
         <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
     </resultMap>
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
-        id, org_id, org_tag, plan_id, order_number, fee, round, report_file_url, report_file_name, release_start_time, release_end_time, status,advertiser_id, assistant_id,create_time
+        id, org_id, org_tag, plan_id, order_number, fee, round, report_file_url, report_file_name, release_start_time, release_end_time, status,advertiser_id, assistant_id,create_time,update_time
     </sql>
 
 </mapper>
