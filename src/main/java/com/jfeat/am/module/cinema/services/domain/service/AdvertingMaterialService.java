@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.BusinessMaterialUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.vo.TaskMaterialVO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDAdvertingMaterialService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 
@@ -23,7 +24,7 @@ public interface AdvertingMaterialService extends CRUDAdvertingMaterialService {
      * @param taskId 子订单id
      * @return
      */
-    List<AdvertingMaterial> queryMaterialByTaskId(Long taskId);
+    List<TaskMaterialVO> queryMaterialByTaskId(Long taskId);
 
     /**
      * 商务人员上传编码后素材内容

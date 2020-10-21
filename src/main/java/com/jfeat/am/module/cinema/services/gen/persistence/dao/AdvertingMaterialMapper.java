@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.gen.persistence.dao;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.jfeat.am.module.cinema.services.biz.vo.TaskMaterialVO;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 import org.apache.ibatis.annotations.Param;
 
@@ -18,5 +19,5 @@ public interface AdvertingMaterialMapper extends BaseMapper<AdvertingMaterial> {
 
     List<AdvertingMaterial> findMaterialByPlanId(@Param("planId") Long planId);
 
-    List<AdvertingMaterial> findMaterialByTaskId(@Param("taskId") Long taskId);
+    List<TaskMaterialVO> findMaterialByTaskId(@Param("taskId") Long taskId);
 }
