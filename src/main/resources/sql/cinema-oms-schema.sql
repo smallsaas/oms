@@ -300,6 +300,30 @@ CREATE TABLE `ca_task_operate_log`  (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+DROP TABLE IF EXISTS `ca_task_file`;
+CREATE TABLE `ca_task_file` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `task_id` bigint(20) DEFAULT NULL COMMENT '子订单id',
+  `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
+  `file_name` varchar(255) DEFAULT NULL COMMENT '文件名称',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NULL on update CURRENT_TIMESTAMP COMMENT '更新时间',
+  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除(0=正常，1=删除)',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+DROP TABLE IF EXISTS `ca_order_file`;
+CREATE TABLE `ca_order_file` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `order_id` bigint(20) DEFAULT NULL COMMENT '订单id',
+  `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
+  `file_name` varchar(255) DEFAULT NULL COMMENT '文件名称',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NULL on update CURRENT_TIMESTAMP COMMENT '更新时间',
+    `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除(0=正常，1=删除)',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 
 
 

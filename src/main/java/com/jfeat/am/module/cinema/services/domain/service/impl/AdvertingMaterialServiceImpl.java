@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import com.jfeat.am.module.cinema.services.biz.dto.BusinessMaterialUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.vo.TaskMaterialVO;
 import com.jfeat.am.module.cinema.services.domain.service.AdvertingMaterialService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDAdvertingMaterialServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
@@ -34,7 +35,7 @@ public class AdvertingMaterialServiceImpl extends CRUDAdvertingMaterialServiceIm
     }
 
     @Override
-    public List<AdvertingMaterial> queryMaterialByTaskId(Long taskId) {
+    public List<TaskMaterialVO> queryMaterialByTaskId(Long taskId) {
         return advertingMaterialMapper.findMaterialByTaskId(taskId);
     }
 
