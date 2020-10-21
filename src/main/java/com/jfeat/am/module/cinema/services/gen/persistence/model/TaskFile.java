@@ -1,0 +1,66 @@
+package com.jfeat.am.module.cinema.services.gen.persistence.model;
+
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.extension.activerecord.Model;
+
+import java.util.Date;
+
+import com.baomidou.mybatisplus.annotation.TableId;
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+ * <p>
+ *
+ * </p>
+ *
+ * @author Code generator
+ * @since 2020-10-21
+ */
+@Data
+@TableName("ca_task_file")
+public class TaskFile extends Model<TaskFile> {
+
+    private static final long serialVersionUID = 1L;
+
+    @TableId(value = "id", type = IdType.AUTO)
+    private Long id;
+
+    /**
+     * 子订单id
+     */
+    private Long taskId;
+
+    /**
+     * 文件url
+     */
+    private String fileUrl;
+
+    /**
+     * 文件名称
+     */
+    private String fileName;
+
+    /**
+     * 创建时间
+     */
+    private Date createTime;
+
+    public static final String ID = "id";
+
+    public static final String TASK_ID = "task_id";
+
+    public static final String FILE_URL = "file_url";
+
+    public static final String FILE_NAME = "file_name";
+
+    public static final String CREATE_TIME = "create_time";
+
+    @Override
+    protected Serializable pkVal() {
+        return this.id;
+    }
+
+}
