@@ -79,12 +79,24 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
      */
     Boolean checkOrderTasksVerified(Long id);
 
+    /**
+     * 查询总订单下的子订单是否全都已取消
+     * @param id 订单id
+     * @return
+     */
+    Boolean checkOrderTaskAllCanceled(Long id);
 
     /**
-     * 设置订单为待结案状态
+     * 设置主订单为待结案状态
      * @param id 订单id
      * @return
      */
     Boolean updateStatusToBeVerify(Long id);
+
+    /**
+     * 设置主订单为取消状态
+     * @param id 订单id
+     */
+    Boolean updateStatusCancel(Long id);
 
 }

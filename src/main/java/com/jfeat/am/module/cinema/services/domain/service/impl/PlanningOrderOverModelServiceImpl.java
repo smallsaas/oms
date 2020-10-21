@@ -151,7 +151,17 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
                 .eq(PlanningOrder::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "上传结案文件异常！");
+        }*/
+
+        // 检查子订单状态
+        String orderStatus = planningOrder.getStatus();
+        if (!OrderStatusEnum.TO_BE_VERIFY.getValue().equals(orderStatus)) {
+            throw new BusinessException(BusinessCode.CodeBase, "上传结案文件异常！");
         }
+
+        // 上传多个结案文件
+
+
         // TODO 记录日志
         return true;
     }
@@ -245,6 +255,16 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         return orderTaskList.stream().allMatch(verify);
     }
 
+    /**
+     * 检查订单下所有子订单是否都为取消状态
+     * @param orderId
+     * @return
+     */
+    public Boolean checkOrderTaskAllCanceled(Long orderId) {
+        List<OrderTask> orderTaskList = orderTaskService.listExecutingTaskByOrderId(orderId);
+        return CollectionUtil.isEmpty(orderTaskList);
+    }
+
     @Override
     public Boolean updateStatusToBeVerify(Long id) {
         LocalDateTime now = LocalDateTime.now();
@@ -260,6 +280,25 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         String note = orderOperateLogService.getTobeVerifyNote(now);
         OrderOperateLog log = new OrderOperateLog(id, order.getAdvertiserId(),
                 OrderStatusEnum.TO_BE_VERIFY.getValue(), note);
+        orderOperateLogService.createMaster(log);
+        return true;
+    }
+
+    @Override
+    public Boolean updateStatusCancel(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        PlanningOrder order = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(PlanningOrder::getId, id);
+        if (getMasterMapper().update(null, luw) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "处理订单异常！");
+        }
+        // 记录状态日志
+        String note = orderOperateLogService.getCancelOperateNode(now);
+        OrderOperateLog log = new OrderOperateLog(id, order.getAdvertiserId(),
+                OrderStatusEnum.ABOLISHED.getValue(), note);
         orderOperateLogService.createMaster(log);
         return true;
     }

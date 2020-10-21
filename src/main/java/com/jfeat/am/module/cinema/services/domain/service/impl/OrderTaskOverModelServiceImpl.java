@@ -265,6 +265,12 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             throw new BusinessException(BusinessCode.CodeBase, "取消订单异常！");
         }
 
+        // 检查主订单下子订单是否已全部取消 如果是则设置主订单为已取消
+        Long orderId = orderTask.getPlanningOrderId();
+        if (planningOrderOverModelService.checkOrderTaskAllCanceled(orderId)) {
+            planningOrderOverModelService.updateStatusCancel(orderId);
+        }
+
         // 重新计算订单预算
         AdvertingPlan advertingPlan = advertingPlanMapper.selectById(orderTask.getPlanId());
         advertingPlan.setBudget(billingStrategyService.calculatePlanBudgetByPlanId(advertingPlan));
