@@ -290,7 +290,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         PlanningOrder order = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
-                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
+                .set(PlanningOrder::getStatus, OrderStatusEnum.ABOLISHED.getValue())
                 .eq(PlanningOrder::getId, id);
         if (getMasterMapper().update(null, luw) == 0) {
             throw new BusinessException(BusinessCode.CodeBase, "处理订单异常！");
