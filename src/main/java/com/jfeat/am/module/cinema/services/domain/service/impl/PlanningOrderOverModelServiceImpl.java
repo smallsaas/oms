@@ -149,7 +149,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
                 .set(PlanningOrder::getReportFileUrl, reportFileUpDTO.getFileUrl())
                 .eq(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
                 .eq(PlanningOrder::getId, id);
-        if (getMasterMapper().update(null, luw) != 1) {
+        /*if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "上传结案文件异常！");
         }*/
 
