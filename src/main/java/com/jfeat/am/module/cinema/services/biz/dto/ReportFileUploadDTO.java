@@ -15,7 +15,7 @@ import org.hibernate.validator.constraints.NotBlank;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ReportFileUploadDTO {
 
-    @NotBlank(message = "文件不能为空")
+    @NotBlank(message = "路径不能为空")
     @ApiModelProperty(value = "结案报告文件")
     String fileUrl;
 
