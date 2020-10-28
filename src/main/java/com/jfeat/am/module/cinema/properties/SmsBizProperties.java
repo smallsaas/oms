@@ -44,6 +44,11 @@ public class SmsBizProperties {
     private String taskUpload;
 
     /**
+     * 子订单结案失败
+     */
+    private String taskReject;
+
+    /**
      * 注册时验证码短信
      */
     private String registration;

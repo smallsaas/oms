@@ -85,6 +85,19 @@ public class SmsBizUtil {
         return true;
     }
 
+    // 子订单结案失败发送短信
+
+    public Boolean taskRejectSendSms(String phone, String cinema, String orderNumber, String advertisingTitle) {
+        String taskRejectCode = bizProperties.getTaskReject();
+        JSONObject jsonParam = new JSONObject();
+        jsonParam.put("cinema", cinema);
+        jsonParam.put("orderNo", orderNumber);
+        jsonParam.put("advTitle", advertisingTitle);
+        String templateParam = jsonParam.toString();
+        SmsUtil.sendSms(phone, taskRejectCode, templateParam);
+        return true;
+    }
+
     public void main(String[] args) {
         String phone = "";
         String advertiser = "test";

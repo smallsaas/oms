@@ -203,6 +203,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     @Override
     public Boolean rejectCinemaReportFile(Long id, String reason) {
         LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(orderTaskMapper.selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常"));
         // 更新子订单状态为待结算
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
                 .set(OrderTask::getStatus, OrderTaskStatusEnum.REJECTED.getValue())
@@ -217,6 +219,15 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         TaskOperateLog operateLog = new TaskOperateLog(id, null,
                 OrderTaskStatusEnum.REJECTED.getValue(), note);
         taskOperateLogService.createMaster(operateLog);
+
+        // 发送短信
+        Long planId = orderTask.getPlanId();
+        Long cinemaId = orderTask.getCinemaId();
+        Cinema cinema = Optional.ofNullable(cinemaQueryService.getById(cinemaId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
+        AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息！"));
+        SmsBizUtil.taskRejectSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
         return true;
     }
 
