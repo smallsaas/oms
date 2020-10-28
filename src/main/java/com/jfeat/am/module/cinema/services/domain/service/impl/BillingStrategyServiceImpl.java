@@ -1,7 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import cn.hutool.core.date.DateUtil;
-import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.enums.CinemaBoxOfficeEnum;
 import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryBillingStrategyDao;
@@ -9,7 +8,10 @@ import com.jfeat.am.module.cinema.services.domain.service.BillingStrategyService
 import com.jfeat.am.module.cinema.services.domain.service.CinemaQueryService;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDBillingStrategyServiceImpl;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.BillingStrategy;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
