@@ -282,6 +282,11 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         if (planningOrderOverModelService.checkOrderTaskAllCanceled(orderId)) {
             planningOrderOverModelService.updateStatusCancel(orderId);
         }
+        // 检查主订单下子订单是否已全部结案 如果是则设置主订单为已取消
+        if (planningOrderOverModelService.checkOrderTasksVerified(orderId)) {
+            planningOrderOverModelService.updateStatusToBeVerify(orderId);
+        }
+
 
         // 重新计算订单预算
         AdvertingPlan advertingPlan = advertingPlanMapper.selectById(orderTask.getPlanId());
