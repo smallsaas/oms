@@ -62,7 +62,7 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
             throw new CalculateBudgetException("无法获取计费策略！");
         }
         if (orderTask.getRoomNumber() == null) {
-            throw new CalculateBudgetException("影院信息有误！");
+            throw new CalculateBudgetException("错误的影院信息！");
         }
 
         // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
