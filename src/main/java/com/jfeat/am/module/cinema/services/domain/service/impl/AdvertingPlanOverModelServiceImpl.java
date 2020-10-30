@@ -11,6 +11,7 @@ import com.jfeat.am.module.cinema.services.biz.dto.AdvertisingPlanDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
+import com.jfeat.am.module.cinema.services.biz.exception.CalculateBudgetException;
 import com.jfeat.am.module.cinema.services.biz.vo.PlanCountVO;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryAdvertingPlanDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
@@ -478,7 +479,11 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
             orderTask.setFilmStartDate(advertingPlan.getReleaseStartTime());
             orderTask.setFilmEndDate(advertingPlan.getReleaseEndTime());
             /*----------------------计算子订单预算 -------------------------*/
-            orderTask.setBudget(billingStrategyService.calculateOrderTaskBudget(orderTask));
+            try {
+                orderTask.setBudget(billingStrategyService.calculateOrderTaskBudget(orderTask));
+            } catch (CalculateBudgetException e) {
+                throw new BusinessException(BusinessCode.CodeBase, e.getMessage());
+            }
             /*-----------------------------------------------------------*/
             orderTaskList.add(orderTask);
         }

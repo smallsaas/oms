@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
+import com.jfeat.am.module.cinema.services.biz.exception.CalculateBudgetException;
 import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
@@ -359,8 +360,11 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Override
     public Boolean updateOrderAndOrderTask(OrderTaskModel entity){
-
-        entity.setBudget(billingStrategyService.calculateOrderTaskBudget(entity));
+        try {
+            entity.setBudget(billingStrategyService.calculateOrderTaskBudget(entity));
+        } catch (CalculateBudgetException e) {
+            throw new BusinessException(BusinessCode.CodeBase, e.getMessage());
+        }
         int result = orderTaskMapper.updateById(entity);
         if(result==0){
             throw new BusinessException(BusinessCode.CodeBase, "更新子订单异常！");

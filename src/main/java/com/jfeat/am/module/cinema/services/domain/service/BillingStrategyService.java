@@ -1,5 +1,6 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
+import com.jfeat.am.module.cinema.services.biz.exception.CalculateBudgetException;
 import com.jfeat.am.module.cinema.services.biz.query.BillingStrategyQuery;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDBillingStrategyService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
@@ -26,7 +27,7 @@ public interface BillingStrategyService extends CRUDBillingStrategyService {
      * @param orderTask 子订单
      * @return
      */
-    BigDecimal calculateOrderTaskBudget(OrderTask orderTask);
+    BigDecimal calculateOrderTaskBudget(OrderTask orderTask) throws CalculateBudgetException;
 
     /**
      * 计算广告计划的预算
