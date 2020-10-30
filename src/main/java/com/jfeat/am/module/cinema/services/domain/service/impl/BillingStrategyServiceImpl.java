@@ -61,23 +61,22 @@ public class BillingStrategyServiceImpl extends CRUDBillingStrategyServiceImpl i
             log.info("计算预算异常！ cinemaId: {}", cinema.getId());
             throw new CalculateBudgetException("无法获取计费策略！");
         }
+        if (orderTask.getRoomNumber() == null) {
+            throw new CalculateBudgetException("影院信息有误！");
+        }
 
         // 子订单预算 = 单价 * 场次 * 天数 * 影厅数
-        try {
-            BigDecimal price = strategy.getPrice();
-            BigDecimal round = new BigDecimal(orderTask.getRound());
-            BigDecimal releaseDays = new BigDecimal(DateUtil.betweenDay(
-                    orderTask.getFilmStartDate(), orderTask.getFilmEndDate(), true));
-            BigDecimal roomNumber = new BigDecimal(orderTask.getRoomNumber());
+        BigDecimal price = strategy.getPrice();
+        BigDecimal round = new BigDecimal(orderTask.getRound());
+        BigDecimal releaseDays = new BigDecimal(DateUtil.betweenDay(
+                orderTask.getFilmStartDate(), orderTask.getFilmEndDate(), true));
+        BigDecimal roomNumber = new BigDecimal(orderTask.getRoomNumber());
 
-            log.info("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
-            BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
-            log.info("子订单预算计算值： {}", budget);
-            return budget;
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new CalculateBudgetException("计算预算异常！");
-        }
+        log.info("单价：{}, 场次： {}, 天数: {}, 影厅数: {}", price, round, releaseDays, roomNumber);
+        BigDecimal budget = price.multiply(roomNumber).multiply(round).multiply(releaseDays);
+        log.info("子订单预算计算值： {}", budget);
+        return budget;
+
     }
 
     /*@Override
