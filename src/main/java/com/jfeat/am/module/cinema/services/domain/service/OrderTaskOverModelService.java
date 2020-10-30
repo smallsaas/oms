@@ -82,13 +82,18 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
 
     /**
      * 发送短信提示影院方子订单即将到达投放开始日期
-     * @param remainDay 剩余天数
+     * @param id 子订单id
      * @return
      */
-    Boolean alarmOrderTaskDeadLine(Integer remainDay);
+    Boolean alarmOrderTaskById(Long id);
 
 
-    Boolean alarmOrderTaskUploadReport(Integer remainDay);
+    /**
+     * 发送短信提示影院方子订单即结案
+     * @param id 子订单id
+     * @return
+     */
+    Boolean alarmOrderTaskUploadById(Long id);
 
     Boolean updateOrderAndOrderTask(OrderTaskModel entity);
 

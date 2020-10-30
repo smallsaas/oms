@@ -20,6 +20,7 @@ import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
@@ -297,21 +298,10 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         return true;
     }
 
-    @Override
-    public Boolean alarmOrderTaskDeadLine(Integer remainDay) {
-        List<Long> taskIdList = queryOrderTaskDao.queryTaskIdByAlarmRemainDays(remainDay);
-        for (Long taskId : taskIdList) {
-            try {
-                alarmOrderTaskById(taskId);
-            } catch (Exception e) {
-                log.error("发送投放提醒短信失败！ taskId: {}", taskId);
-                e.printStackTrace();
-            }
-        }
-        return true;
-    }
 
-    private Boolean alarmOrderTaskById(Long taskId) {
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean alarmOrderTaskById(Long taskId) {
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(taskId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
 
@@ -334,21 +324,10 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         return true;
     }
 
-    @Override
-    public Boolean alarmOrderTaskUploadReport(Integer remainDay) {
-        List<Long> taskIdList = queryOrderTaskDao.queryUploadTaskIdAlarmRemainDays(remainDay);
-        for (Long taskId : taskIdList) {
-            try {
-                alarmOrderTaskUploadById(taskId);
-            } catch (Exception e) {
-                log.error("发送订单投放开始日期提醒短信失败！ taskId: {}", taskId);
-                e.printStackTrace();
-            }
-        }
-        return null;
-    }
 
-    private Boolean alarmOrderTaskUploadById(Long taskId) {
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public Boolean alarmOrderTaskUploadById(Long taskId) {
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(taskId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
 
