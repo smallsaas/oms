@@ -148,6 +148,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
         planOperateLogService.createMaster(log);
         // 发送短信
+        // 获取广告主
+        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getById(advertiserId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
+        Long assistantId = advertiser.getAssistantId();
+        AssistantUser assistant = assistantQueryService.getById(assistantId);
+        SmsBizUtil.createPlanSendSms(assistant.getPhone(), advertiser.getCompanyName(), plan.getPlanNumber());
         return true;
     }
 
