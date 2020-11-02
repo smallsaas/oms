@@ -98,11 +98,5 @@ public class SmsBizUtil {
         return true;
     }
 
-    public void main(String[] args) {
-        String phone = "";
-        String advertiser = "test";
-        String orderNumber = "123";
-        alarmTaskUploadSendSms(phone, advertiser, orderNumber, "test");
-    }
 
 }
