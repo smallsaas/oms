@@ -111,7 +111,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         // 更新状态
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_CONFIRM.getValue())
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_DELIVER.getValue())
                 .eq(OrderTask::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
@@ -120,7 +120,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         // TODO 记录日志
         String note = taskOperateLogService.getDeliverOperateNote(now);
         TaskOperateLog operateLog = new TaskOperateLog(id, null,
-                OrderTaskStatusEnum.DELIVERED.getValue(), note);
+                OrderTaskStatusEnum.TO_BE_CONFIRM.getValue(), note);
         taskOperateLogService.createMaster(operateLog);
         // 发送短信
         try {
@@ -130,6 +130,28 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             e.printStackTrace();
         }
         log.info("下发订单短信发送成功！");
+
+        return true;
+    }
+
+    @Override
+    public Boolean comfirmOrderTask(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        // 更新状态
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
+                .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_CONFIRM.getValue())
+                .eq(OrderTask::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase,"确认子订单异常！");
+        }
+        // TODO 记录日志
+        String note = taskOperateLogService.getDeliverOperateNote(now);
+        TaskOperateLog operateLog = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.DELIVERED.getValue(), note);
+        taskOperateLogService.createMaster(operateLog);
 
         return true;
     }
