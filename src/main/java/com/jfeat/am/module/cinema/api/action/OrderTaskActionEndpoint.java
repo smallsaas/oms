@@ -42,9 +42,9 @@ public class OrderTaskActionEndpoint {
 
     @Permission(value = OrderTaskPermission.ORDERTASK_CONFIRM)
     @ApiOperation(value = "确认查收子订单")
-    @GetMapping("/{id}/action/comfirm")
+    @GetMapping("/{id}/action/confirm")
     public Tip comfirmOrderTask(@PathVariable Long id) {
-        return SuccessTip.create(orderTaskService.comfirmOrderTask(id));
+        return SuccessTip.create(orderTaskService.confirmOrderTask(id));
     }
 
     @Permission(value = OrderTaskPermission.ORDERTASK_PROVIDE)

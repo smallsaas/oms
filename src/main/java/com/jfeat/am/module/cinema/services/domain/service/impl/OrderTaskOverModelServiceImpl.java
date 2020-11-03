@@ -135,7 +135,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
-    public Boolean comfirmOrderTask(Long id) {
+    public Boolean confirmOrderTask(Long id) {
         LocalDateTime now = LocalDateTime.now();
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
