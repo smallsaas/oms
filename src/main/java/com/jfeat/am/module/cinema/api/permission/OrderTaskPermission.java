@@ -12,7 +12,7 @@ public class OrderTaskPermission {
     public static final String ORDERTASK_DELIVER = "ordertask.deliver";
 
     // 确认查收子订单
-    public static final String ORDERTASK_CONFIRM = "ordertask.comfirm";
+    public static final String ORDERTASK_CONFIRM = "ordertask.confirm";
 
     // 取消子订单
     public static final String ORDERTASK_CANCEL = "ordertask.cancel";
