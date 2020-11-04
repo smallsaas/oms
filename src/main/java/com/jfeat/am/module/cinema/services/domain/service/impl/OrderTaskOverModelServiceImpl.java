@@ -1,20 +1,20 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.exception.CalculateBudgetException;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
-import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.TaskFileMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.sms.SmsBizService;
 import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
@@ -25,9 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -48,6 +46,12 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
     @Resource
     PlanningOrderOverModelService planningOrderOverModelService;
+
+    @Resource
+    TaskFileService taskFileService;
+
+    @Resource
+    TaskFileMapper taskFileMapper;
 
     @Resource
     AdvertingPlanMapper advertingPlanMapper;
@@ -193,6 +197,45 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 OrderTaskStatusEnum.TO_BE_VERIFY.getValue(), note);
         taskOperateLogService.createMaster(log);
         return true;
+    }
+
+    @Override
+    public Boolean cinemaUploadReportFileList(Long id, ReportFileUploadListDTO reportFileListDTO) {
+        LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        //删除之前的结案文件
+        LambdaQueryWrapper<TaskFile> queryTaskFile = Wrappers.<TaskFile>lambdaQuery()
+                .eq(TaskFile::getTaskId, id);
+        List<TaskFile> taskFiles = taskFileMapper.selectList(queryTaskFile);
+        List<Long> taskFileIdList = taskFiles.stream().map(TaskFile::getId).collect(Collectors.toList());
+        if(taskFiles.size() != 0){
+            taskFileMapper.deleteBatchIds(taskFileIdList);
+        }
+
+        List<ReportFileUploadDTO> reportFileUploadDTOList = reportFileListDTO.getReportFileUploadDTOList();
+
+        List<TaskFile> taskFileList = reportFileUploadDTOList
+                .stream().map( v -> {
+                    TaskFile taskFile = new TaskFile();
+                    taskFile.setTaskId(id);
+                    taskFile.setFileUrl(v.getFileUrl());
+                    taskFile.setFileName(v.getFileName());
+                    return  taskFile;
+                }).collect(Collectors.toList());
+        if ( taskFileService.bulkAppendMasterList(taskFileList) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "上传多个结案文件异常！");
+        }
+
+        // TODO 记录日志
+        List<String> fileNameList = reportFileUploadDTOList
+                .stream().map(ReportFileUploadDTO::getFileName).collect(Collectors.toList());
+        String note = taskOperateLogService.getProvidersOperateNote(fileNameList, now);
+        TaskOperateLog log = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.TO_BE_VERIFY.getValue(), note);
+        taskOperateLogService.createMaster(log);
+
+       return true;
     }
 
     @Override

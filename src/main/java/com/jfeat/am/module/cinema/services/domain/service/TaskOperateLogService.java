@@ -5,6 +5,7 @@ import com.jfeat.am.module.cinema.services.biz.vo.OperateLogVO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDTaskOperateLogService;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -45,6 +46,19 @@ public interface TaskOperateLogService extends CRUDTaskOperateLogService {
     }
 
     default String getProviderOperateNote(String fileName, LocalDateTime time) {
+        String template = "影院上传结案文件：%s\n" +
+                "上传时间：%s";
+        String formatTime = time.format(CommonConstant.TIME_FORMAT);
+        return String.format(template, fileName, formatTime);
+    }
+
+    default String getProvidersOperateNote(List<String> fileNameList, LocalDateTime time) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for(String fileName : fileNameList) {
+            String fileNames = fileName + "; ";
+           stringBuilder.append(fileNames);
+        }
+        String fileName = stringBuilder.toString();
         String template = "影院上传结案文件：%s\n" +
                 "上传时间：%s";
         String formatTime = time.format(CommonConstant.TIME_FORMAT);

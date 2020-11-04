@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDOrderTaskService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
@@ -55,6 +56,14 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
      * @return
      */
     Boolean cinemaUploadReportFile(Long id, ReportFileUploadDTO reportFileDTO);
+
+    /**
+     * 影院方上传多个结案文件
+     * @param id            - 子订单id
+     * @param reportFileListDTO - dto
+     * @return
+     */
+    Boolean cinemaUploadReportFileList(Long id, ReportFileUploadListDTO reportFileListDTO);
 
     /**
      * 商务助理确认通过影院方的结案文件, 并设置子订单状态为已完成
