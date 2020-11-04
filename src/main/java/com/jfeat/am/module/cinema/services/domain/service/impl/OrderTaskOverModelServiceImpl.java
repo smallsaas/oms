@@ -148,7 +148,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             throw new BusinessException(BusinessCode.CodeBase,"确认子订单异常！");
         }
         // TODO 记录日志
-        String note = taskOperateLogService.getDeliverOperateNote(now);
+        String note = taskOperateLogService.getConfirmOperateNote(now);
         TaskOperateLog operateLog = new TaskOperateLog(id, null,
                 OrderTaskStatusEnum.DELIVERED.getValue(), note);
         taskOperateLogService.createMaster(operateLog);
