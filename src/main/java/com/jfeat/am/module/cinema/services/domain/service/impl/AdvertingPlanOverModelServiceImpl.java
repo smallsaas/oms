@@ -20,8 +20,8 @@ import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanCinemaMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.PlanningOrderMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
+import com.jfeat.am.module.cinema.sms.SmsBizService;
 import com.jfeat.am.module.cinema.util.IdNumberUtil;
-import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
@@ -74,8 +74,6 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     CinemaQueryService cinemaQueryService;
 
-    @Resource
-    OrderTaskOverModelService orderTaskService;
 
     @Resource
     BillingStrategyService billingStrategyService;
@@ -105,6 +103,9 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
     @Resource
     AdvertingMaterialService materialService;
 
+    @Resource
+    SmsBizService smsBizService;
+
 
 
     @Override
@@ -133,7 +134,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         planOperateLogService.createMaster(operateLog);
         // 发送短信
         AssistantUser assistant = assistantQueryService.getById(assistantId);
-        SmsBizUtil.createPlanSendSms(assistant.getPhone(), advertiser.getCompanyName(), plan.getPlanNumber());
+        smsBizService.createPlanSendSms(assistant.getPhone(), advertiser.getCompanyName(), plan.getPlanNumber());
         return affect;
     }
 
@@ -148,6 +149,12 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
                 PlanStatusEnum.TO_BE_REVIEWED.getValue(), note);
         planOperateLogService.createMaster(log);
         // 发送短信
+        // 获取广告主
+        Advertiser advertiser = Optional.ofNullable(advertiserQueryService.getById(advertiserId))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取广告主信息异常!"));
+        Long assistantId = advertiser.getAssistantId();
+        AssistantUser assistant = assistantQueryService.getById(assistantId);
+        smsBizService.createPlanSendSms(assistant.getPhone(), advertiser.getCompanyName(), plan.getPlanNumber());
         return true;
     }
 
@@ -321,7 +328,7 @@ public class AdvertingPlanOverModelServiceImpl extends CRUDAdvertingPlanOverMode
         Long assistantId = cinema.getAssistantId();
         AssistantUser assistant = Optional.ofNullable(assistantQueryService.getById(assistantId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取商务人员信息异常！"));
-        return SmsBizUtil.createTaskSendSms(assistant.getPhone(), advertiser.getCompanyName(), orderTask.getTaskNumber());
+        return smsBizService.createTaskSendSms(assistant.getPhone(), advertiser.getCompanyName(), orderTask.getTaskNumber());
     }
 
     @Override

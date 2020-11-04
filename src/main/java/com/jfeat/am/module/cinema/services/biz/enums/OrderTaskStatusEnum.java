@@ -13,7 +13,8 @@ import lombok.Getter;
 public enum OrderTaskStatusEnum {
 
     TO_BE_DELIVER("TO_BE_DELIVER", "执行中-待下发"),
-    DELIVERED("DELIVERED", "待结案-已下发"),
+    TO_BE_CONFIRM("TO_BE_CONFIRM", "已下发-待确认"),
+    DELIVERED("DELIVERED", "已确认-待结案"),
     /*----------------- 此状态保留 ----------------------*/
     /* CONFIRMED("CONFIRMED", "已下发-待投放"),          */
     /*------------------------------------------------*/

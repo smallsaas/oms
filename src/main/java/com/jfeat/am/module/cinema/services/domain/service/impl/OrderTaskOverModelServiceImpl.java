@@ -7,7 +7,6 @@ import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.exception.CalculateBudgetException;
-import com.jfeat.am.module.cinema.services.domain.dao.QueryOrderTaskDao;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
@@ -16,6 +15,7 @@ import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingPlan;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Cinema;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskOperateLog;
+import com.jfeat.am.module.cinema.sms.SmsBizService;
 import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -56,10 +56,10 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     CinemaQueryService cinemaQueryService;
 
     @Resource
-    QueryOrderTaskDao queryOrderTaskDao;
+    BillingStrategyService billingStrategyService;
 
     @Resource
-    BillingStrategyService billingStrategyService;
+    SmsBizService smsBizService;
 
 
     @Override
@@ -111,7 +111,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
         // 更新状态
         LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_CONFIRM.getValue())
                 .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_DELIVER.getValue())
                 .eq(OrderTask::getId, id);
         if (getMasterMapper().update(null, luw) != 1) {
@@ -120,7 +120,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         // TODO 记录日志
         String note = taskOperateLogService.getDeliverOperateNote(now);
         TaskOperateLog operateLog = new TaskOperateLog(id, null,
-                OrderTaskStatusEnum.DELIVERED.getValue(), note);
+                OrderTaskStatusEnum.TO_BE_CONFIRM.getValue(), note);
         taskOperateLogService.createMaster(operateLog);
         // 发送短信
         try {
@@ -134,6 +134,28 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         return true;
     }
 
+    @Override
+    public Boolean confirmOrderTask(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+        // 更新状态
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue())
+                .eq(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_CONFIRM.getValue())
+                .eq(OrderTask::getId, id);
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase,"确认子订单异常！");
+        }
+        // TODO 记录日志
+        String note = taskOperateLogService.getConfirmOperateNote(now);
+        TaskOperateLog operateLog = new TaskOperateLog(id, null,
+                OrderTaskStatusEnum.DELIVERED.getValue(), note);
+        taskOperateLogService.createMaster(operateLog);
+
+        return true;
+    }
+
     private Boolean sendDeliverSms(OrderTask orderTask) {
         Long cinemaId = orderTask.getCinemaId();
         Long planId = orderTask.getPlanId();
@@ -141,7 +163,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取影院信息! cinemaId：" + cinemaId));
         AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息! planId：" + planId));
-        return SmsBizUtil.deliverTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        return smsBizService.deliverTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
     }
 
     @Override
@@ -229,7 +251,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取订单信息！"));
         AdvertingPlan plan = Optional.ofNullable(advertingPlanMapper.selectById(planId))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "无法获取广告计划信息！"));
-        SmsBizUtil.taskRejectSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        smsBizService.taskRejectSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
         return true;
     }
 
@@ -325,7 +347,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         if (getMasterMapper().update(null, luw) != 1) {
             throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
         }
-        SmsBizUtil.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        smsBizService.alarmTaskSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
         log.info("发送订单投放开始日期提醒短信: taskId: {}", taskId);
         return true;
     }
@@ -353,7 +375,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
         }
 
-        SmsBizUtil.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
+        smsBizService.alarmTaskUploadSendSms(cinema.getContact(), cinema.getName(), orderTask.getTaskNumber(), plan.getName());
         log.info("发送订单投放结束日期提醒短信: taskId: {}", taskId);
         return true;
     }

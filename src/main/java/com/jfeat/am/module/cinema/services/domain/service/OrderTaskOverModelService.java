@@ -42,6 +42,13 @@ public interface OrderTaskOverModelService extends CRUDOrderTaskService {
     Boolean deliverOrderTask(Long id);
 
     /**
+     * 影院确认查收子订单
+     * @param id - 子订单id
+     * @return
+     */
+    Boolean confirmOrderTask(Long id);
+
+    /**
      * 影院方上传结案文件
      * @param id            - 子订单id
      * @param reportFileDTO - dto
