@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
@@ -12,6 +13,7 @@ import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapper;
+import com.jfeat.am.module.cinema.services.gen.persistence.dao.OrderFileMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
@@ -58,6 +60,12 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
 
     @Resource
     AdvertingPlanMapper advertingPlanMapper;
+
+    @Resource
+    OrderFileService orderFileService;
+
+    @Resource
+    OrderFileMapper orderFileMapper;
 
     @Override
     public PlanningOrder getByPlanId(Long planId) {
@@ -163,6 +171,36 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
 
 
         // TODO 记录日志
+        return true;
+    }
+
+    @Override
+    public Boolean assistantUploadFinalReports(Long id, ReportFileUploadListDTO reportFileUpListDTO) {
+        PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+        //删除之前的结案文件
+        LambdaQueryWrapper<OrderFile> queryOrderFile = Wrappers.<OrderFile>lambdaQuery()
+                .eq(OrderFile::getOrderId, id);
+        List<OrderFile> orderFiles = orderFileMapper.selectList(queryOrderFile);
+        List<Long> orderFileIdList = orderFiles.stream().map(OrderFile::getId).collect(Collectors.toList());
+        if(orderFiles.size() != 0){
+            orderFileMapper.deleteBatchIds(orderFileIdList);
+        }
+
+        //上传多个总订单结案文件
+        List<ReportFileUploadDTO> reportFileUploadDTOList = reportFileUpListDTO.getReportFileUploadDTOList();
+
+        List<OrderFile> orderFileList = reportFileUploadDTOList
+                .stream().map( v -> {
+                    OrderFile orderFile = new OrderFile();
+                    orderFile.setOrderId(id);
+                    orderFile.setFileUrl(v.getFileUrl());
+                    orderFile.setFileName(v.getFileName());
+                    return  orderFile;
+                }).collect(Collectors.toList());
+        if ( orderFileService.bulkAppendMasterList(orderFileList) == 0) {
+            throw new BusinessException(BusinessCode.CodeBase, "上传多个结案文件异常！");
+        }
         return true;
     }
 

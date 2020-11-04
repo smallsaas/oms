@@ -1,6 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
@@ -57,6 +58,14 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
      * @return
      */
     Boolean assistantUploadFinalReport(Long id, ReportFileUploadDTO reportFileUpDTO);
+
+    /**
+     * 助理上传多个总订单结案文件，并设置状态为待结算
+     * @param id                - 订单id
+     * @param reportFileUpListDTO   - dto
+     * @return
+     */
+    Boolean assistantUploadFinalReports(Long id, ReportFileUploadListDTO reportFileUpListDTO);
 
     /**
      * 提交订单结案

@@ -4,6 +4,7 @@ import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.module.cinema.api.permission.OrderPermission;
 import com.jfeat.am.module.cinema.services.biz.dto.OrderUpdateMaterialDTO;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderOperateLogService;
 import com.jfeat.am.module.cinema.services.domain.service.PlanningOrderOverModelService;
 import com.jfeat.crud.base.tips.SuccessTip;
@@ -51,6 +52,13 @@ public class PlanningOrderActionEndpoint {
     @PostMapping("/{id}/action/upload")
     public Tip uploadFinalReport(@PathVariable Long id, @RequestBody ReportFileUploadDTO reportFileUpDTO) {
         return SuccessTip.create(orderService.assistantUploadFinalReport(id, reportFileUpDTO));
+    }
+
+    @Permission(value = OrderPermission.ORDER_PROVIDE)
+    @ApiOperation(value = "助理上传多个总订单结案报告文件")
+    @PostMapping("/{id}/action/uploadList")
+    public Tip uploadFinalReportList(@PathVariable Long id, @RequestBody ReportFileUploadListDTO reportFileUpListDTO) {
+        return SuccessTip.create(orderService.assistantUploadFinalReports(id, reportFileUpListDTO));
     }
 
     @Permission(value = OrderPermission.ORDER_PROVIDE)
