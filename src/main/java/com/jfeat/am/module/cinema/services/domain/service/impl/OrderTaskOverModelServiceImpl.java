@@ -204,6 +204,15 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         LocalDateTime now = LocalDateTime.now();
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
+
+        //判断订单是否可以上传结案文件
+        String status = orderTask.getStatus();
+        if(status != OrderTaskStatusEnum.DELIVERED.getValue()
+                || status != OrderTaskStatusEnum.TO_BE_VERIFY.getValue()
+                        || status != OrderTaskStatusEnum.REJECTED.getValue() ){
+            throw new BusinessException(BusinessCode.CodeBase, "订单待确认或已结案，无法上传！");
+        }
+
         //删除之前的结案文件
         LambdaQueryWrapper<TaskFile> queryTaskFile = Wrappers.<TaskFile>lambdaQuery()
                 .eq(TaskFile::getTaskId, id);
