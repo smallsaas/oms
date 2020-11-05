@@ -182,7 +182,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         //判断订单是否可以上传结案文件
         String status = planningOrder.getStatus();
         if(status != OrderStatusEnum.TO_BE_VERIFY.getValue()
-                || status != OrderStatusEnum.TO_BE_CONFIRM.getValue() ){
+                && status != OrderStatusEnum.TO_BE_CONFIRM.getValue() ){
             throw new BusinessException(BusinessCode.CodeBase, "订单执行中或已结案，无法上传！");
         }
         //删除之前的结案文件

@@ -208,8 +208,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
         //判断订单是否可以上传结案文件
         String status = orderTask.getStatus();
         if(status != OrderTaskStatusEnum.DELIVERED.getValue()
-                || status != OrderTaskStatusEnum.TO_BE_VERIFY.getValue()
-                        || status != OrderTaskStatusEnum.REJECTED.getValue() ){
+                && status != OrderTaskStatusEnum.TO_BE_VERIFY.getValue()
+                        && status != OrderTaskStatusEnum.REJECTED.getValue() ){
             throw new BusinessException(BusinessCode.CodeBase, "订单待确认或已结案，无法上传！");
         }
 
