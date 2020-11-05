@@ -207,9 +207,10 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
         //判断订单是否可以上传结案文件
         String status = orderTask.getStatus();
-        if(status != OrderTaskStatusEnum.DELIVERED.getValue()
-                && status != OrderTaskStatusEnum.TO_BE_VERIFY.getValue()
-                        && status != OrderTaskStatusEnum.REJECTED.getValue() ){
+        if( OrderTaskStatusEnum.DELIVERED.getValue().equals(status)
+                || OrderTaskStatusEnum.TO_BE_VERIFY.getValue().equals(status)
+                        || OrderTaskStatusEnum.REJECTED.getValue().equals(status) ){
+        }else{
             throw new BusinessException(BusinessCode.CodeBase, "订单待确认或已结案，无法上传！");
         }
 
@@ -234,6 +235,14 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
                 }).collect(Collectors.toList());
         if ( taskFileService.bulkAppendMasterList(taskFileList) == 0) {
             throw new BusinessException(BusinessCode.CodeBase, "上传多个结案文件异常！");
+        }
+
+        LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
+                .set(OrderTask::getStatus, OrderTaskStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(OrderTask::getId, id)
+                .in(OrderTask::getStatus, OrderTaskStatusEnum.DELIVERED.getValue(), OrderTaskStatusEnum.TO_BE_VERIFY, OrderTaskStatusEnum.REJECTED.getValue());
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "更新子订单状态异常！");
         }
 
         // TODO 记录日志
