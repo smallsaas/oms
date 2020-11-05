@@ -5,10 +5,9 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
-import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.RreportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
-import com.jfeat.am.module.cinema.services.biz.enums.PlanStatusEnum;
 import com.jfeat.am.module.cinema.services.domain.service.*;
 import com.jfeat.am.module.cinema.services.gen.crud.service.impl.CRUDPlanningOrderOverModelServiceImpl;
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingMaterialMapper;
@@ -175,7 +174,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     }
 
     @Override
-    public Boolean assistantUploadFinalReports(Long id, ReportFileUploadListDTO reportFileUpListDTO) {
+    public Boolean assistantUploadFinalReports(Long id, RreportFileUploadListDTO reportFileUpListDTO) {
         PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
 
@@ -197,7 +196,7 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
         }
 
         //上传多个总订单结案文件
-        List<ReportFileUploadDTO> reportFileUploadDTOList = reportFileUpListDTO.getReportFileUploadDTOList();
+        List<ReportFileUploadDTO> reportFileUploadDTOList = reportFileUpListDTO.getFiles();
 
         List<OrderFile> orderFileList = reportFileUploadDTOList
                 .stream().map( v -> {

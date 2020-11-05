@@ -1,7 +1,7 @@
 package com.jfeat.am.module.cinema.services.domain.service;
 
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
-import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.RreportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.gen.crud.service.CRUDPlanningOrderOverModelService;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.AdvertingMaterial;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.PlanningOrder;
@@ -65,7 +65,7 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
      * @param reportFileUpListDTO   - dto
      * @return
      */
-    Boolean assistantUploadFinalReports(Long id, ReportFileUploadListDTO reportFileUpListDTO);
+    Boolean assistantUploadFinalReports(Long id, RreportFileUploadListDTO reportFileUpListDTO);
 
     /**
      * 提交订单结案

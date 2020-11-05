@@ -111,7 +111,7 @@ public class PlanningOrderModel extends PlanningOrder {
     /**
      * 结案文件列表
      */
-    private List<OrderFile> orderFiles;
+    private List<OrderFile> files;
 
 
     public String getPlanNumber() {
@@ -268,12 +268,12 @@ public class PlanningOrderModel extends PlanningOrder {
         this.cover = cover;
     }
 
-    public List<OrderFile> getOrderFiles() {
-        return orderFiles;
+    public List<OrderFile> getFiles() {
+        return files;
     }
 
-    public void setOrderFiles(List<OrderFile> orderFiles) {
-        this.orderFiles = orderFiles;
+    public void setFiles(List<OrderFile> files) {
+        this.files = files;
     }
 
     /*    public List<Cinema> getCinemas() {

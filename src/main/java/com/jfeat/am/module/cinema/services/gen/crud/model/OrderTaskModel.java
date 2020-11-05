@@ -92,7 +92,7 @@ public class OrderTaskModel extends OrderTask{
     /**
      * 影片封面
      */
-    private List<TaskFile> taskFiles;
+    private List<TaskFile> files;
 
 
 
@@ -225,11 +225,11 @@ public class OrderTaskModel extends OrderTask{
         this.contact = contact;
     }
 
-    public List<TaskFile> getTaskFiles() {
-        return taskFiles;
+    public List<TaskFile> getFiles() {
+        return files;
     }
 
-    public void setTaskFiles(List<TaskFile> taskFiles) {
-        this.taskFiles = taskFiles;
+    public void setFiles(List<TaskFile> files) {
+        this.files = files;
     }
 }

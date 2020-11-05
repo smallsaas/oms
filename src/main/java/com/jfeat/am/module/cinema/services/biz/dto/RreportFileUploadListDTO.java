@@ -15,10 +15,10 @@ import java.util.List;
  */
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ReportFileUploadListDTO {
+public class RreportFileUploadListDTO {
 
     @NotBlank(message = "不能为空")
     @ApiModelProperty(value = "结案报告文件列表")
-    List<ReportFileUploadDTO> reportFileUploadDTOList;
+    List<ReportFileUploadDTO> files;
 
 }

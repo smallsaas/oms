@@ -4,7 +4,7 @@ import com.jfeat.am.common.annotation.Permission;
 import com.jfeat.am.module.cinema.api.permission.OrderTaskPermission;
 import com.jfeat.am.module.cinema.services.biz.dto.OrderTaskRejectDTO;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
-import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.RreportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.domain.service.OrderTaskOverModelService;
 import com.jfeat.am.module.cinema.services.domain.service.TaskOperateLogService;
 import com.jfeat.crud.base.tips.SuccessTip;
@@ -58,7 +58,7 @@ public class OrderTaskActionEndpoint {
     @Permission(value = OrderTaskPermission.ORDERTASK_PROVIDE)
     @ApiOperation(value = "影院方上传多个子订单结案")
     @PostMapping("/{id}/action/provides")
-    public Tip completeOrderTasks(@PathVariable Long id, @RequestBody ReportFileUploadListDTO reportFileUploadListDTO) {
+    public Tip completeOrderTasks(@PathVariable Long id, @RequestBody RreportFileUploadListDTO reportFileUploadListDTO) {
         return SuccessTip.create(orderTaskService.cinemaUploadReportFileList(id, reportFileUploadListDTO));
     }
 

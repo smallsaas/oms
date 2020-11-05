@@ -1,12 +1,11 @@
 package com.jfeat.am.module.cinema.services.domain.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.jfeat.am.module.cinema.constant.CommonConstant;
 import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadDTO;
-import com.jfeat.am.module.cinema.services.biz.dto.ReportFileUploadListDTO;
+import com.jfeat.am.module.cinema.services.biz.dto.RreportFileUploadListDTO;
 import com.jfeat.am.module.cinema.services.biz.enums.OrderTaskStatusEnum;
 import com.jfeat.am.module.cinema.services.biz.exception.CalculateBudgetException;
 import com.jfeat.am.module.cinema.services.domain.service.*;
@@ -16,7 +15,6 @@ import com.jfeat.am.module.cinema.services.gen.persistence.dao.AdvertingPlanMapp
 import com.jfeat.am.module.cinema.services.gen.persistence.dao.TaskFileMapper;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.*;
 import com.jfeat.am.module.cinema.sms.SmsBizService;
-import com.jfeat.am.module.cinema.util.SmsBizUtil;
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
@@ -200,7 +198,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
     }
 
     @Override
-    public Boolean cinemaUploadReportFileList(Long id, ReportFileUploadListDTO reportFileListDTO) {
+    public Boolean cinemaUploadReportFileList(Long id, RreportFileUploadListDTO reportFileListDTO) {
         LocalDateTime now = LocalDateTime.now();
         OrderTask orderTask = Optional.ofNullable(getMasterMapper().selectById(id))
                 .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, "获取订单信息异常！"));
@@ -223,7 +221,7 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
             taskFileMapper.deleteBatchIds(taskFileIdList);
         }
 
-        List<ReportFileUploadDTO> reportFileUploadDTOList = reportFileListDTO.getReportFileUploadDTOList();
+        List<ReportFileUploadDTO> reportFileUploadDTOList = reportFileListDTO.getFiles();
 
         List<TaskFile> taskFileList = reportFileUploadDTOList
                 .stream().map( v -> {

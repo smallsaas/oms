@@ -3,6 +3,7 @@ package com.jfeat.am.module.cinema.services.domain.model;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.Film;
 import com.jfeat.am.module.cinema.services.gen.persistence.model.OrderTask;
+import com.jfeat.am.module.cinema.services.gen.persistence.model.TaskFile;
 
 import java.util.Date;
 import java.util.List;
@@ -46,7 +47,6 @@ public class OrderTaskRecord extends OrderTask{
      *  商务电话
      */
     private String assistantPhone ;
-
 
     private String contactName;
     private String contact;
@@ -123,4 +123,5 @@ public class OrderTaskRecord extends OrderTask{
     public void setAssistantName(String assistantName) {
         this.assistantName = assistantName;
     }
+
 }
