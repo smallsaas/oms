@@ -108,6 +108,11 @@ public class PlanningOrderModel extends PlanningOrder {
 //    private List<Cinema> cinemas;
 //    private List<OrderTask> orderTasks;
 
+    /**
+     * 结案文件列表
+     */
+    private List<OrderFile> orderFiles;
+
 
     public String getPlanNumber() {
         return planNumber;
@@ -261,6 +266,14 @@ public class PlanningOrderModel extends PlanningOrder {
 
     public void setCover(String cover) {
         this.cover = cover;
+    }
+
+    public List<OrderFile> getOrderFiles() {
+        return orderFiles;
+    }
+
+    public void setOrderFiles(List<OrderFile> orderFiles) {
+        this.orderFiles = orderFiles;
     }
 
     /*    public List<Cinema> getCinemas() {

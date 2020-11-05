@@ -89,6 +89,11 @@ public class OrderTaskModel extends OrderTask{
      */
     private String cover;
 
+    /**
+     * 影片封面
+     */
+    private List<TaskFile> taskFiles;
+
 
 
 
@@ -218,5 +223,13 @@ public class OrderTaskModel extends OrderTask{
 
     public void setContact(String contact) {
         this.contact = contact;
+    }
+
+    public List<TaskFile> getTaskFiles() {
+        return taskFiles;
+    }
+
+    public void setTaskFiles(List<TaskFile> taskFiles) {
+        this.taskFiles = taskFiles;
     }
 }

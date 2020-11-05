@@ -65,6 +65,7 @@
     <!--电影-->
     <result column="film_name" property="filmName" />
     <result column="cover" property="cover" />
+    <!--素材列表-->
      <collection property="advertingMaterialVOS" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.biz.vo.AdvertingMaterialVO" column="id">
          <id column="material_id" property="materialId" />
          <result column="material_name" property="materialName" />
@@ -76,6 +77,16 @@
          <result column="note" property="note"/>
          <result column="del_flag" property="delFlag" />
      </collection>
+    <!--结案文件列表-->
+    <collection property="taskFiles" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.gen.persistence.model.TaskFile" column="id">
+        <id column="file_id" property="id" />
+        <result column="task_id" property="taskId" />
+        <result column="file_url" property="fileUrl" />
+        <result column="file_name" property="fileName"/>
+        <result column="create_times" property="createTime"/>
+        <result column="update_times" property="updateTime"/>
+        <result column="del_flags" property="delFlag" />
+    </collection>
 </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
@@ -105,7 +116,15 @@
         ca_cinema.contact_name,
         <!--子订单关联电影-->
         ca_film.name AS film_name,
-        ca_film.cover
+        ca_film.cover,
+        <!--多个结案文件-->
+        ca_task_file.id AS file_id,
+        ca_task_file.task_id,
+        ca_task_file.file_url,
+        ca_task_file.file_name,
+        ca_task_file.create_time AS create_times,
+        ca_task_file.update_time AS create_times,
+        ca_task_file.del_flag AS del_flags
        FROM ca_order_task
        LEFT JOIN
        ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
@@ -119,7 +138,10 @@
        ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
        LEFT JOIN
        ca_film ON ca_film.id = ca_order_task.film_id
-       WHERE ca_order_task.id=#{id}
+       LEFT JOIN
+       ca_task_file ON ca_task_file.task_id = ca_order_task.id AND ca_task_file.del_flag =0
+       WHERE
+       ca_order_task.id=#{id}
 <!--       GROUP BY ca_order_task.id-->
      </select>
 
