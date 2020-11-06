@@ -246,6 +246,42 @@ public class PlanningOrderOverModelServiceImpl extends CRUDPlanningOrderOverMode
     }
 
     @Override
+    public Boolean provideOrderFiles(Long id) {
+        LocalDateTime now = LocalDateTime.now();
+        PlanningOrder planningOrder = Optional.ofNullable(getMasterMapper().selectById(id))
+                .orElseThrow(() -> new BusinessException(BusinessCode.CRUD_MASTER_NOT_EXISTS, null));
+
+        // 检查订单所有子订单是否为已结案状态
+        if (!checkOrderTasksVerified(id)) {
+            throw new BusinessException(BusinessCode.CodeBase, "存在订单下的子订单是未结案状态！");
+        }
+        // 检查是否上传订单结案文件
+        LambdaQueryWrapper<OrderFile> queryOrderFile = Wrappers.<OrderFile>lambdaQuery()
+                .eq(OrderFile::getOrderId, id);
+        List<OrderFile> files = orderFileMapper.selectList(queryOrderFile);
+        if (files.size() == 0 ) {
+            throw new BusinessException(BusinessCode.CodeBase, "订单未上传结案文件！");
+        }
+
+        // 更新订单状态为待确认
+        LambdaUpdateWrapper<PlanningOrder> luw = Wrappers.<PlanningOrder>lambdaUpdate()
+                .set(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_CONFIRM.getValue())
+                .eq(PlanningOrder::getStatus, OrderStatusEnum.TO_BE_VERIFY.getValue())
+                .eq(PlanningOrder::getId, id);
+
+        if (getMasterMapper().update(null, luw) != 1) {
+            throw new BusinessException(BusinessCode.CodeBase, "订单提交结案异常！");
+        }
+
+        // 记录日志
+        String note = orderOperateLogService.getProvideOperateNote(now);
+        OrderOperateLog log = new OrderOperateLog(id, planningOrder.getAdvertiserId(),
+                OrderStatusEnum.TO_BE_CONFIRM.getValue(), note);
+        orderOperateLogService.createMaster(log);
+        return true;
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean advertiserFinishOrder(Long id) {
         LocalDateTime now = LocalDateTime.now();

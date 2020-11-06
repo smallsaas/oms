@@ -68,6 +68,14 @@ public class PlanningOrderActionEndpoint {
         return SuccessTip.create(orderService.provideOrder(id));
     }
 
+    @Permission(value = OrderPermission.ORDER_PROVIDE)
+    @ApiOperation(value = "助理提交结案")
+    @PostMapping("/{id}/action/provides")
+    public Tip provideReports(@PathVariable Long id) {
+        return SuccessTip.create(orderService.provideOrderFiles(id));
+    }
+
+
     @Permission(value = OrderPermission.ORDER_FINISH)
     @ApiOperation(value = "结算订单")
     @GetMapping("/{id}/action/settle")

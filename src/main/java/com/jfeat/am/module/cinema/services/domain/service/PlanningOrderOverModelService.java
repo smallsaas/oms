@@ -75,6 +75,13 @@ public interface PlanningOrderOverModelService extends CRUDPlanningOrderOverMode
     Boolean provideOrder(Long id);
 
     /**
+     * 提交订单多个结案
+     * @param id    - 订单id
+     * @return
+     */
+    Boolean provideOrderFiles(Long id);
+
+    /**
      * 结算订单
      * @param id - 订单id
      * @return
