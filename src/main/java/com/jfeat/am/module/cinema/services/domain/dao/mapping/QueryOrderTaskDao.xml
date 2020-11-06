@@ -81,7 +81,7 @@
     <collection property="files" javaType="java.util.List" ofType="com.jfeat.am.module.cinema.services.gen.persistence.model.TaskFile" column="id">
         <id column="file_id" property="id" />
         <result column="task_id" property="taskId" />
-        <result column="file_url" property="fileUrl" />
+        <result column="file_urls" property="fileUrl" />
         <result column="file_name" property="fileName"/>
         <result column="create_times" property="createTime"/>
         <result column="update_times" property="updateTime"/>
@@ -120,7 +120,7 @@
         <!--多个结案文件-->
         ca_task_file.id AS file_id,
         ca_task_file.task_id,
-        ca_task_file.file_url,
+        ca_task_file.file_url AS file_urls,
         ca_task_file.file_name,
         ca_task_file.create_time AS create_times,
         ca_task_file.update_time AS create_times,
