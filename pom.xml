@@ -16,7 +16,6 @@
 
     <properties>
         <skipStandalone>true</skipStandalone>
-        <crud-dev.version>0.0.2</crud-dev.version>
         <lombok.version>1.18.4</lombok.version>
         <aliyun-hub.version>1.0.0</aliyun-hub.version>
     </properties>
@@ -24,16 +23,10 @@
     <dependencies>
         <dependency>
             <groupId>com.jfeat</groupId>
-            <artifactId>gmic-cad-vendor</artifactId>
+            <artifactId>gmic-cad-users</artifactId>
             <version>1.0.0</version>
         </dependency>
 
-        <dependency>
-            <groupId>com.jfeat</groupId>
-            <artifactId>crud-dev</artifactId>
-            <version>${crud-dev.version}</version>
-            <scope>provided</scope>
-        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
