@@ -47,21 +47,17 @@
             <version>1.0.1</version>
         </dependency>
 
-
         <!-- https://mvnrepository.com/artifact/cn.hutool/hutool-http -->
        <!-- <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-http</artifactId>
             <version>5.2.5</version>
         </dependency>-->
-
-
     </dependencies>
 
 
     <build>
         <plugins>
-
             <plugin>
                 <groupId>com.jfeat</groupId>
                 <artifactId>cg-maven-plugin</artifactId>

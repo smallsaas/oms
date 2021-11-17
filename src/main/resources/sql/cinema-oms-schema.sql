@@ -34,7 +34,7 @@ CREATE TABLE `ca_adverting_material` (
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
    `assistant_id` bigint(20) DEFAULT NULL COMMENT '店小二id',
    `assistant_business_id` bigint(20) DEFAULT NULL COMMENT '商务id',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `note` text COMMENT '说明 备注',
   PRIMARY KEY (`id`),
   UNIQUE (`org_id`, `name`),
@@ -63,7 +63,7 @@ CREATE TABLE `ca_adverting_plan` (
   `duration` smallint(6) DEFAULT NULL COMMENT '广告时长',
   `district` varchar(255) DEFAULT NULL COMMENT '已选区域',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `apply_time` datetime DEFAULT NULL COMMENT '申请时间',
   `note` text COMMENT '说明 备注',
   `status` varchar(50) NOT NULL COMMENT '广告计划状态（待审核、已审核、已下单、已拒绝）',
@@ -85,7 +85,7 @@ CREATE TABLE `ca_film` (
   `producer` varchar(255) DEFAULT NULL COMMENT '影片出品方',
   `film_code` varchar(50) DEFAULT NULL COMMENT '影片编号',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
   UNIQUE (`name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
@@ -104,7 +104,7 @@ CREATE TABLE `ca_film_schedule` (
   `film_end_time` datetime DEFAULT NULL COMMENT '播放结束时间',
   `status` varchar(50) DEFAULT NULL COMMENT '上映状态（TO_BE_RELEASE(未上映)，BEING_RELEASE(上映中)，ALREADY_RELEASED(下架)）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
@@ -132,7 +132,7 @@ CREATE TABLE `ca_order_task` (
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '子订单结案文件名称',
   `status` varchar(50)  NOT NULL COMMENT '订单状态（待投放、投放中、投放结束、已结案、已结算 ）',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `room_number` int(10) NULL DEFAULT 0 COMMENT '影厅数',
   `budget` decimal(10,2) DEFAULT NULL COMMENT '子订单预算',
   `reason` varchar(255) DEFAULT NULL COMMENT '拒绝原因',
@@ -152,7 +152,7 @@ CREATE TABLE `ca_order_task_history` (
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '执行人id',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `film_name` varchar(100) DEFAULT NULL COMMENT '影片名',
   `film_id` bigint(20) DEFAULT NULL COMMENT '影片id',
   `from_film_start_date` datetime DEFAULT NULL COMMENT '排期播放开始日期',
@@ -212,7 +212,7 @@ CREATE TABLE `ca_planning_order` (
   `advertiser_id` bigint(20) NOT NULL COMMENT '广告主id',
   `assistant_id` bigint(20) NOT NULL COMMENT '店小二id',
   `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   `report_file_url` varchar(255) DEFAULT NULL COMMENT '订单结案文件url',
   `report_file_name` varchar(255) DEFAULT NULL COMMENT '订单结案文件名称',
   `round` smallint(6) NULL DEFAULT NULL COMMENT '总场次',
@@ -307,7 +307,7 @@ CREATE TABLE `ca_task_file` (
   `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
   `file_name` varchar(255) DEFAULT NULL COMMENT '文件名称',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime NULL on update CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime NULL COMMENT '更新时间',
   `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除(0=正常，1=删除)',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -319,11 +319,7 @@ CREATE TABLE `ca_order_file` (
   `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
   `file_name` varchar(255) DEFAULT NULL COMMENT '文件名称',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime NULL on update CURRENT_TIMESTAMP COMMENT '更新时间',
+  `update_time` datetime NULL COMMENT '更新时间',
     `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '逻辑删除(0=正常，1=删除)',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-
-
-
