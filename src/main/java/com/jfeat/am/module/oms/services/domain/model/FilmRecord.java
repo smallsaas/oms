@@ -1,0 +1,10 @@
+package com.jfeat.am.module.oms.services.domain.model;
+
+import com.jfeat.am.module.oms.services.gen.persistence.model.Film;
+
+/**
+ * Created by Code generator on 2020-09-10
+ */
+public class FilmRecord extends Film {
+    
+}

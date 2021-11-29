@@ -1,0 +1,17 @@
+ package com.jfeat.am.module.oms.services.gen.crud.service;
+            import com.jfeat.crud.plus.CRUDServiceOnly;
+import com.jfeat.am.module.oms.services.gen.persistence.model.FilmSchedule;
+
+/**
+ * <p>
+ *  service interface
+ * </p>
+ *
+ * @author Code generator
+ * @since 2020-09-10
+ * Master: ${cfg.masterModel}
+  * Slave : ca_film_schedule
+  */
+public interface CRUDFilmScheduleService  extends CRUDServiceOnly<FilmSchedule> {
+
+}

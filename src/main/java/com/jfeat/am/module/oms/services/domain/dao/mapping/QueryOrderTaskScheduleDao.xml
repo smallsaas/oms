@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.services.domain.dao.QueryOrderTaskScheduleDao">
+    <sql id="Base_Column_List">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_order_task_schedule.id, ca_order_task_schedule.order_task_id AS orderTaskId, ca_order_task_schedule.film_name AS filmName, ca_order_task_schedule.status, ca_order_task_schedule.film_start_date AS filmStartDate, ca_order_task_schedule.film_end_date AS filmEndDate, ca_order_task_schedule.round, ca_order_task_schedule.room_number AS roomNumber, ca_order_task_schedule.cast_show_time AS castShowTime, ca_order_task_schedule.duration
+    </sql>
+
+
+    <select id="queryMasterModel" resultType="OrderTaskScheduleModel">
+       SELECT ca_order_task_schedule.*
+       FROM ca_order_task_schedule
+       WHERE ca_order_task_schedule.id=#{id}
+       GROUP BY ca_order_task_schedule.id
+    </select>
+
+
+    <select id="findOrderTaskSchedulePage" resultType="OrderTaskScheduleRecord" parameterType="OrderTaskScheduleRecord">
+        SELECT
+        <include refid="Base_Column_List"/>
+
+        FROM ca_order_task_schedule
+        WHERE 1=1
+        <if test="record.id != null and record.id>0 ">
+            AND ca_order_task_schedule.id LIKE CONCAT('%',#{record.id},'%')
+        </if>
+
+        <if test="record.orderTaskId != null and record.orderTaskId>0 ">
+            AND ca_order_task_schedule.order_task_id LIKE CONCAT('%',#{record.orderTaskId},'%')
+        </if>
+
+        <if test="record.filmName != null and record.filmName!= ''">
+            AND ca_order_task_schedule.film_name LIKE CONCAT('%',#{record.filmName},'%')
+        </if>
+        <if test="record.status != null and record.status!= ''">
+            AND ca_order_task_schedule.status LIKE CONCAT('%',#{record.status},'%')
+        </if>
+
+        <if test="record.filmStartDate != null and record.filmStartDate>0 ">
+            AND ca_order_task_schedule.film_start_date LIKE CONCAT('%',#{record.filmStartDate},'%')
+        </if>
+
+        <if test="record.filmEndDate != null and record.filmEndDate>0 ">
+            AND ca_order_task_schedule.film_end_date LIKE CONCAT('%',#{record.filmEndDate},'%')
+        </if>
+        <if test="record.round != null and record.round>0 ">
+            AND ca_order_task_schedule.round LIKE CONCAT('%',#{record.round},'%')
+        </if>
+
+        <if test="record.roomNumber != null and record.roomNumber>0 ">
+            AND ca_order_task_schedule.room_number LIKE CONCAT('%',#{record.roomNumber},'%')
+        </if>
+
+        <if test="record.castShowTime != null and record.castShowTime>0 ">
+            AND ca_order_task_schedule.cast_show_time LIKE CONCAT('%',#{record.castShowTime},'%')
+        </if>
+        <if test="record.duration != null and record.duration>0 ">
+            AND ca_order_task_schedule.duration LIKE CONCAT('%',#{record.duration},'%')
+        </if>
+        <if test="startTime != null">
+            <![CDATA[AND ca_order_task_schedule.start_time >= DATE(#{startTime})]]>
+        </if>
+        <if test="endTime != null">
+            <![CDATA[AND ca_order_task_schedule.end_time <= DATE(#{endTime)]]>
+        </if>
+        <!--
+    <if test="search != null and search != ''">
+        OR ca_order_task_schedule.name LIKE CONCAT('%',#{search},'%')
+    </if>
+    -->
+    </select>
+</mapper>

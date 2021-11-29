@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.services.gen.persistence.dao.OrderTaskHistoryMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.jfeat.am.module.oms.services.gen.persistence.model.OrderTaskHistory">
+        <id column="id" property="id" />
+        <result column="order_task_id" property="orderTaskId" />
+        <result column="operator" property="operator" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="film_name" property="filmName" />
+        <result column="film_id" property="filmId" />
+        <result column="from_film_start_date" property="fromFilmStartDate" />
+        <result column="from_film_end_date" property="fromFilmEndDate" />
+        <result column="to_film_start_date" property="toFilmStartDate" />
+        <result column="to_film_end_date" property="toFilmEndDate" />
+        <result column="from_duration" property="fromDuration" />
+        <result column="to_duration" property="toDuration" />
+        <result column="from_round" property="fromRound" />
+        <result column="to_round" property="toRound" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, order_task_id, operator, create_time, update_time, film_name, film_id, from_film_start_date, from_film_end_date, to_film_start_date, to_film_end_date, from_duration, to_duration, from_round, to_round
+    </sql>
+
+</mapper>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.services.domain.dao.QueryFilmScheduleDao">
+    <sql id="Base_Column_List">
+    ca_film_schedule.id, ca_film_schedule.film_id AS filmId, ca_film_schedule.film_name AS filmName, ca_film_schedule.manufacture_areas AS manufactureAreas, ca_film_schedule.producer, ca_film_schedule.film_start_time AS filmStartTime, ca_film_schedule.film_end_time AS filmEndTime, ca_film_schedule.status, ca_film_schedule.create_time AS createTime, ca_film_schedule.update_time AS updateTime,
+    </sql>
+
+    <sql id="QueryOwnedOrgIds">
+         SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
+         t_sys_org.right_num >= children.left_num and t_sys_org.id=#{record.orgId} order by t_sys_org.node_level ASC
+    </sql>
+
+    <select id="queryMasterModel" resultType="FilmScheduleModel">
+       SELECT ca_film_schedule.*
+       FROM ca_film_schedule
+       WHERE ca_film_schedule.id=#{id}
+       GROUP BY ca_film_schedule.id
+    </select>
+
+
+    <select id="findFilmSchedulePage" resultType="FilmScheduleRecord" parameterType="FilmScheduleRecord">
+        SELECT
+        <!--<include refid="Base_Column_List"/>-->
+        ca_film_schedule.*,
+        IFNULL( ca_film.cover,( SELECT t_config_field.`value` FROM t_config_field WHERE org_id = '100000000000000010' AND t_config_field.field = 'defaultImage' )) AS cover
+        FROM ca_film_schedule
+        LEFT JOIN
+        ca_film ON ca_film.name = ca_film_schedule.film_name
+        WHERE 1=1
+        <if test="record.id != null and record.id>0 ">
+            AND ca_film_schedule.id LIKE CONCAT('%',#{record.id},'%')
+        </if>
+
+        <if test="record.filmId != null and record.filmId>0 ">
+            AND ca_film_schedule.film_id LIKE CONCAT('%',#{record.filmId},'%')
+        </if>
+
+        <if test="record.filmName != null and record.filmName!= ''">
+            AND ca_film_schedule.film_name LIKE CONCAT('%',#{record.filmName},'%')
+        </if>
+
+        <if test="record.manufactureAreas != null and record.manufactureAreas!= ''">
+            AND ca_film_schedule.manufacture_areas LIKE CONCAT('%',#{record.manufactureAreas},'%')
+        </if>
+        <if test="record.producer != null and record.producer!= ''">
+            AND ca_film_schedule.producer LIKE CONCAT('%',#{record.producer},'%')
+        </if>
+
+        <if test="record.filmStartTime != null and record.filmStartTime>0 ">
+            AND ca_film_schedule.film_start_time LIKE CONCAT('%',#{record.filmStartTime},'%')
+        </if>
+
+        <if test="record.filmEndTime != null and record.filmEndTime>0 ">
+            AND ca_film_schedule.film_end_time LIKE CONCAT('%',#{record.filmEndTime},'%')
+        </if>
+        <if test="record.status != null and record.status!= ''">
+            AND ca_film_schedule.status LIKE CONCAT('%',#{record.status},'%')
+        </if>
+
+        <if test="record.createTime != null and record.createTime>0 ">
+            AND ca_film_schedule.create_time LIKE CONCAT('%',#{record.createTime},'%')
+        </if>
+
+        <if test="record.updateTime != null and record.updateTime>0 ">
+            AND ca_film_schedule.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+        </if>
+        <if test="startTime != null">
+            <![CDATA[AND ca_film_schedule.start_time >= DATE(#{startTime})]]>
+        </if>
+        <if test="endTime != null">
+            <![CDATA[AND ca_film_schedule.end_time <= DATE(#{endTime)]]>
+        </if>
+    <if test="search != null and search != ''">
+        AND (ca_film_schedule.film_name LIKE CONCAT('%',#{search},'%')
+        OR ca_film_schedule.film_start_time LIKE CONCAT('%',#{search},'%')
+        OR ca_film_schedule.manufacture_areas LIKE CONCAT('%',#{search},'%')
+        )
+    </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <!--<select id="queryDefaultImage" resultType="String">
+         select t_config_field.`value` from t_config_field  where org_id ='100000000000000010' and t_config_field.field='defaultImage'
+    </select>-->
+</mapper>

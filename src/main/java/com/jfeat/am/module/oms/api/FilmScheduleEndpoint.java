@@ -1,0 +1,204 @@
+package com.jfeat.am.module.oms.api;
+
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.jfeat.am.module.oms.api.permission.FilmSchedulePermission;
+import com.jfeat.am.module.oms.services.biz.query.FilmScheduleRequest;
+import com.jfeat.am.module.oms.services.gen.persistence.dao.FilmMapper;
+import com.jfeat.am.module.oms.services.gen.persistence.dao.FilmScheduleMapper;
+import com.jfeat.am.module.oms.services.gen.persistence.model.Film;
+import com.jfeat.am.module.oms.services.domain.dao.QueryFilmScheduleDao;
+import com.jfeat.am.module.oms.services.domain.model.FilmScheduleRecord;
+import com.jfeat.am.module.oms.services.domain.service.FilmScheduleService;
+import com.jfeat.am.module.oms.services.gen.persistence.model.FilmSchedule;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.web.bind.annotation.GetMapping;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.dao.DuplicateKeyException;
+import com.jfeat.crud.base.tips.SuccessTip;
+import com.jfeat.crud.base.tips.Tip;
+import com.jfeat.am.module.log.annotation.BusinessLog;
+import com.jfeat.crud.base.exception.BusinessCode;
+import com.jfeat.crud.base.exception.BusinessException;
+import com.jfeat.am.common.annotation.Permission;
+
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
+import java.util.Date;
+// ca_film_schedule
+// serviceOnly
+// false
+// ${cfg.slave1}
+
+/**
+ * <p>
+ * api
+ * </p>
+ *
+ * @author Code generator
+ * @since 2020-09-10
+ */
+@RestController
+
+@Api("FilmSchedule")
+@RequestMapping("/api/oms/filmSchedule/filmSchedules")
+public class FilmScheduleEndpoint {
+
+
+    @Resource
+    FilmScheduleService filmScheduleService;
+
+    @Resource
+    QueryFilmScheduleDao queryFilmScheduleDao;
+
+    @Resource
+    FilmScheduleMapper filmScheduleMapper;
+
+    @Resource
+    FilmMapper filmMapper;
+
+    @BusinessLog(name = "FilmSchedule", value = "create FilmSchedule")
+    @Permission(FilmSchedulePermission.FILMSCHEDULE_NEW)
+    @PostMapping
+    @ApiOperation(value = "新建 FilmSchedule", response = FilmSchedule.class)
+    public Tip createFilmSchedule(@RequestBody FilmSchedule entity) {
+
+        Integer affected = 0;
+        try {
+            affected = filmScheduleService.createMaster(entity);
+
+        } catch (DuplicateKeyException e) {
+            throw new BusinessException(BusinessCode.DuplicateKey);
+        }
+
+        return SuccessTip.create(affected);
+    }
+
+    @Permission(FilmSchedulePermission.FILMSCHEDULE_VIEW)
+    @GetMapping("/{id}")
+    @ApiOperation(value = "查看 FilmSchedule", response = FilmSchedule.class)
+    public Tip getFilmSchedule(@PathVariable Long id) {
+        return SuccessTip.create(filmScheduleService.queryMasterModel(queryFilmScheduleDao, id));
+    }
+
+    @BusinessLog(name = "FilmSchedule", value = "update FilmSchedule")
+    @Permission(FilmSchedulePermission.FILMSCHEDULE_EDIT)
+    @PutMapping("/{id}")
+    @ApiOperation(value = "修改 FilmSchedule", response = FilmSchedule.class)
+    public Tip updateFilmSchedule(@PathVariable Long id, @RequestBody FilmScheduleRequest entity) {
+
+        int affected = 0;
+
+        entity.setId(id);
+        Film selectedFilm = filmMapper.selectOne(new QueryWrapper<Film>().eq(Film.NAME, entity.getFilmName()));
+
+        if(selectedFilm == null){
+            //throw new BusinessException(BusinessCode.CodeBase, "影片不存在!");
+            Film newFilm = new Film();
+            newFilm.setProducer(entity.getProducer());
+            newFilm.setName(entity.getFilmName());
+            newFilm.setCover(entity.getCover());
+            newFilm.setManufactureAreas(entity.getManufactureAreas());
+            affected += filmMapper.insert(newFilm);
+        }else {
+            selectedFilm.setCover(entity.getCover());
+            affected += filmMapper.updateById(selectedFilm);
+        }
+
+        affected += filmScheduleMapper.updateById(entity);
+
+        return SuccessTip.create(affected);
+    }
+
+    @BusinessLog(name = "FilmSchedule", value = "delete FilmSchedule")
+    @Permission(FilmSchedulePermission.FILMSCHEDULE_DELETE)
+    @DeleteMapping("/{id}")
+    @ApiOperation("删除 FilmSchedule")
+    public Tip deleteFilmSchedule(@PathVariable Long id) {
+        return SuccessTip.create(filmScheduleService.deleteMaster(id));
+    }
+
+    @Permission(FilmSchedulePermission.FILMSCHEDULE_VIEW)
+    @ApiOperation(value = "FilmSchedule 列表信息", response = FilmScheduleRecord.class)
+    @GetMapping
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "pageNum", dataType = "Integer"),
+            @ApiImplicitParam(name = "pageSize", dataType = "Integer"),
+            @ApiImplicitParam(name = "search", dataType = "String"),
+            @ApiImplicitParam(name = "id", dataType = "Long"),
+            @ApiImplicitParam(name = "orgId", dataType = "Long"),
+            @ApiImplicitParam(name = "orgTag", dataType = "String"),
+            @ApiImplicitParam(name = "filmId", dataType = "Long"),
+            @ApiImplicitParam(name = "filmName", dataType = "String"),
+            @ApiImplicitParam(name = "manufactureAreas", dataType = "String"),
+            @ApiImplicitParam(name = "producer", dataType = "String"),
+            @ApiImplicitParam(name = "filmStartTime", dataType = "Date"),
+            @ApiImplicitParam(name = "filmEndTime", dataType = "Date"),
+            @ApiImplicitParam(name = "status", dataType = "String"),
+            @ApiImplicitParam(name = "createdTime", dataType = "Date"),
+            @ApiImplicitParam(name = "updateTime", dataType = "Date"),
+            @ApiImplicitParam(name = "orderBy", dataType = "String"),
+            @ApiImplicitParam(name = "sort", dataType = "String")
+    })
+    public Tip queryFilmSchedules(Page<FilmScheduleRecord> page,
+                                  @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
+                                  @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
+                                  @RequestParam(name = "search", required = false) String search,
+                                  @RequestParam(name = "id", required = false) Long id,
+                                  @RequestParam(name = "filmId", required = false) Long filmId,
+                                  @RequestParam(name = "filmName", required = false) String filmName,
+                                  @RequestParam(name = "manufactureAreas", required = false) String manufactureAreas,
+                                  @RequestParam(name = "producer", required = false) String producer,
+                                  @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+                                  @RequestParam(name = "filmStartTime", required = false) Date filmStartTime,
+                                  @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+                                  @RequestParam(name = "filmEndTime", required = false) Date filmEndTime,
+                                  @RequestParam(name = "status", required = false) String status,
+                                  @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+                                  @RequestParam(name = "createdTime", required = false) Date createTime,
+                                  @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+                                  @RequestParam(name = "updateTime", required = false) Date updateTime,
+                                  @RequestParam(name = "orderBy", required = false) String orderBy,
+                                  @RequestParam(name = "sort", required = false) String sort) {
+        if (orderBy != null && orderBy.length() > 0) {
+            if (sort != null && sort.length() > 0) {
+                String pattern = "(ASC|DESC|asc|desc)";
+                if (!sort.matches(pattern)) {
+                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");//此处异常类型根据实际情况而定
+                }
+            } else {
+                sort = "ASC";
+            }
+            orderBy = "`" + orderBy + "`" + " " + sort;
+        }
+        page.setCurrent(pageNum);
+        page.setSize(pageSize);
+
+        FilmScheduleRecord record = new FilmScheduleRecord();
+        record.setId(id);
+        record.setFilmId(filmId);
+        record.setFilmName(filmName);
+        record.setManufactureAreas(manufactureAreas);
+        record.setProducer(producer);
+        record.setFilmStartTime(filmStartTime);
+        record.setFilmEndTime(filmEndTime);
+        record.setStatus(status);
+        record.setCreateTime(createTime);
+        record.setUpdateTime(updateTime);
+        page.setRecords(queryFilmScheduleDao.findFilmSchedulePage(page, record, search, orderBy, null, null));
+
+        return SuccessTip.create(page);
+    }
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.services.gen.persistence.dao.OrderTaskMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.jfeat.am.module.oms.services.gen.persistence.model.OrderTask">
+        <id column="id" property="id" />
+        <result column="org_id" property="orgId" />
+        <result column="org_tag" property="orgTag" />
+        <result column="advertiser_id" property="advertiserId"/>
+        <result column="assistant_id" property="assistantId"/>
+        <result column="planning_order_id" property="planningOrderId" />
+        <result column="plan_id" property="planId" />
+        <result column="task_number" property="taskNumber" />
+        <result column="cinema_id" property="cinemaId" />
+        <result column="film_id" property="filmId"/>
+        <result column="release_type" property="releaseType"/>
+        <result column="budget" property="budget"/>
+        <result column="round" property="round"/>
+        <result column="room_number" property="roomNumber"/>
+        <result column="time_slot" property="timeSlot"/>
+        <result column="film_start_date" property="filmStartDate"/>
+        <result column="film_end_date" property="filmEndDate"/>
+        <result column="report_file_name" property="reportFileName"/>
+        <result column="report_file_url" property="reportFileUrl"/>
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="reason" property="reason" />
+        <result column="start_alarm" property="startAlarm" />
+        <result column="end_alarm" property="endAlarm" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, org_id, org_tag, advertiser_id, assistant_id, plan_id, planning_order_id, task_number, report_file_url, report_file_name
+        cinema_id, budget, round, time_slot, room_number, film_start_date, film_end_date, status,create_time,update_time,reason,start_alarm, endAlarm
+    </sql>
+
+</mapper>

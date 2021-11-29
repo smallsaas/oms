@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.services.domain.dao.QueryOrderTaskHistoryDao">
+    <sql id="Base_Column_List">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ca_order_task_history.id, ca_order_task_history.order_task_id AS orderTaskId, ca_order_task_history.operator, ca_order_task_history.create_time AS createTime, ca_order_task_history.update_time AS updateTime, ca_order_task_history.film_name AS filmName, ca_order_task_history.film_id AS filmId, ca_order_task_history.from_film_start_date AS fromFilmStartDate, ca_order_task_history.from_film_end_date AS fromFilmEndDate, ca_order_task_history.to_film_start_date AS toFilmStartDate, ca_order_task_history.to_film_end_date AS toFilmEndDate, ca_order_task_history.from_duration AS fromDuration, ca_order_task_history.to_duration AS toDuration, ca_order_task_history.from_round AS fromRound, ca_order_task_history.to_round AS toRound
+    </sql>
+
+
+    <select id="queryMasterModel" resultType="OrderTaskHistoryModel">
+       SELECT ca_order_task_history.*
+       FROM ca_order_task_history
+       WHERE ca_order_task_history.id=#{id}
+       GROUP BY ca_order_task_history.id
+    </select>
+
+
+    <select id="findOrderTaskHistoryPage" resultType="OrderTaskHistoryRecord" parameterType="OrderTaskHistoryRecord">
+        SELECT
+        <include refid="Base_Column_List"/>
+
+        FROM ca_order_task_history
+        WHERE 1=1
+        <if test="record.id != null and record.id>0 ">
+            AND ca_order_task_history.id LIKE CONCAT('%',#{record.id},'%')
+        </if>
+
+        <if test="record.orderTaskId != null and record.orderTaskId>0 ">
+            AND ca_order_task_history.order_task_id LIKE CONCAT('%',#{record.orderTaskId},'%')
+        </if>
+        <if test="record.operator != null and record.operator>0 ">
+            AND ca_order_task_history.operator LIKE CONCAT('%',#{record.operator},'%')
+        </if>
+
+        <if test="record.createTime != null and record.createTime>0 ">
+            AND ca_order_task_history.create_time LIKE CONCAT('%',#{record.createTime},'%')
+        </if>
+
+        <if test="record.updateTime != null and record.updateTime>0 ">
+            AND ca_order_task_history.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+        </if>
+
+        <if test="record.filmName != null and record.filmName!= ''">
+            AND ca_order_task_history.film_name LIKE CONCAT('%',#{record.filmName},'%')
+        </if>
+
+        <if test="record.filmId != null and record.filmId>0 ">
+            AND ca_order_task_history.film_id LIKE CONCAT('%',#{record.filmId},'%')
+        </if>
+
+        <if test="record.fromFilmStartDate != null and record.fromFilmStartDate>0 ">
+            AND ca_order_task_history.from_film_start_date LIKE CONCAT('%',#{record.fromFilmStartDate},'%')
+        </if>
+
+        <if test="record.fromFilmEndDate != null and record.fromFilmEndDate>0 ">
+            AND ca_order_task_history.from_film_end_date LIKE CONCAT('%',#{record.fromFilmEndDate},'%')
+        </if>
+
+        <if test="record.toFilmStartDate != null and record.toFilmStartDate>0 ">
+            AND ca_order_task_history.to_film_start_date LIKE CONCAT('%',#{record.toFilmStartDate},'%')
+        </if>
+
+        <if test="record.toFilmEndDate != null and record.toFilmEndDate>0 ">
+            AND ca_order_task_history.to_film_end_date LIKE CONCAT('%',#{record.toFilmEndDate},'%')
+        </if>
+
+        <if test="record.fromDuration != null and record.fromDuration>0 ">
+            AND ca_order_task_history.from_duration LIKE CONCAT('%',#{record.fromDuration},'%')
+        </if>
+
+        <if test="record.toDuration != null and record.toDuration>0 ">
+            AND ca_order_task_history.to_duration LIKE CONCAT('%',#{record.toDuration},'%')
+        </if>
+
+        <if test="record.fromRound != null and record.fromRound>0 ">
+            AND ca_order_task_history.from_round LIKE CONCAT('%',#{record.fromRound},'%')
+        </if>
+
+        <if test="record.toRound != null and record.toRound>0 ">
+            AND ca_order_task_history.to_round LIKE CONCAT('%',#{record.toRound},'%')
+        </if>
+        <if test="startTime != null">
+            <![CDATA[AND ca_order_task_history.start_time >= DATE(#{startTime})]]>
+        </if>
+        <if test="endTime != null">
+            <![CDATA[AND ca_order_task_history.end_time <= DATE(#{endTime)]]>
+        </if>
+        <!--
+    <if test="search != null and search != ''">
+        OR ca_order_task_history.name LIKE CONCAT('%',#{search},'%')
+    </if>
+    -->
+        ORDER BY create_time DESC
+    </select>
+</mapper>
