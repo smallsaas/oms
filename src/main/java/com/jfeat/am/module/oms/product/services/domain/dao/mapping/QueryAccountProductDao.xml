@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.product.services.domain.dao.QueryAccountProductDao">
+    <sql id="Base_Column_List">
+        t_account_product
+        .
+        id
+        , t_account_product.name, t_account_product.goods_id AS goodsId, t_account_product.product_id AS productId, t_account_product.monthly_fee AS monthlyFee, t_account_product.full_name AS fullName, t_account_product.appid, t_account_product.org_id AS orgId
+        ,t_account_product.icon,t_account_product.colour
+        ,t_account_product.flow,t_account_product.url
+        ,t_account_product.on_sale as onSale
+    </sql>
+
+    <sql id="QueryOwnedOrgIds">
+        SELECT children.id
+        FROM t_sys_org,
+             t_sys_org as children
+        WHERE t_sys_org.left_num &lt;= children.left_num
+          AND t_sys_org.right_num >= children.left_num
+          and t_sys_org.id = #{record.orgId}
+        order by t_sys_org.node_level ASC
+    </sql>
+
+
+    <select id="queryMasterModel" resultType="AccountProductModel">
+        SELECT t_account_product.*
+        FROM t_account_product
+        WHERE t_account_product.id = #{id}
+        GROUP BY t_account_product.id
+    </select>
+
+
+    <select id="findAccountProductPage" resultType="AccountProductRecord" parameterType="AccountProductRecord">
+        SELECT
+        <include refid="Base_Column_List"/>
+
+
+        FROM t_account_product
+
+
+<!--        <if test="record.orgId > 0">-->
+<!--            ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds-->
+<!--        </if>-->
+
+        WHERE 1=1
+<!--        <if test="record.orgId > 0">-->
+<!--            AND t_account_product.org_id = ownedOrgIds.id-->
+<!--        </if>-->
+
+
+        <if test="record.id != null and record.id>0 ">
+            AND t_account_product.id LIKE CONCAT('%',#{record.id},'%')
+        </if>
+        <if test="record.name != null and record.name!= ''">
+            AND t_account_product.name LIKE CONCAT('%',#{record.name},'%')
+        </if>
+
+
+        <if test="record.goodsId != null and record.goodsId>0 ">
+            AND t_account_product.goods_id LIKE CONCAT('%',#{record.goodsId},'%')
+        </if>
+
+
+        <if test="record.productId != null and record.productId>0 ">
+            AND t_account_product.product_id LIKE CONCAT('%',#{record.productId},'%')
+        </if>
+
+
+        <if test="record.monthlyFee != null and record.monthlyFee>0 ">
+            AND t_account_product.monthly_fee LIKE CONCAT('%',#{record.monthlyFee},'%')
+        </if>
+
+
+        <if test="record.fullName != null and record.fullName!= ''">
+            AND t_account_product.full_name LIKE CONCAT('%',#{record.fullName},'%')
+        </if>
+        <if test="record.appid != null and record.appid!= ''">
+            AND t_account_product.appid = #{record.appid}
+        </if>
+
+
+<!--        <if test="record.orgId != null and record.orgId>0 ">-->
+<!--            AND t_account_product.org_id IN (<include refid="QueryOwnedOrgIds"/>)-->
+<!--        </if>-->
+
+        <if test="startTime != null">
+            <![CDATA[AND t_account_product.start_time >= DATE(#{startTime})]]>
+        </if>
+        <if test="endTime != null">
+            <![CDATA[AND t_account_product.end_time <= DATE(#{endTime}]]>
+        </if>
+        <!--
+    <if test="search != null and search != ''">
+        OR t_account_product.name LIKE CONCAT('%',#{search},'%')
+    </if>
+    -->
+            and on_sale = 1
+            order by t_account_product.monthly_fee
+    </select>
+</mapper>

@@ -26,7 +26,7 @@ import java.util.Date;
 @TableName("ca_order_task")
 public class OrderTask extends Model<OrderTask> {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
@@ -57,31 +57,10 @@ public class OrderTask extends Model<OrderTask> {
     private Long planningOrderId;
 
     /**
-     * 广告计划id
-     */
-    private Long planId;
-
-    /**
      * 子订单编号
      */
     @NotNull
     private String taskNumber;
-
-    /**
-     * 电影id
-     */
-    private Long filmId;
-
-    /**
-     * 投放类型，贴片、按场次
-     */
-    private String releaseType;
-
-    @JsonFormat(pattern="yyyy-MM-dd")
-    private Date filmStartDate;
-
-    @JsonFormat(pattern="yyyy-MM-dd")
-    private Date filmEndDate;
 
     /**
      * 影院id
@@ -126,7 +105,7 @@ public class OrderTask extends Model<OrderTask> {
     /**
      * 订单创建日期
      */
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     /**
@@ -146,7 +125,6 @@ public class OrderTask extends Model<OrderTask> {
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
-
 
     public static final String ID = "id";
 

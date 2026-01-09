@@ -1,15 +1,13 @@
 package com.jfeat.am.module.oms.api;
 
-
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.jfeat.am.common.annotation.Permission;
-import com.jfeat.am.module.oms.api.permission.OrderTaskHistoryPermission;
+
 import com.jfeat.am.module.oms.services.domain.dao.QueryOrderTaskHistoryDao;
 import com.jfeat.am.module.oms.services.domain.model.OrderTaskHistoryRecord;
 import com.jfeat.am.module.oms.services.domain.service.OrderTaskHistoryService;
 import com.jfeat.am.module.oms.services.gen.persistence.dao.OrderTaskHistoryMapper;
 import com.jfeat.am.module.oms.services.gen.persistence.model.OrderTaskHistory;
-import com.jfeat.am.module.log.annotation.BusinessLog;
+
 import com.jfeat.crud.base.exception.BusinessCode;
 import com.jfeat.crud.base.exception.BusinessException;
 import com.jfeat.crud.base.tips.SuccessTip;
@@ -39,7 +37,6 @@ import java.util.Date;
 @RequestMapping("/api/oms/orderTaskHistory/orderTaskHistories")
 public class OrderTaskHistoryEndpoint {
 
-
     @Resource
     OrderTaskHistoryService orderTaskHistoryService;
 
@@ -49,8 +46,8 @@ public class OrderTaskHistoryEndpoint {
     @Resource
     OrderTaskHistoryMapper orderTaskHistoryMapper;
 
-    @BusinessLog(name = "OrderTaskHistory", value = "create OrderTaskHistory")
-    @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_NEW)
+    // @BusinessLog(name = "OrderTaskHistory", value = "create OrderTaskHistory")
+    // @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_NEW)
     @PostMapping
     @ApiOperation(value = "新建 OrderTaskHistory", response = OrderTaskHistory.class)
     public Tip createOrderTaskHistory(@RequestBody OrderTaskHistory entity) {
@@ -66,31 +63,37 @@ public class OrderTaskHistoryEndpoint {
         return SuccessTip.create(affected);
     }
 
-    @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_VIEW)
+    // @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_VIEW)
     @GetMapping("/{id}")
     @ApiOperation(value = "查看 OrderTaskHistory", response = OrderTaskHistory.class)
     public Tip getOrderTaskHistory(@PathVariable Long id) {
         return SuccessTip.create(orderTaskHistoryService.queryMasterModel(queryOrderTaskHistoryDao, id));
     }
 
-   /* @BusinessLog(name = "OrderTaskHistory", value = "update OrderTaskHistory")
-    @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_EDIT)
-    @PutMapping("/{id}")
-    @ApiOperation(value = "修改 OrderTaskHistory", response = OrderTaskHistory.class)
-    public Tip updateOrderTaskHistory(@PathVariable Long id, @RequestBody OrderTaskHistory entity) {
-        entity.setId(id);
-        return SuccessTip.create(orderTaskHistoryMapper.updateById(entity));
-    }*/
+    /*
+     * @BusinessLog(name = "OrderTaskHistory", value = "update OrderTaskHistory")
+     * // @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_EDIT)
+     * 
+     * @PutMapping("/{id}")
+     * 
+     * @ApiOperation(value = "修改 OrderTaskHistory", response =
+     * OrderTaskHistory.class)
+     * public Tip updateOrderTaskHistory(@PathVariable Long id, @RequestBody
+     * OrderTaskHistory entity) {
+     * entity.setId(id);
+     * return SuccessTip.create(orderTaskHistoryMapper.updateById(entity));
+     * }
+     */
 
-    @BusinessLog(name = "OrderTaskHistory", value = "delete OrderTaskHistory")
-    @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_DELETE)
+    // @BusinessLog(name = "OrderTaskHistory", value = "delete OrderTaskHistory")
+    // @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_DELETE)
     @DeleteMapping("/{id}")
     @ApiOperation("删除 OrderTaskHistory")
     public Tip deleteOrderTaskHistory(@PathVariable Long id) {
         return SuccessTip.create(orderTaskHistoryService.deleteMaster(id));
     }
 
-    @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_VIEW)
+    // @Permission(OrderTaskHistoryPermission.ORDERTASKHISTORY_VIEW)
     @ApiOperation(value = "OrderTaskHistory 列表信息", response = OrderTaskHistoryRecord.class)
     @GetMapping
     @ApiImplicitParams({
@@ -116,37 +119,31 @@ public class OrderTaskHistoryEndpoint {
             @ApiImplicitParam(name = "sort", dataType = "String")
     })
     public Tip queryOrderTaskHistoryies(Page<OrderTaskHistoryRecord> page,
-                                        @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
-                                        @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
-                                        @RequestParam(name = "search", required = false) String search,
-                                        @RequestParam(name = "id", required = false) Long id,
-                                        @RequestParam(name = "orderTaskId", required = false) Long orderTaskId,
-                                        @RequestParam(name = "operator", required = false) Long operator,
-                                        @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "createdTime", required = false) Date createTime,
-                                        @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "updateTime", required = false) Date updateTime,
-                                        @RequestParam(name = "filmName", required = false) String filmName,
-                                        @RequestParam(name = "filmId", required = false) Long filmId,
-                                        @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "fromFilmStartDate", required = false) Date fromFilmStartDate,
-                                        @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "fromFilmEndDate", required = false) Date fromFilmEndDate,
-                                        @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "toFilmStartDate", required = false) Date toFilmStartDate,
-                                        @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-                                        @RequestParam(name = "toFilmEndDate", required = false) Date toFilmEndDate,
-                                        @RequestParam(name = "fromDuration", required = false) Integer fromDuration,
-                                        @RequestParam(name = "toDuration", required = false) Integer toDuration,
-                                        @RequestParam(name = "fromRound", required = false) Integer fromRound,
-                                        @RequestParam(name = "toRound", required = false) Integer toRound,
-                                        @RequestParam(name = "orderBy", required = false) String orderBy,
-                                        @RequestParam(name = "sort", required = false) String sort) {
+            @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "search", required = false) String search,
+            @RequestParam(name = "id", required = false) Long id,
+            @RequestParam(name = "orderTaskId", required = false) Long orderTaskId,
+            @RequestParam(name = "operator", required = false) Long operator,
+            @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") @RequestParam(name = "createdTime", required = false) Date createTime,
+            @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") @RequestParam(name = "updateTime", required = false) Date updateTime,
+            @RequestParam(name = "filmName", required = false) String filmName,
+            @RequestParam(name = "filmId", required = false) Long filmId,
+            @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") @RequestParam(name = "fromFilmStartDate", required = false) Date fromFilmStartDate,
+            @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") @RequestParam(name = "fromFilmEndDate", required = false) Date fromFilmEndDate,
+            @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") @RequestParam(name = "toFilmStartDate", required = false) Date toFilmStartDate,
+            @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") @RequestParam(name = "toFilmEndDate", required = false) Date toFilmEndDate,
+            @RequestParam(name = "fromDuration", required = false) Integer fromDuration,
+            @RequestParam(name = "toDuration", required = false) Integer toDuration,
+            @RequestParam(name = "fromRound", required = false) Integer fromRound,
+            @RequestParam(name = "toRound", required = false) Integer toRound,
+            @RequestParam(name = "orderBy", required = false) String orderBy,
+            @RequestParam(name = "sort", required = false) String sort) {
         if (orderBy != null && orderBy.length() > 0) {
             if (sort != null && sort.length() > 0) {
                 String pattern = "(ASC|DESC|asc|desc)";
                 if (!sort.matches(pattern)) {
-                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");//此处异常类型根据实际情况而定
+                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");// 此处异常类型根据实际情况而定
                 }
             } else {
                 sort = "ASC";

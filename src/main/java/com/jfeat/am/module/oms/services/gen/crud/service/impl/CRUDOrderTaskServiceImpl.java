@@ -1,15 +1,13 @@
 package com.jfeat.am.module.oms.services.gen.crud.service.impl;
 // ServiceImpl start
 
-
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.jfeat.am.module.oms.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.oms.services.gen.crud.service.CRUDOrderTaskService;
 import com.jfeat.crud.plus.FIELD;
 import com.jfeat.am.module.oms.services.gen.persistence.model.OrderTask;
 import com.jfeat.am.module.oms.services.gen.persistence.dao.OrderTaskMapper;
-import com.jfeat.am.module.oms.services.gen.persistence.dao.OrderTaskScheduleMapper;
-import com.jfeat.am.module.oms.services.gen.persistence.model.OrderTaskSchedule;
+
 import com.jfeat.am.module.oms.services.gen.persistence.dao.OrderTaskHistoryMapper;
 import com.jfeat.am.module.oms.services.gen.persistence.model.OrderTaskHistory;
 import org.springframework.stereotype.Service;
@@ -31,12 +29,11 @@ import com.jfeat.crud.plus.impl.CRUDServiceOverModelImpl;
  */
 
 @Service
-public class CRUDOrderTaskServiceImpl extends CRUDServiceOverModelImpl<OrderTask, OrderTaskModel> implements CRUDOrderTaskService {
-
+public class CRUDOrderTaskServiceImpl extends CRUDServiceOverModelImpl<OrderTask, OrderTaskModel>
+        implements CRUDOrderTaskService {
 
     @Resource
     protected OrderTaskMapper orderTaskMapper;
-
 
     @Override
     protected BaseMapper<OrderTask> getMasterMapper() {
@@ -53,42 +50,23 @@ public class CRUDOrderTaskServiceImpl extends CRUDServiceOverModelImpl<OrderTask
         return OrderTaskModel.class;
     }
 
-
-    @Resource
-    private OrderTaskScheduleMapper orderTaskScheduleMapper;
-    private final static String orderTaskScheduleFieldName = "order_task_id";
-
-    private final static String orderTaskScheduleKeyName = "orderTaskSchedules";
-
-
     @Resource
     private OrderTaskHistoryMapper orderTaskHistoryMapper;
     private final static String orderTaskHistoryFieldName = "order_task_id";
 
     private final static String orderTaskHistoryKeyName = "orderTaskHistorys";
 
-
     @Override
     protected String[] slaveFieldNames() {
-        return new String[]{
-                orderTaskScheduleKeyName
-
-                , orderTaskHistoryKeyName
+        return new String[] {
+                orderTaskHistoryKeyName
 
         };
     }
 
     @Override
     protected FIELD onSlaveFieldItem(String field) {
-        if (field.compareTo(orderTaskScheduleKeyName) == 0) {
-            FIELD _field = new FIELD();
-            _field.setItemKeyName(field);
-            _field.setItemFieldName(orderTaskScheduleFieldName);
-            _field.setItemClassName(OrderTaskSchedule.class);
-            _field.setItemMapper(orderTaskScheduleMapper);
-
-            return _field;
-        } else if (field.compareTo(orderTaskHistoryKeyName) == 0) {
+        if (field.compareTo(orderTaskHistoryKeyName) == 0) {
             FIELD _field = new FIELD();
             _field.setItemKeyName(field);
             _field.setItemFieldName(orderTaskHistoryFieldName);
@@ -101,10 +79,9 @@ public class CRUDOrderTaskServiceImpl extends CRUDServiceOverModelImpl<OrderTask
         throw new BusinessException(BusinessCode.BadRequest);
     }
 
-
     @Override
     protected String[] childFieldNames() {
-        return new String[]{
+        return new String[] {
         };
     }
 
@@ -114,7 +91,4 @@ public class CRUDOrderTaskServiceImpl extends CRUDServiceOverModelImpl<OrderTask
         throw new BusinessException(BusinessCode.BadRequest);
     }
 
-
 }
-
-

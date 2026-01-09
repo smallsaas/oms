@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.jfeat.am.module.oms.product.services.gen.persistence.dao.AccountOrderMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.jfeat.am.module.oms.product.services.gen.persistence.model.AccountOrder">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="org_id" property="orgId"/>
+        <result column="order_id" property="orderId"/>
+        <result column="order_number" property="orderNumber"/>
+        <result column="price" property="price"/>
+        <result column="deal_price" property="dealPrice"/>
+        <result column="coins" property="coins"/>
+        <result column="profit" property="profit"/>
+        <result column="type" property="type"/>
+        <result column="agent_id" property="agentId"/>
+        <result column="settlement" property="settlement"/>
+        <result column="settlement_price" property="settlementPrice"/>
+    </resultMap>
+
+    <sql id="QueryOwnedOrgIds">
+        SELECT children.id FROM t_sys_org, t_sys_org as children WHERE t_sys_org.left_num &lt;= children.left_num AND
+            t_sys_org.right_num >= children.left_num and t_sys_org.id=#{orgId} order by t_sys_org.node_level ASC
+    </sql>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        t_account_order
+        .
+        id
+        , t_account_order.user_id as userId, t_account_order.org_id as orgId
+        , t_account_order.order_id as orderId, t_account_order.order_number as orderNumber, t_account_order.price
+        , t_account_order.deal_price as dealPrice, t_account_order.coins, t_account_order.profit,t_account_order.type
+        ,t_account_order.agent_id as agentId
+        ,t_account_order.settlement as settlement
+        ,t_account_order.settlement_price as settlementPrice
+        ,t_account_order.settlement_time as settlementTime
+        ,t_account_order.product_name as productName
+        ,t_account_order.order_time as orderTime
+        ,t_account_order.appid as appid
+        ,t_account_order.status as status
+        ,t_account_order.goods_id as goodsId
+        ,t_account_order.product_id as productId
+        ,t_account_order.status_describe as statusDescribe
+        ,t_account_order.reference as reference
+        ,t_account_order.pre_storage_price as preStoragePrice
+    </sql>
+
+    <select id="queryThisAgentOrderPage" resultType="AccountOrderRecord">
+        select <include refid="Base_Column_List"/>,t_saas_agent.name as 'agentName'
+        from t_account_order
+        left join t_saas_agent on t_saas_agent.id = t_account_order.agent_id
+        <if test="orgId > 0">
+            ,(<include refid="QueryOwnedOrgIds"></include>) AS ownedOrgIds
+        </if>
+        where 1=1
+        <if test="orgId > 0">
+            AND t_account_order.org_id = ownedOrgIds.id
+        </if>
+        <if test="appid!=null and appid!=''">
+            AND t_account_order.appid = #{appid}
+        </if>
+    </select>
+
+    <select id="queryThisAgentOrderPageSettlement" resultType="AccountOrderRecord">
+        select sett.settlement_amount as 'settlementPrice',
+               sett.agent_id as 'agentId',
+               sett.settlement_time as 'settlementTime',
+               item.type as 'type',
+               item.order_price as 'dealPrice',
+               t_account_order.order_number as 'orderNumber',
+                t_account_order.product_name as 'productName'
+        from t_saas_agent_settlement sett
+          left join t_account_order_item item on item.id = sett.order_item_id
+          left join t_account_order on t_account_order.id = sett.order_id
+        where sett.agent_id = #{agentId}
+
+    </select>
+
+    <select id="queryProductCountByAgentId" resultType="AccountOrderRecord">
+        select count(t_account_order.id) as count,t_account_order.product_name as productName
+        from t_account_order
+        where t_account_order.agent_id = #{agentId}
+        <![CDATA[AND t_account_order.order_time >= DATE(#{startTime}) ]]>
+        <![CDATA[ AND t_account_order.order_time < DATE(#{endTime}) ]]>
+        and t_account_order.appid = #{appid}
+        AND t_account_order.product_name is not null
+        group by t_account_order.product_name
+        order by count
+    </select>
+
+    <select id="queryOrderDetail" resultType="AccountOrderRecord">
+        select <include refid="Base_Column_List"/>
+               ,t_saas_agent.name as 'agentName'
+               ,t_account_product.monthly_fee as monthlyFee
+        from t_account_order left join t_saas_agent on t_saas_agent.vendor_code = t_account_order.vendor_code
+        left join t_account_product on t_account_product.id = t_account_order.product_id
+        where t_account_order.id = #{id}
+    </select>
+
+</mapper>
