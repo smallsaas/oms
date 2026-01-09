@@ -22,12 +22,13 @@ import java.io.Serializable;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("ca_order_operate_log")
+@TableName("t_oms_order_operate_log")
 public class OrderOperateLog extends Model<OrderOperateLog> {
 
     private static final long serialVersionUID = 1L;
 
-    public OrderOperateLog() {}
+    public OrderOperateLog() {
+    }
 
     public OrderOperateLog(Long orderId, Long operator, String status, String note) {
         this.orderId = orderId;

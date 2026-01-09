@@ -25,7 +25,7 @@ import java.util.Date;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("ca_planning_order")
+@TableName("t_oms_planning_order")
 public class PlanningOrder extends Model<PlanningOrder> {
 
     private static final long serialVersionUID = 1L;

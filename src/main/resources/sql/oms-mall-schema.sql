@@ -1,5 +1,5 @@
-DROP TABLE IF EXISTS `t_account_order`;
-CREATE TABLE `t_account_order` (
+DROP TABLE IF EXISTS `t_oms_order`;
+CREATE TABLE `t_oms_order` (
                                    `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键id',
                                    `user_id` bigint(20) NOT NULL COMMENT '用户userid',
                                    `org_id` bigint(20) DEFAULT NULL,
@@ -27,8 +27,8 @@ CREATE TABLE `t_account_order` (
                                    UNIQUE KEY `order_number` (`order_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `t_account_product`;
-CREATE TABLE `t_account_product` (
+DROP TABLE IF EXISTS `t_oms_product`;
+CREATE TABLE `t_oms_product` (
                                      `id` bigint(20) NOT NULL AUTO_INCREMENT,
                                      `name` varchar(50) DEFAULT NULL,
                                      `goods_id` bigint(20) DEFAULT NULL,
@@ -43,8 +43,8 @@ CREATE TABLE `t_account_product` (
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 
 -- 线下提现
-DROP TABLE IF EXISTS `t_account_withdrawal_offline`;
-CREATE TABLE `t_account_withdrawal_offline` (
+DROP TABLE IF EXISTS `t_oms_account_withdrawal_offline`;
+CREATE TABLE `t_oms_account_withdrawal_offline` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `balance` decimal(10,2) DEFAULT NULL,
   `create_time` datetime DEFAULT NULL,

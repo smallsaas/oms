@@ -20,7 +20,7 @@ import java.io.Serializable;
  * @since 2020-10-21
  */
 @Data
-@TableName("ca_order_file")
+@TableName("t_oms_order_file")
 public class OrderFile extends Model<OrderFile> {
 
     private static final long serialVersionUID = 1L;
@@ -57,7 +57,6 @@ public class OrderFile extends Model<OrderFile> {
      * 逻辑删除(0=正常，1=删除)
      */
     private String delFlag;
-
 
     public static final String ID = "id";
 

@@ -2,15 +2,15 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.oms.services.domain.dao.QueryOrderFileDao">
                                                                                                                                                                                                                                                                         <sql id="Base_Column_List">
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ca_order_file.id, ca_order_file.order_id AS orderId, ca_order_file.file_url AS fileUrl, ca_order_file.file_name AS fileName, ca_order_file.create_time AS createTime, ca_order_file.update_time AS updateTime, ca_order_file.del_flag AS delFlag
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                t_oms_order_file.id, t_oms_order_file.order_id AS orderId, t_oms_order_file.file_url AS fileUrl, t_oms_order_file.file_name AS fileName, t_oms_order_file.create_time AS createTime, t_oms_order_file.update_time AS updateTime, t_oms_order_file.del_flag AS delFlag
     </sql>
 
     
     <select id="queryMasterModel" resultType="OrderFileModel">
-       SELECT ca_order_file.*
-       FROM ca_order_file
-       WHERE ca_order_file.id=#{id}
-       GROUP BY ca_order_file.id
+       SELECT t_oms_order_file.*
+       FROM t_oms_order_file
+       WHERE t_oms_order_file.id=#{id}
+       GROUP BY t_oms_order_file.id
     </select>
 
 
@@ -18,44 +18,44 @@
     <select id="findOrderFilePage" resultType="OrderFileRecord" parameterType="OrderFileRecord">
             SELECT <include refid="Base_Column_List"/>
 
-        FROM ca_order_file
+        FROM t_oms_order_file
                 WHERE 1=1
                                                                             <if test="record.id != null and record.id>0 ">
-                                    AND ca_order_file.id LIKE CONCAT('%',#{record.id},'%')
+                                    AND t_oms_order_file.id LIKE CONCAT('%',#{record.id},'%')
                             </if>
                                                                     
                                                                                         <if test="record.orderId != null and record.orderId>0 ">
-                                    AND ca_order_file.order_id LIKE CONCAT('%',#{record.orderId},'%')
+                                    AND t_oms_order_file.order_id LIKE CONCAT('%',#{record.orderId},'%')
                             </if>
                                                                     
                                                                                         <if test="record.fileUrl != null and record.fileUrl!= ''">
-                                    AND ca_order_file.file_url LIKE CONCAT('%',#{record.fileUrl},'%')
+                                    AND t_oms_order_file.file_url LIKE CONCAT('%',#{record.fileUrl},'%')
                             </if>
                                                                     
                                                                                         <if test="record.fileName != null and record.fileName!= ''">
-                                    AND ca_order_file.file_name LIKE CONCAT('%',#{record.fileName},'%')
+                                    AND t_oms_order_file.file_name LIKE CONCAT('%',#{record.fileName},'%')
                             </if>
                                                                     
                                                                                         <if test="record.createTime != null and record.createTime>0 ">
-                                    AND ca_order_file.create_time LIKE CONCAT('%',#{record.createTime},'%')
+                                    AND t_oms_order_file.create_time LIKE CONCAT('%',#{record.createTime},'%')
                             </if>
                                                                     
                                                                                         <if test="record.updateTime != null and record.updateTime>0 ">
-                                    AND ca_order_file.update_time LIKE CONCAT('%',#{record.updateTime},'%')
+                                    AND t_oms_order_file.update_time LIKE CONCAT('%',#{record.updateTime},'%')
                             </if>
                                                                     
                                                                                         <if test="record.delFlag != null and record.delFlag!= ''">
-                                    AND ca_order_file.del_flag LIKE CONCAT('%',#{record.delFlag},'%')
+                                    AND t_oms_order_file.del_flag LIKE CONCAT('%',#{record.delFlag},'%')
                             </if>
                 <if test="startTime != null">
-            <![CDATA[AND ca_order_file.start_time >= DATE(#{startTime})]]>
+            <![CDATA[AND t_oms_order_file.start_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_order_file.end_time <= DATE(#{endTime}]]>
+            <![CDATA[AND t_oms_order_file.end_time <= DATE(#{endTime}]]>
         </if>
             <!--
         <if test="search != null and search != ''">
-            OR ca_order_file.name LIKE CONCAT('%',#{search},'%')
+            OR t_oms_order_file.name LIKE CONCAT('%',#{search},'%')
         </if>
         -->
                                     </select>

@@ -16,82 +16,82 @@ import java.util.Date;
  * @author Code generator
  * @since 2022-01-11
  */
-@TableName("t_account_order")
+@TableName("t_oms_order")
 public class AccountOrder extends Model<AccountOrder> {
 
-    private static final long serialVersionUID=1L;
+    private static final long serialVersionUID = 1L;
 
-      /**
+    /**
      * 主键id
      */
-        @TableId(value = "id", type = IdType.AUTO)
-      private Long id;
+    @TableId(value = "id", type = IdType.AUTO)
+    private Long id;
 
-      /**
+    /**
      * 用户userid
      */
-      private Long userId;
+    private Long userId;
 
     private Long orgId;
 
-      /**
+    /**
      * 订单id
      */
-      private Long orderId;
+    private Long orderId;
 
-      /**
+    /**
      * 订单号
      */
-      private Long orderNumber;
+    private Long orderNumber;
 
-      /**
+    /**
      * 价格
      */
-      private BigDecimal price;
+    private BigDecimal price;
 
-      /**
+    /**
      * 成交价格
      */
-      private BigDecimal dealPrice;
+    private BigDecimal dealPrice;
 
-      /**
+    /**
      * 硬币
      */
-      private BigDecimal coins;
+    private BigDecimal coins;
 
-      /**
+    /**
      * 利润
      */
-      private BigDecimal profit;
+    private BigDecimal profit;
 
-      private Long agentId;
+    private Long agentId;
 
-      private String type;
+    private String type;
 
-      //结算状态
-      private String settlement;
-      //结算后分成金额
-      private BigDecimal settlementPrice;
+    // 结算状态
+    private String settlement;
+    // 结算后分成金额
+    private BigDecimal settlementPrice;
 
-      private Date settlementTime;
+    private Date settlementTime;
 
-      private String productName;
+    private String productName;
 
-      private Date orderTime;
+    private Date orderTime;
 
-      private String appid;
+    private String appid;
 
-      private String status;
+    private String status;
 
-      private Long productId;
+    private Long productId;
 
-      private Long goodsId;
+    private Long goodsId;
 
-      private String statusDescribe;
+    private String statusDescribe;
 
-      private String reference;
+    private String reference;
 
-      private BigDecimal preStoragePrice;
+    private BigDecimal preStoragePrice;
 
     private String vendorCode;
 
@@ -219,118 +219,118 @@ public class AccountOrder extends Model<AccountOrder> {
         return id;
     }
 
-      public AccountOrder setId(Long id) {
-          this.id = id;
-          return this;
-      }
-    
+    public AccountOrder setId(Long id) {
+        this.id = id;
+        return this;
+    }
+
     public Long getUserId() {
         return userId;
     }
 
-      public AccountOrder setUserId(Long userId) {
-          this.userId = userId;
-          return this;
-      }
-    
+    public AccountOrder setUserId(Long userId) {
+        this.userId = userId;
+        return this;
+    }
+
     public Long getOrgId() {
         return orgId;
     }
 
-      public AccountOrder setOrgId(Long orgId) {
-          this.orgId = orgId;
-          return this;
-      }
-    
+    public AccountOrder setOrgId(Long orgId) {
+        this.orgId = orgId;
+        return this;
+    }
+
     public Long getOrderId() {
         return orderId;
     }
 
-      public AccountOrder setOrderId(Long orderId) {
-          this.orderId = orderId;
-          return this;
-      }
-    
+    public AccountOrder setOrderId(Long orderId) {
+        this.orderId = orderId;
+        return this;
+    }
+
     public Long getOrderNumber() {
         return orderNumber;
     }
 
-      public AccountOrder setOrderNumber(Long orderNumber) {
-          this.orderNumber = orderNumber;
-          return this;
-      }
-    
+    public AccountOrder setOrderNumber(Long orderNumber) {
+        this.orderNumber = orderNumber;
+        return this;
+    }
+
     public BigDecimal getPrice() {
         return price;
     }
 
-      public AccountOrder setPrice(BigDecimal price) {
-          this.price = price;
-          return this;
-      }
-    
+    public AccountOrder setPrice(BigDecimal price) {
+        this.price = price;
+        return this;
+    }
+
     public BigDecimal getDealPrice() {
         return dealPrice;
     }
 
-      public AccountOrder setDealPrice(BigDecimal dealPrice) {
-          this.dealPrice = dealPrice;
-          return this;
-      }
-    
+    public AccountOrder setDealPrice(BigDecimal dealPrice) {
+        this.dealPrice = dealPrice;
+        return this;
+    }
+
     public BigDecimal getCoins() {
         return coins;
     }
 
-      public AccountOrder setCoins(BigDecimal coins) {
-          this.coins = coins;
-          return this;
-      }
-    
+    public AccountOrder setCoins(BigDecimal coins) {
+        this.coins = coins;
+        return this;
+    }
+
     public BigDecimal getProfit() {
         return profit;
     }
 
-      public AccountOrder setProfit(BigDecimal profit) {
-          this.profit = profit;
-          return this;
-      }
+    public AccountOrder setProfit(BigDecimal profit) {
+        this.profit = profit;
+        return this;
+    }
 
-      public static final String ID = "id";
+    public static final String ID = "id";
 
-      public static final String USER_ID = "user_id";
+    public static final String USER_ID = "user_id";
 
-      public static final String ORG_ID = "org_id";
+    public static final String ORG_ID = "org_id";
 
-      public static final String ORDER_ID = "order_id";
+    public static final String ORDER_ID = "order_id";
 
-      public static final String ORDER_NUMBER = "order_number";
+    public static final String ORDER_NUMBER = "order_number";
 
-      public static final String PRICE = "price";
+    public static final String PRICE = "price";
 
-      public static final String DEAL_PRICE = "deal_price";
+    public static final String DEAL_PRICE = "deal_price";
 
-      public static final String COINS = "coins";
+    public static final String COINS = "coins";
 
-      public static final String PROFIT = "profit";
+    public static final String PROFIT = "profit";
 
-      @Override
+    @Override
     protected Serializable pkVal() {
-          return this.id;
-      }
+        return this.id;
+    }
 
     @Override
     public String toString() {
         return "AccountOrder{" +
-              "id=" + id +
-                  ", userId=" + userId +
-                  ", orgId=" + orgId +
-                  ", orderId=" + orderId +
-                  ", orderNumber=" + orderNumber +
-                  ", price=" + price +
-                  ", dealPrice=" + dealPrice +
-                  ", coins=" + coins +
-                  ", profit=" + profit +
-              "}";
+                "id=" + id +
+                ", userId=" + userId +
+                ", orgId=" + orgId +
+                ", orderId=" + orderId +
+                ", orderNumber=" + orderNumber +
+                ", price=" + price +
+                ", dealPrice=" + dealPrice +
+                ", coins=" + coins +
+                ", profit=" + profit +
+                "}";
     }
 }

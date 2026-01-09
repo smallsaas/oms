@@ -12,7 +12,6 @@ import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
 
-
 /**
  * <p>
  *
@@ -23,12 +22,13 @@ import java.io.Serializable;
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("ca_task_operate_log")
+@TableName("t_oms_task_operate_log")
 public class TaskOperateLog extends Model<TaskOperateLog> {
 
     private static final long serialVersionUID = 1L;
 
-    public TaskOperateLog() {}
+    public TaskOperateLog() {
+    }
 
     public TaskOperateLog(Long taskId, Long operator, String status, String note) {
         this.taskId = taskId;
@@ -69,7 +69,6 @@ public class TaskOperateLog extends Model<TaskOperateLog> {
      * 备注
      */
     private String note;
-
 
     public static final String ID = "id";
 

@@ -16,10 +16,10 @@ Date: 2020-09-15 19:29:01
 SET FOREIGN_KEY_CHECKS=0;
 
 -- ----------------------------
--- Table structure for ca_order_task
+-- Table structure for t_oms_order_task
 -- ----------------------------
-DROP TABLE IF EXISTS `ca_order_task`;
-CREATE TABLE `ca_order_task` (
+DROP TABLE IF EXISTS `t_oms_order_task`;
+CREATE TABLE `t_oms_order_task` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `task_number` varchar(255) NOT NULL COMMENT '子订单编号',
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
@@ -44,10 +44,10 @@ CREATE TABLE `ca_order_task` (
 
 
 -- ----------------------------
--- Table structure for ca_order_task_history
+-- Table structure for t_oms_order_task_history
 -- ----------------------------
-DROP TABLE IF EXISTS `ca_order_task_history`;
-CREATE TABLE `ca_order_task_history` (
+DROP TABLE IF EXISTS `t_oms_order_task_history`;
+CREATE TABLE `t_oms_order_task_history` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '执行人id',
@@ -57,10 +57,10 @@ CREATE TABLE `ca_order_task_history` (
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 
 -- ----------------------------
--- Table structure for ca_order_task_schedule
+-- Table structure for t_oms_order_task_schedule
 -- ----------------------------
-DROP TABLE IF EXISTS `ca_order_task_schedule`;
-CREATE TABLE `ca_order_task_schedule` (
+DROP TABLE IF EXISTS `t_oms_order_task_schedule`;
+CREATE TABLE `t_oms_order_task_schedule` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `status` varchar(50) NOT NULL COMMENT '影片投放状态（未投放，已投放，已拒绝）',
@@ -73,10 +73,10 @@ CREATE TABLE `ca_order_task_schedule` (
 
 
 -- ----------------------------
--- Table structure for ca_planning_order
+-- Table structure for t_oms_planning_order
 -- ----------------------------
-DROP TABLE IF EXISTS `ca_planning_order`;
-CREATE TABLE `ca_planning_order` (
+DROP TABLE IF EXISTS `t_oms_planning_order`;
+CREATE TABLE `t_oms_planning_order` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `org_id` bigint(20) DEFAULT NULL COMMENT '所属组织ID',
   `org_tag` varchar(100) DEFAULT NULL COMMENT '组织标志',
@@ -94,23 +94,9 @@ CREATE TABLE `ca_planning_order` (
   UNIQUE (`org_id`,`order_number`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `ca_billing_strategy`;
-CREATE TABLE `ca_billing_strategy` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) NOT NULL COMMENT '策略名称',
-  `city_level` varchar(50) DEFAULT NULL COMMENT '城市级别',
-  `box_office` varchar(50) DEFAULT NULL COMMENT '票房级别',
-  `price` decimal(10,2) DEFAULT NULL COMMENT '单价',
-  `retail_price` decimal(10,2) DEFAULT NULL COMMENT '刊例价（零售价）',
-  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `update_time` datetime DEFAULT NULL  COMMENT '更新时间',
-  `note` varchar(255) DEFAULT NULL COMMENT '备注',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-
-DROP TABLE IF EXISTS `ca_order_operate_log`;
-CREATE TABLE `ca_order_operate_log`  (
+DROP TABLE IF EXISTS `t_oms_order_operate_log`;
+CREATE TABLE `t_oms_order_operate_log`  (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_id` bigint(20) NOT NULL COMMENT '订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '操作人',
@@ -121,8 +107,8 @@ CREATE TABLE `ca_order_operate_log`  (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-DROP TABLE IF EXISTS `ca_task_operate_log`;
-CREATE TABLE `ca_task_operate_log`  (
+DROP TABLE IF EXISTS `t_oms_task_operate_log`;
+CREATE TABLE `t_oms_task_operate_log`  (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `task_id` bigint(20) NOT NULL COMMENT '子订单id',
   `operator` bigint(20) DEFAULT NULL COMMENT '操作人',
@@ -133,8 +119,8 @@ CREATE TABLE `ca_task_operate_log`  (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-DROP TABLE IF EXISTS `ca_task_file`;
-CREATE TABLE `ca_task_file` (
+DROP TABLE IF EXISTS `t_oms_task_file`;
+CREATE TABLE `t_oms_task_file` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `task_id` bigint(20) DEFAULT NULL COMMENT '子订单id',
   `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',
@@ -145,8 +131,8 @@ CREATE TABLE `ca_task_file` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-DROP TABLE IF EXISTS `ca_order_file`;
-CREATE TABLE `ca_order_file` (
+DROP TABLE IF EXISTS `t_oms_order_file`;
+CREATE TABLE `t_oms_order_file` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `order_id` bigint(20) DEFAULT NULL COMMENT '订单id',
   `file_url` varchar(255) DEFAULT NULL COMMENT '文件url',

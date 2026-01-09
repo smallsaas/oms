@@ -23,7 +23,7 @@ import java.util.Date;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@TableName("ca_order_task")
+@TableName("t_oms_order_task")
 public class OrderTask extends Model<OrderTask> {
 
     private static final long serialVersionUID = 1L;

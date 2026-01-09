@@ -21,7 +21,7 @@ import java.io.Serializable;
  * @since 2020-10-21
  */
 @Data
-@TableName("ca_task_file")
+@TableName("t_oms_task_file")
 public class TaskFile extends Model<TaskFile> {
 
     private static final long serialVersionUID = 1L;
@@ -47,20 +47,19 @@ public class TaskFile extends Model<TaskFile> {
     /**
      * 创建时间
      */
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date createTime;
 
     /**
      * 更新时间
      */
-    @JsonFormat(pattern="yyyy-MM-dd HH:mm:ss")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date updateTime;
 
     /**
      * 逻辑删除(0=正常，1=删除)
      */
     private String delFlag;
-
 
     public static final String ID = "id";
 

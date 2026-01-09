@@ -1,6 +1,5 @@
 package com.jfeat.am.module.oms.product.api.app;
 
-
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.jfeat.am.core.jwt.JWTKit;
 import com.jfeat.crud.base.annotation.BusinessLog;
@@ -35,7 +34,7 @@ import java.util.List;
  */
 @RestController
 @Api("AccountProduct")
-@RequestMapping("/api/u/user/accountProducts")
+@RequestMapping("/api/oms/products")
 public class AppAccountProductEndpoint {
 
     @Resource
@@ -44,14 +43,13 @@ public class AppAccountProductEndpoint {
     @Resource
     AccountProductMapper accountProductMapper;
 
-
     @Resource
     QueryAccountProductDao queryAccountProductDao;
 
     @BusinessLog(name = "AccountProduct", value = "create AccountProduct")
     @PostMapping("/{appid}")
     @ApiOperation(value = "新建 AccountProduct", response = AccountProduct.class)
-    public Tip createAccountProduct(@PathVariable String appid ,@RequestBody AccountProduct entity) {
+    public Tip createAccountProduct(@PathVariable String appid, @RequestBody AccountProduct entity) {
 
         Integer affected = 0;
         try {
@@ -67,14 +65,15 @@ public class AppAccountProductEndpoint {
 
     @GetMapping("/{appid}/{id}")
     @ApiOperation(value = "查看 AccountProduct", response = AccountProduct.class)
-    public Tip getAccountProduct(@PathVariable String appid ,@PathVariable Long id) {
+    public Tip getAccountProduct(@PathVariable String appid, @PathVariable Long id) {
         return SuccessTip.create(accountProductMapper.selectById(id));
     }
 
     @BusinessLog(name = "AccountProduct", value = "update AccountProduct")
     @PutMapping("/{appid}/{id}")
     @ApiOperation(value = "修改 AccountProduct", response = AccountProduct.class)
-    public Tip updateAccountProduct(@PathVariable String appid ,@PathVariable Long id, @RequestBody AccountProduct entity) {
+    public Tip updateAccountProduct(@PathVariable String appid, @PathVariable Long id,
+            @RequestBody AccountProduct entity) {
         entity.setId(id);
         entity.setAppid(appid);
         return SuccessTip.create(accountProductMapper.updateById(entity));
@@ -83,7 +82,7 @@ public class AppAccountProductEndpoint {
     @BusinessLog(name = "AccountProduct", value = "delete AccountProduct")
     @DeleteMapping("/{appid}/{id}")
     @ApiOperation("删除 AccountProduct")
-    public Tip deleteAccountProduct(@PathVariable String appid ,@PathVariable Long id) {
+    public Tip deleteAccountProduct(@PathVariable String appid, @PathVariable Long id) {
         return SuccessTip.create(accountProductMapper.deleteById(id));
     }
 
@@ -105,26 +104,26 @@ public class AppAccountProductEndpoint {
             @ApiImplicitParam(name = "sort", dataType = "String")
     })
     public Tip queryAccountProducts(
-            @PathVariable String appid ,
+            @PathVariable String appid,
             Page<AccountProductRecord> page,
-                                    @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
-                                    @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
-                                    @RequestParam(name = "search", required = false) String search,
-                                    @RequestParam(name = "id", required = false) Long id,
-                                    @RequestParam(name = "name", required = false) String name,
-                                    @RequestParam(name = "goodsId", required = false) Long goodsId,
-                                    @RequestParam(name = "productId", required = false) Long productId,
-                                    @RequestParam(name = "monthlyFee", required = false) BigDecimal monthlyFee,
-                                    @RequestParam(name = "fullName", required = false) String fullName,
-                                    @RequestParam(name = "orgId", required = false) Long orgId,
-                                    @RequestParam(name = "orderBy", required = false) String orderBy,
-                                    @RequestParam(name = "sort", required = false) String sort) {
+            @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "search", required = false) String search,
+            @RequestParam(name = "id", required = false) Long id,
+            @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "goodsId", required = false) Long goodsId,
+            @RequestParam(name = "productId", required = false) Long productId,
+            @RequestParam(name = "monthlyFee", required = false) BigDecimal monthlyFee,
+            @RequestParam(name = "fullName", required = false) String fullName,
+            @RequestParam(name = "orgId", required = false) Long orgId,
+            @RequestParam(name = "orderBy", required = false) String orderBy,
+            @RequestParam(name = "sort", required = false) String sort) {
 
         if (orderBy != null && orderBy.length() > 0) {
             if (sort != null && sort.length() > 0) {
                 String pattern = "(ASC|DESC|asc|desc)";
                 if (!sort.matches(pattern)) {
-                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");//此处异常类型根据实际情况而定
+                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");// 此处异常类型根据实际情况而定
                 }
             } else {
                 sort = "ASC";
@@ -146,8 +145,8 @@ public class AppAccountProductEndpoint {
             record.setOrgId(JWTKit.getOrgId());
         }
 
-
-        List<AccountProductRecord> accountProductPage = queryAccountProductDao.findAccountProductPage(page, record, search, orderBy, null, null);
+        List<AccountProductRecord> accountProductPage = queryAccountProductDao.findAccountProductPage(page, record,
+                search, orderBy, null, null);
 
         page.setRecords(accountProductPage);
 

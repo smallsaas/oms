@@ -1,6 +1,5 @@
 package com.jfeat.am.module.oms.product.api;
 
-
 import com.jfeat.crud.base.annotation.BusinessLog;
 import com.jfeat.crud.plus.META;
 import com.jfeat.am.core.jwt.JWTKit;
@@ -35,7 +34,6 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.annotation.Resource;
 import java.util.List;
 
-
 /**
  * <p>
  * api
@@ -47,12 +45,11 @@ import java.util.List;
 @RestController
 
 @Api("AccountProduct")
-@RequestMapping("/api/adm/user/accountProducts")
+@RequestMapping("/api/adm/oms/products")
 public class AccountProductEndpoint {
 
     @Resource
     AccountProductService accountProductService;
-
 
     @Resource
     QueryAccountProductDao queryAccountProductDao;
@@ -112,32 +109,32 @@ public class AccountProductEndpoint {
             @ApiImplicitParam(name = "sort", dataType = "String")
     })
     public Tip queryAccountProducts(Page<AccountProductRecord> page,
-                                    @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
-                                    @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
-                                    @RequestParam(name = "search", required = false) String search,
-                                    @RequestParam(name = "id", required = false) Long id,
+            @RequestParam(name = "pageNum", required = false, defaultValue = "1") Integer pageNum,
+            @RequestParam(name = "pageSize", required = false, defaultValue = "10") Integer pageSize,
+            @RequestParam(name = "search", required = false) String search,
+            @RequestParam(name = "id", required = false) Long id,
 
-                                    @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "name", required = false) String name,
 
-                                    @RequestParam(name = "goodsId", required = false) Long goodsId,
+            @RequestParam(name = "goodsId", required = false) Long goodsId,
 
-                                    @RequestParam(name = "productId", required = false) Long productId,
+            @RequestParam(name = "productId", required = false) Long productId,
 
-                                    @RequestParam(name = "monthlyFee", required = false) BigDecimal monthlyFee,
+            @RequestParam(name = "monthlyFee", required = false) BigDecimal monthlyFee,
 
-                                    @RequestParam(name = "fullName", required = false) String fullName,
+            @RequestParam(name = "fullName", required = false) String fullName,
 
-                                    @RequestParam(name = "appid", required = false) String appid,
+            @RequestParam(name = "appid", required = false) String appid,
 
-                                    @RequestParam(name = "orgId", required = false) Long orgId,
-                                    @RequestParam(name = "orderBy", required = false) String orderBy,
-                                    @RequestParam(name = "sort", required = false) String sort) {
+            @RequestParam(name = "orgId", required = false) Long orgId,
+            @RequestParam(name = "orderBy", required = false) String orderBy,
+            @RequestParam(name = "sort", required = false) String sort) {
 
         if (orderBy != null && orderBy.length() > 0) {
             if (sort != null && sort.length() > 0) {
                 String pattern = "(ASC|DESC|asc|desc)";
                 if (!sort.matches(pattern)) {
-                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");//此处异常类型根据实际情况而定
+                    throw new BusinessException(BusinessCode.BadRequest.getCode(), "sort must be ASC or DESC");// 此处异常类型根据实际情况而定
                 }
             } else {
                 sort = "ASC";
@@ -159,8 +156,8 @@ public class AccountProductEndpoint {
             record.setOrgId(JWTKit.getOrgId());
         }
 
-
-        List<AccountProductRecord> accountProductPage = queryAccountProductDao.findAccountProductPage(page, record, search, orderBy, null, null);
+        List<AccountProductRecord> accountProductPage = queryAccountProductDao.findAccountProductPage(page, record,
+                search, orderBy, null, null);
 
         page.setRecords(accountProductPage);
 

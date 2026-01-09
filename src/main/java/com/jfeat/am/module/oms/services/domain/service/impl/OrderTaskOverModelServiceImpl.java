@@ -11,7 +11,6 @@ import com.jfeat.am.module.oms.services.gen.crud.model.OrderTaskModel;
 import com.jfeat.am.module.oms.services.gen.crud.service.impl.CRUDOrderTaskServiceImpl;
 
 import com.jfeat.am.module.oms.services.gen.persistence.dao.TaskFileMapper;
-import com.jfeat.am.module.oms.constant.CommonConstant;
 
 import com.jfeat.am.module.oms.services.domain.service.*;
 
@@ -41,6 +40,10 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service("orderTaskService")
 public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl implements OrderTaskOverModelService {
+
+        // 常量定义
+        private static final Integer ALARMED = 1;
+        private static final Integer TO_BE_ALARMED = 0;
 
         @Resource
         TaskOperateLogService taskOperateLogService;
@@ -359,8 +362,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
                 // 标记为已提醒
                 LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                                .set(OrderTask::getStartAlarm, CommonConstant.ALARMED)
-                                .eq(OrderTask::getStartAlarm, CommonConstant.TO_BE_ALARMED)
+                                .set(OrderTask::getStartAlarm, ALARMED)
+                                .eq(OrderTask::getStartAlarm, TO_BE_ALARMED)
                                 .eq(OrderTask::getId, taskId);
                 if (getMasterMapper().update(null, luw) != 1) {
                         throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");
@@ -380,8 +383,8 @@ public class OrderTaskOverModelServiceImpl extends CRUDOrderTaskServiceImpl impl
 
                 // 标记为已提醒
                 LambdaUpdateWrapper<OrderTask> luw = Wrappers.<OrderTask>lambdaUpdate()
-                                .set(OrderTask::getEndAlarm, CommonConstant.ALARMED)
-                                .eq(OrderTask::getEndAlarm, CommonConstant.TO_BE_ALARMED)
+                                .set(OrderTask::getEndAlarm, ALARMED)
+                                .eq(OrderTask::getEndAlarm, TO_BE_ALARMED)
                                 .eq(OrderTask::getId, taskId);
                 if (getMasterMapper().update(null, luw) != 1) {
                         throw new BusinessException(BusinessCode.CodeBase, "无法更新订单提醒标记！");

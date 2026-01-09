@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.oms.services.domain.dao.QueryOrderTaskDao">
     <sql id="Base_Column_List">
-       ca_order_task.id, ca_order_task.org_id AS orgId, ca_order_task.org_tag AS orgTag, ca_order_task.planning_order_id AS orderId, ca_order_task.task_number AS taskNumber, ca_order_task.cinema_id AS cinemaId, ca_order_task.status,ca_order_task.create_time AS createTime,ca_order_task.update_time AS updateTime
+       t_oms_order_task.id, t_oms_order_task.org_id AS orgId, t_oms_order_task.org_tag AS orgTag, t_oms_order_task.planning_order_id AS orderId, t_oms_order_task.task_number AS taskNumber, t_oms_order_task.cinema_id AS cinemaId, t_oms_order_task.status,t_oms_order_task.create_time AS createTime,t_oms_order_task.update_time AS updateTime
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -90,7 +90,7 @@
 </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
-       SELECT ca_order_task.id,
+       SELECT t_oms_order_task.id,
         <!--广告计划-->
         ca_adverting_plan.plan_number,
         ca_adverting_plan.name,
@@ -118,62 +118,62 @@
         ca_film.name AS film_name,
         ca_film.cover,
         <!--多个结案文件-->
-        ca_task_file.id AS file_id,
-        ca_task_file.task_id,
-        ca_task_file.file_url AS file_urls,
-        ca_task_file.file_name,
-        ca_task_file.create_time AS create_times,
-        ca_task_file.update_time AS create_times,
-        ca_task_file.del_flag AS del_flags
-       FROM ca_order_task
+        t_oms_task_file.id AS file_id,
+        t_oms_task_file.task_id,
+        t_oms_task_file.file_url AS file_urls,
+        t_oms_task_file.file_name,
+        t_oms_task_file.create_time AS create_times,
+        t_oms_task_file.update_time AS create_times,
+        t_oms_task_file.del_flag AS del_flags
+       FROM t_oms_order_task
        LEFT JOIN
-       ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
+       t_oms_planning_order ON t_oms_planning_order.id = t_oms_order_task.planning_order_id
        LEFT JOIN
-       ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+       ca_adverting_plan ON ca_adverting_plan.id = t_oms_planning_order.plan_id
        LEFT JOIN
        ca_plan_material ON ca_plan_material.plan_id = ca_adverting_plan.id
        LEFT JOIN
        ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id
        LEFT JOIN
-       ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
+       ca_cinema ON ca_cinema.id = t_oms_order_task.cinema_id
        LEFT JOIN
-       ca_film ON ca_film.id = ca_order_task.film_id
+       ca_film ON ca_film.id = t_oms_order_task.film_id
        LEFT JOIN
-       ca_task_file ON ca_task_file.task_id = ca_order_task.id AND ca_task_file.del_flag =0
+       t_oms_task_file ON t_oms_task_file.task_id = t_oms_order_task.id AND t_oms_task_file.del_flag =0
        WHERE
-       ca_order_task.id=#{id}
-<!--       GROUP BY ca_order_task.id-->
+       t_oms_order_task.id=#{id}
+<!--       GROUP BY t_oms_order_task.id-->
      </select>
 
 
      <select id="findOrderTaskPage" resultType="OrderTaskRecord" parameterType="OrderTaskRecord">
          SELECT
-         ca_order_task.`id` 	as 	id	,
-         ca_order_task.`task_number`  as taskNumber,
-         ca_order_task.`org_id`  as orgId ,
-         ca_order_task.`org_tag` as orgTag,
-         ca_order_task.`advertiser_id` as advertiserId,
+         t_oms_order_task.`id` 	as 	id	,
+         t_oms_order_task.`task_number`  as taskNumber,
+         t_oms_order_task.`org_id`  as orgId ,
+         t_oms_order_task.`org_tag` as orgTag,
+         t_oms_order_task.`advertiser_id` as advertiserId,
 
-         ca_order_task.`plan_id` as planId,
-         ca_order_task.`planning_order_id` as planningOrderId,
-         ca_order_task.`release_type` as releaseType,
-         ca_order_task.`film_id`  as filmId,
-         ca_order_task.`film_start_date`  as filmStartDate,
-         ca_order_task.`film_end_date` as  filmEndDate,
-         ca_order_task.`cinema_id` as cinemaId,
-         ca_order_task.`round` as round,
-         ca_order_task.`time_slot` as timeSlot,
-         ca_order_task.`report_file_url` as reportFileUrl,
-         ca_order_task.`report_file_name` as reportFileName,
-         ca_order_task.`status` as `status`,
-         ca_order_task.`create_time` as createTime,
-         ca_order_task.`room_number` as roomNumber,
-         ca_order_task.`budget` as budget,
-         ca_order_task.`reason`as reason ,
-         ca_order_task.`start_alarm` as startAlarm,
-         ca_order_task.`end_alarm` as endAlarm,
+         t_oms_order_task.`plan_id` as planId,
+         t_oms_order_task.`planning_order_id` as planningOrderId,
+         t_oms_order_task.`release_type` as releaseType,
+         t_oms_order_task.`film_id`  as filmId,
+         t_oms_order_task.`film_start_date`  as filmStartDate,
+         t_oms_order_task.`film_end_date` as  filmEndDate,
+         t_oms_order_task.`cinema_id` as cinemaId,
+         t_oms_order_task.`round` as round,
+         t_oms_order_task.`time_slot` as timeSlot,
+         t_oms_order_task.`report_file_url` as reportFileUrl,
+         t_oms_order_task.`report_file_name` as reportFileName,
+         t_oms_order_task.`status` as `status`,
+         t_oms_order_task.`create_time` as createTime,
+         t_oms_order_task.`room_number` as roomNumber,
+         t_oms_order_task.`budget` as budget,
+         t_oms_order_task.`reason`as reason ,
+         t_oms_order_task.`start_alarm` as startAlarm,
+         t_oms_order_task.`end_alarm` as endAlarm,
          <!--总订单编号-->
-        ca_planning_order.order_number AS orderNumber,
+        t_oms_planning_order.order_number AS orderNumber,
        <!--  <include refid="Base_Column_List"/>-->
         ca_cinema.name AS cinemaName,
         ca_cinema.address AS cinemaAddress,
@@ -185,13 +185,13 @@
         <!--商务-->
         t_sys_user.name AS assistantName,
          t_sys_user.phone as assistantPhone
-        FROM ca_order_task
+        FROM t_oms_order_task
         LEFT JOIN
-        ca_cinema ON ca_cinema.id = ca_order_task.cinema_id
+        ca_cinema ON ca_cinema.id = t_oms_order_task.cinema_id
         LEFT JOIN
-        ca_film ON ca_film.id = ca_order_task.film_id
+        ca_film ON ca_film.id = t_oms_order_task.film_id
         LEFT JOIN
-        ca_planning_order ON ca_planning_order.id = ca_order_task.planning_order_id
+        t_oms_planning_order ON t_oms_planning_order.id = t_oms_order_task.planning_order_id
         LEFT JOIN
         t_sys_user ON t_sys_user.id = ca_cinema.assistant_id
         <if test="record.orgId > 0 and bUserType != 'SYSTEM'">
@@ -199,75 +199,75 @@
         </if>
         WHERE 1=1
         <if test="record.orgId > 0 and bUserType != 'SYSTEM'">
-            AND ca_order_task.org_id = ownedOrgIds.id
+            AND t_oms_order_task.org_id = ownedOrgIds.id
         </if>
         <if test="record.id != null and record.id>0 ">
-            AND ca_order_task.id LIKE CONCAT('%',#{record.id},'%')
+            AND t_oms_order_task.id LIKE CONCAT('%',#{record.id},'%')
         </if>
 
         <if test="record.orgId != null and bUserType != 'SYSTEM' ">
-            AND ca_order_task.org_id IN
+            AND t_oms_order_task.org_id IN
             (<include refid="QueryOwnedOrgIds"/>)
         </if>
 
         <if test="record.orgTag != null and record.orgTag!= ''">
-            AND ca_order_task.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
+            AND t_oms_order_task.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
         </if>
 
         <if test="record.planningOrderId != null and record.planningOrderId>0 ">
-            AND ca_order_task.planning_order_id LIKE CONCAT('%',#{record.planningOrderId},'%')
+            AND t_oms_order_task.planning_order_id LIKE CONCAT('%',#{record.planningOrderId},'%')
         </if>
 
         <if test="record.taskNumber != null and record.taskNumber!= ''">
-            AND ca_order_task.task_number LIKE CONCAT('%',#{record.taskNumber},'%')
+            AND t_oms_order_task.task_number LIKE CONCAT('%',#{record.taskNumber},'%')
         </if>
 
         <if test="record.cinemaId != null and record.cinemaId>0 ">
-            AND ca_order_task.cinema_id LIKE CONCAT('%',#{record.cinemaId},'%')
+            AND t_oms_order_task.cinema_id LIKE CONCAT('%',#{record.cinemaId},'%')
         </if>
         <if test="record.cinemaName != null and record.cinemaName!= ''">
             AND ca_cinema.name LIKE CONCAT('%',#{record.cinemaName},'%')
         </if>
          <if test="record.orderNumber != null and record.orderNumber!= ''">
-             AND ca_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
+             AND t_oms_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
          </if>
         <if test="record.status != null and record.status!= ''">
-            AND ca_order_task.status LIKE CONCAT('%',#{record.status},'%')
+            AND t_oms_order_task.status LIKE CONCAT('%',#{record.status},'%')
         </if>
       <!--  <if test="record.createTime != null  ">
-        AND ca_order_task.create_time LIKE CONCAT('%',#{record.createTime},'%')
+        AND t_oms_order_task.create_time LIKE CONCAT('%',#{record.createTime},'%')
     </if>-->
         <if test="startTime != null">
-            <![CDATA[AND ca_order_task.create_time >= DATE(#{startTime})]]>
+            <![CDATA[AND t_oms_order_task.create_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_order_task.create_time <= DATE(#{endTime})]]>
+            <![CDATA[AND t_oms_order_task.create_time <= DATE(#{endTime})]]>
         </if>
 
 
          <!--  2 个人用户 -->
          <if test="userType != null and userType == 2"  >
-             and (ca_cinema.assistant_id = #{userId} or ca_planning_order.assistant_id = #{userId})
+             and (ca_cinema.assistant_id = #{userId} or t_oms_planning_order.assistant_id = #{userId})
          </if>
          <!--  3 个人组织用户 -->
          <if test="userType != null and userType == 3"  >
              and (ca_cinema.assistant_id in  <include refid="userTypeThree"/>
-              or ca_planning_order.assistant_id in  <include refid="userTypeThree"/>)
+              or t_oms_planning_order.assistant_id in  <include refid="userTypeThree"/>)
          </if>
 
     <if test="search != null and search != ''">
-        AND (ca_order_task.task_number LIKE CONCAT('%',#{search},'%')
+        AND (t_oms_order_task.task_number LIKE CONCAT('%',#{search},'%')
         OR ca_cinema.name LIKE CONCAT('%',#{search},'%')
-        OR ca_planning_order.order_number LIKE CONCAT('%',#{search},'%')
+        OR t_oms_planning_order.order_number LIKE CONCAT('%',#{search},'%')
         )
     </if>
-        ORDER BY ca_order_task.create_time DESC
+        ORDER BY t_oms_order_task.create_time DESC
     </select>
     <select id="queryTaskIdByAlarmRemainDays" resultType="java.lang.Long">
         SELECT
         t1.id
-        FROM ca_order_task t1
-        <!--LEFT JOIN ca_planning_order t2 ON t1.planning_order_id = t2.id-->
+        FROM t_oms_order_task t1
+        <!--LEFT JOIN t_oms_planning_order t2 ON t1.planning_order_id = t2.id-->
         <where>
             AND t1.status = 'DELIVERED'
             AND t1.start_alarm = 0
@@ -277,8 +277,8 @@
     <select id="queryUploadTaskIdAlarmRemainDays" resultType="java.lang.Long">
         SELECT
         t1.id
-        FROM ca_order_task t1
-        <!--LEFT JOIN ca_planning_order t2 ON t1.planning_order_id = t2.id-->
+        FROM t_oms_order_task t1
+        <!--LEFT JOIN t_oms_planning_order t2 ON t1.planning_order_id = t2.id-->
         <where>
             t1.status = 'DELIVERED'
             AND t1.end_alarm = 0

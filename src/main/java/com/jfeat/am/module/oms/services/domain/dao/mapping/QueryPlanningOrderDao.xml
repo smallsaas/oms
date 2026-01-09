@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.jfeat.am.module.oms.services.domain.dao.QueryPlanningOrderDao">
     <sql id="Base_Column_List">
-    ca_planning_order.id, ca_planning_order.org_id AS orgId, ca_planning_order.org_tag AS orgTag, ca_planning_order.plan_id AS planId, ca_planning_order.order_number AS orderNumber, ca_planning_order.fee, ca_planning_order.status, ca_planning_order.advertiser_id AS advertiserId, ca_planning_order.assistant_id AS assistantId,ca_planning_order.release_start_time AS releaseStartTime,ca_planning_order.release_end_time AS releaseEndTime,ca_planning_order.create_time AS createTime,ca_planning_order.update_time AS updateTime,
+    t_oms_planning_order.id, t_oms_planning_order.org_id AS orgId, t_oms_planning_order.org_tag AS orgTag, t_oms_planning_order.plan_id AS planId, t_oms_planning_order.order_number AS orderNumber, t_oms_planning_order.fee, t_oms_planning_order.status, t_oms_planning_order.advertiser_id AS advertiserId, t_oms_planning_order.assistant_id AS assistantId,t_oms_planning_order.release_start_time AS releaseStartTime,t_oms_planning_order.release_end_time AS releaseEndTime,t_oms_planning_order.create_time AS createTime,t_oms_planning_order.update_time AS updateTime,
     </sql>
 
     <sql id="QueryOwnedOrgIds">
@@ -93,7 +93,7 @@
     </resultMap>
 
     <select id="queryMasterModel" resultMap="ModelResultMap">
-       SELECT ca_planning_order.id,
+       SELECT t_oms_planning_order.id,
         <!--广告计划-->
        ca_adverting_plan.plan_number,
        ca_adverting_plan.name,
@@ -134,22 +134,22 @@
        ca_film.name AS film_name,
        ca_film.cover,
         <!--多个结案文件-->
-    ca_order_file.id AS file_id,
-        ca_order_file.order_id,
-        ca_order_file.file_url AS file_urls,
-        ca_order_file.file_name,
-        ca_order_file.create_time AS create_times,
-        ca_order_file.update_time AS update_times,
-        ca_order_file.del_flag AS del_flags
-       FROM ca_planning_order
+    t_oms_order_file.id AS file_id,
+        t_oms_order_file.order_id,
+        t_oms_order_file.file_url AS file_urls,
+        t_oms_order_file.file_name,
+        t_oms_order_file.create_time AS create_times,
+        t_oms_order_file.update_time AS update_times,
+        t_oms_order_file.del_flag AS del_flags
+       FROM t_oms_planning_order
        LEFT JOIN
-       ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+       ca_adverting_plan ON ca_adverting_plan.id = t_oms_planning_order.plan_id
        LEFT JOIN
        ca_plan_material ON ca_plan_material.plan_id = ca_adverting_plan.id
        LEFT JOIN
        ca_adverting_material ON ca_adverting_material.id = ca_plan_material.material_id  AND ca_adverting_material.del_flag =0
        LEFT JOIN
-       ca_advertiser ON ca_advertiser.id = ca_planning_order.advertiser_id
+       ca_advertiser ON ca_advertiser.id = t_oms_planning_order.advertiser_id
        LEFT JOIN
        ca_plan_cinema ON ca_plan_cinema.plan_id = ca_adverting_plan.id
        LEFT JOIN
@@ -157,19 +157,19 @@
        LEFT JOIN
        ca_film ON ca_film.id = ca_adverting_plan.film_id
        LEFT JOIN
-       t_sys_user ON t_sys_user.id = ca_planning_order.advertiser_id
+       t_sys_user ON t_sys_user.id = t_oms_planning_order.advertiser_id
        LEFT JOIN
-       ca_order_file ON ca_order_file.order_id = ca_planning_order.id AND ca_order_file.del_flag = 0
+       t_oms_order_file ON t_oms_order_file.order_id = t_oms_planning_order.id AND t_oms_order_file.del_flag = 0
 
-       WHERE ca_planning_order.id=#{id}
-<!--       GROUP BY ca_planning_order.id-->
+       WHERE t_oms_planning_order.id=#{id}
+<!--       GROUP BY t_oms_planning_order.id-->
     </select>
 
    <!-- <select id="queryMasterModel" resultType="com.jfeat.am.module.cinema.services.gen.crud.model.PlanningOrderModel">
-        SELECT ca_planning_order.*,
-        FROM ca_planning_order
-       WHERE ca_planning_order.id=#{id}
-       GROUP BY ca_planning_order.id
+        SELECT t_oms_planning_order.*,
+        FROM t_oms_planning_order
+       WHERE t_oms_planning_order.id=#{id}
+       GROUP BY t_oms_planning_order.id
     </select>-->
 
 
@@ -182,11 +182,11 @@
         ca_adverting_plan.duration AS duration,
         t_sys_user.name AS assistantName,
         ca_cinema.city AS cinemaCity
-        FROM ca_planning_order
+        FROM t_oms_planning_order
         LEFT JOIN
-        ca_adverting_plan ON ca_adverting_plan.id = ca_planning_order.plan_id
+        ca_adverting_plan ON ca_adverting_plan.id = t_oms_planning_order.plan_id
         LEFT JOIN
-        t_sys_user ON t_sys_user.id = ca_planning_order.assistant_id
+        t_sys_user ON t_sys_user.id = t_oms_planning_order.assistant_id
         LEFT JOIN
         ca_plan_cinema ON ca_plan_cinema.plan_id = ca_adverting_plan.id
         LEFT JOIN
@@ -197,78 +197,78 @@
         </if>
         WHERE 1=1
         <if test="record.orgId > 0 and bUserType != 'SYSTEM'">
-            AND ca_planning_order.org_id = ownedOrgIds.id
+            AND t_oms_planning_order.org_id = ownedOrgIds.id
         </if>
         <if test="record.id != null and record.id>0 ">
-            AND ca_planning_order.id LIKE CONCAT('%',#{record.id},'%')
+            AND t_oms_planning_order.id LIKE CONCAT('%',#{record.id},'%')
         </if>
 
         <if test="record.orgId != null and bUserType != 'SYSTEM' ">
-            AND ca_planning_order.org_id IN (<include refid="QueryOwnedOrgIds"/>)
+            AND t_oms_planning_order.org_id IN (<include refid="QueryOwnedOrgIds"/>)
         </if>
 
         <if test="record.orgTag != null and record.orgTag!= ''">
-            AND ca_planning_order.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
+            AND t_oms_planning_order.org_tag LIKE CONCAT('%',#{record.orgTag},'%')
         </if>
 
         <if test="record.planId != null and record.planId>0 ">
-            AND ca_planning_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
+            AND t_oms_planning_order.plan_id LIKE CONCAT('%',#{record.planId},'%')
         </if>
         <if test="record.advertingName != null and record.advertingName!= ''">
             AND ca_adverting_plan.name LIKE CONCAT('%',#{record.advertingName},'%')
         </if>
         <if test="record.orderNumber != null and record.orderNumber!= ''">
-            AND ca_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
+            AND t_oms_planning_order.order_number LIKE CONCAT('%',#{record.orderNumber},'%')
         </if>
         <if test="record.fee != null and record.fee>0 ">
-            AND ca_planning_order.fee LIKE CONCAT('%',#{record.fee},'%')
+            AND t_oms_planning_order.fee LIKE CONCAT('%',#{record.fee},'%')
         </if>
 
         <if test="record.releaseStartTime != null and record.releaseStartTime>0 ">
-            AND ca_planning_order.release_start_time LIKE CONCAT('%',#{record.releaseStartTime},'%')
+            AND t_oms_planning_order.release_start_time LIKE CONCAT('%',#{record.releaseStartTime},'%')
         </if>
 
         <if test="record.releaseEndTime != null and record.releaseEndTime>0 ">
-            AND ca_planning_order.release_end_time LIKE CONCAT('%',#{record.releaseEndTime},'%')
+            AND t_oms_planning_order.release_end_time LIKE CONCAT('%',#{record.releaseEndTime},'%')
         </if>
         <if test="record.status != null and record.status!= ''">
-            AND ca_planning_order.status LIKE CONCAT('%',#{record.status},'%')
+            AND t_oms_planning_order.status LIKE CONCAT('%',#{record.status},'%')
         </if>
 
         <if test="record.advertiserId != null and record.advertiserId>0 ">
-            AND ca_planning_order.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
+            AND t_oms_planning_order.advertiser_id LIKE CONCAT('%',#{record.advertiserId},'%')
         </if>
 
         <if test="record.assistantId != null and record.assistantId>0 ">
-            AND ca_planning_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
+            AND t_oms_planning_order.assistant_id LIKE CONCAT('%',#{record.assistantId},'%')
         </if>
 
        <!-- <if test="record.createTime != null and record.createTime>0 ">
-            AND ca_planning_order.create_time LIKE CONCAT('%',#{record.createTime},'%')
+            AND t_oms_planning_order.create_time LIKE CONCAT('%',#{record.createTime},'%')
         </if>-->
         <if test="startTime != null">
-            <![CDATA[AND ca_planning_order.create_time >= DATE(#{startTime})]]>
+            <![CDATA[AND t_oms_planning_order.create_time >= DATE(#{startTime})]]>
         </if>
         <if test="endTime != null">
-            <![CDATA[AND ca_planning_order.create_time <= DATE(#{endTime})]]>
+            <![CDATA[AND t_oms_planning_order.create_time <= DATE(#{endTime})]]>
         </if>
 
         <!--  2 个人用户 -->
         <if test="userType != null and userType == 2"  >
-            and ca_planning_order.assistant_id = #{userId}
+            and t_oms_planning_order.assistant_id = #{userId}
         </if>
         <!--  3 个人组织用户 -->
         <if test="userType != null and userType == 3"  >
-            and ca_planning_order.assistant_id in  <include refid="userTypeThree"/>
+            and t_oms_planning_order.assistant_id in  <include refid="userTypeThree"/>
         </if>
 
 
     <if test="search != null and search != ''">
         AND(ca_adverting_plan.name LIKE CONCAT('%',#{search},'%')
-        OR ca_planning_order.order_number LIKE CONCAT('%',#{search},'%')
+        OR t_oms_planning_order.order_number LIKE CONCAT('%',#{search},'%')
         )
     </if>
-         GROUP BY ca_planning_order.id
+         GROUP BY t_oms_planning_order.id
         ORDER BY createTime DESC
     </select>
 </mapper>
